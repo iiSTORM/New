@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T11:54:34.629719+00:00",
+ "generated_at": "2026-12-16T21:21:37.414996+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,13 +61,13 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 60,
+   "items": 65,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 45,
+   "items": 46,
    "error": null
   },
   {
@@ -79,25 +79,25 @@
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 86,
+   "items": 80,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 54,
+   "items": 53,
    "error": null
   },
   {
    "game": "cs2",
    "source": "HLTV",
-   "items": 0,
-   "error": "403 Client Error: Forbidden for url: https://www.hltv.org/rss/news"
+   "items": 10,
+   "error": null
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 40,
+   "items": 44,
    "error": null
   },
   {
@@ -109,17 +109,241 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 29,
+   "items": 31,
    "error": null
   },
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 41,
+   "items": 39,
    "error": null
   }
  ],
  "items": [
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "HLTV Prospects ranking: December 2026",
+   "link": "https://www.hltv.org/news/46250/hltv-prospects-ranking-december-2026",
+   "published": "2026-12-16T19:30:00+00:00",
+   "summary": "tired73 breaks into the top 20 after his first games against high-ranked opposition.",
+   "teams": [
+    "WBT Academy"
+   ],
+   "players": [
+    {
+     "name": "tired73",
+     "team": "WBT Academy"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Hotspawn",
+   "title": "Team Liquid Complete 2027 VCT EMEA Roster With Kachoww And Kicks",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1hNEFzS0pKU041V2pzN3VwUld5MjBJMzFYSjhhbXZIQmlTRk9aRzl2NGRHZWhGdllINnlSZkhheXBfNEpTRXR6REEzVlk4Q3lxbjZGb2xSUzdqRmFleVBGbjVIeU1xV0ZDMjU1d2NrR1ZIZw?oc=5",
+   "published": "2026-12-16T18:36:39+00:00",
+   "summary": "Team Liquid Complete 2027 VCT EMEA Roster With Kachoww And Kicks Hotspawn",
+   "teams": [
+    "Team Liquid",
+    "Fire Flux Esports"
+   ],
+   "players": [
+    {
+     "name": "Kicks",
+     "team": "Team Liquid"
+    },
+    {
+     "name": "Kachoww",
+     "team": "Fire Flux Esports"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "Sources: OMON set to join Movistar KOI Fénix for 2027",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPX2NOWkxDd3c4WXNqYndJV0tCNFdIeFZlSEhfY20yeFFOR19PNWFuLXM1dUVhd3VBNWJ6dUg1bXdpNGRpSVBtbGhVREVabUg5UXpfaGtCdHhveEU1cW9oOWFQak0yaU9KcWprMGlTOEdJQk4wSVVqWXB2UG80ZXQ2cWNibmhKdTFLQVVGRl90T1l5NmZIUzZaOXBqY0o?oc=5",
+   "published": "2026-12-16T17:20:37+00:00",
+   "summary": "Sources: OMON set to join Movistar KOI Fénix for 2027 Sheep Esports",
+   "teams": [
+    "Movistar KOI"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
+  },
+  {
+   "game": "valorant",
+   "source": "Sheep Esports",
+   "title": "Sources: Akita set to join Karmine Corp GC for 2027",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQWdQUjNOUUUwUDdXaEZvcjJZS2U2RGFNSFh4NEMzd3JrWnM2WW9qckxiaFBPUU90QWg1dUFlUVZYQXJKaW9jSzVSSGFUY2tUTTcyQzNDRm1zcG13UG1ISUdSYkZxdF9WbExoYWpWeW95UjMxUUhDWlBWbHJldGNObkdsTTd0WkphM1Q4eVR6cElxN3hVZ1dsakVn?oc=5",
+   "published": "2026-12-16T15:45:00+00:00",
+   "summary": "Sources: Akita set to join Karmine Corp GC for 2027 Sheep Esports",
+   "teams": [
+    "Karmine Corp"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
+  },
+  {
+   "game": "cs2",
+   "source": "TalkEsport",
+   "title": "Highest-Earning CS2 Teams of 2026 Listed, With Vitality on Top at $4.36 Million",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOUl0cHdVeF94ZHRsX25lSXVjR2p1M3doSWJlNU1sc3ZFV1Nlbk4tbFI1d2F5RkpVMUdLNFhYZXVmRThvWjBiUGpKV2kxUktSSTkzSndTT1hpd2lNYy1ZcllOcE9xRkx2MnBhbE1oOVBuSm9ITUcyd3NYZHBsVmpKYk40YXRWQzhMZ1BWZWJKMGRtYXhIQjN2Tk9kODJ6RVU1MDU0QkJRQ1ZxdWtrRmNEV1lURVg?oc=5",
+   "published": "2026-12-16T15:39:44+00:00",
+   "summary": "Highest-Earning CS2 Teams of 2026 Listed, With Vitality on Top at $4.36 Million TalkEsport",
+   "teams": [
+    "Vitality"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Dot Esports",
+   "title": "Faker shares his philosophy on teamwork after 13 years at T1",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1sSHNmUjd6bTB4VHQwcmVfVGNpaEswVVdHVlJrNl9ieUFMd3k3UmhpaHlnejdlSEFLbzJaMHU3TUVINVhySXFjeHYxRHlnaTctQ085YTVQNHRSMHVQTnV3aW1rVnp6eU84dDNfcWtLQWtUbnVEeFE?oc=5",
+   "published": "2026-12-16T14:23:00+00:00",
+   "summary": "Faker shares his philosophy on teamwork after 13 years at T1 Dot Esports",
+   "teams": [
+    "T1"
+   ],
+   "players": [
+    {
+     "name": "Faker",
+     "team": "T1"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Insider Gaming",
+   "title": "Team Liquid Confirms Valorant 2027 Roster",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9sWEt1UENGcUF2T0YwQmxFWjlCNTZvb3ZGWVJiWGJsc2ZNQTBPeUFKUFZMb2JzVGNNWVNsSndrWEdRSmRjTzJIRWJ6RU9OdUVtNWd6SjJTOGNsY3UyNGswMWhDZ1Y2bTRnUk9RWER2ZzY1OEhTTVZJYg?oc=5",
+   "published": "2026-12-16T14:20:11+00:00",
+   "summary": "Team Liquid Confirms Valorant 2027 Roster Insider Gaming",
+   "teams": [
+    "Team Liquid"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Esports.gg",
+   "title": "Chovy sweeps five LCK Awards as Faker goes home empty-handed for the first time",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE54dEJUR0JOdnotSVFpMElhOGVTbjFzUnpjdWFPdnBuOXdRTzNhVnUyRThZSG5YMXdDZi1rak9mSld1bjNOU2pBUGM3M2VFWTZqdEE4M09yNVViUmpjT2FXVE1OYlVTUm5sZVFMVXNxb2dMcE9ma0ZnTQ?oc=5",
+   "published": "2026-12-16T13:38:18+00:00",
+   "summary": "Chovy sweeps five LCK Awards as Faker goes home empty-handed for the first time Esports.gg",
+   "teams": [
+    "Gen.G"
+   ],
+   "players": [
+    {
+     "name": "Chovy",
+     "team": "Gen.G"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "Skin.Club Community",
+   "title": "SINNERS Could Transfer Its Roster to Another Organization in 2027",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNHk2YzliYWdmV0tTYndmbl9ROFhlSUJYMFF2QnQ2elJ3eFV2VFdESkJkcmFxQlBBa2pTS0lXclU1c184VlZhWDRmek9iM1VHSmNqUGdJbW1VU1Q1QjNNdkdnSWNVdFpfZnBfRk5kejkxWTRMZTNKZktxNjJiOU1ibDlVWm9ra01YTGVIQXlhS0pQM0x5alhZclFrN2VIMkFsMWZ3?oc=5",
+   "published": "2026-12-16T13:18:52+00:00",
+   "summary": "SINNERS Could Transfer Its Roster to Another Organization in 2027 Skin.Club Community",
+   "teams": [
+    "SINNERS"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "Lucaozy announces free agency",
+   "link": "https://www.hltv.org/news/46269/lucaozy-announces-free-agency",
+   "published": "2026-12-16T13:01:00+00:00",
+   "summary": "The Brazilian player is no longer bound to Fluxo.",
+   "teams": [
+    "Fluxo",
+    "tao toma"
+   ],
+   "players": [
+    {
+     "name": "Lucaozy",
+     "team": "tao toma"
+    }
+   ],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure"
+   ],
+   "reasons": [
+    "a player or coach leaves"
+   ]
+  },
+  {
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "Chovy claims career-first LCK Player of the Year honor at 2026 LCK Awards",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWTlxUjlzRFRrTnVwNzNfU01FNHVhdTdHLTBNcEtsaHRMalZDTkNPT05KdGNCbVVyTTEtSkxzNjhRUklUUGNxZUFMRjBKZThpcU82Vzl6WUFkYU9jcktwMDQzSTA3MDgyVVRSZWxwQXpPNlpUY2N1c2VKWmM3MzA1ZXRmLVJwT1Y5NlppVXdnMWlpS3V4ZEtPekx5a2FCekh1NmotT2NSNA?oc=5",
+   "published": "2026-12-16T11:50:00+00:00",
+   "summary": "Chovy claims career-first LCK Player of the Year honor at 2026 LCK Awards Sheep Esports",
+   "teams": [
+    "Gen.G"
+   ],
+   "players": [
+    {
+     "name": "Chovy",
+     "team": "Gen.G"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
   {
    "game": "valorant",
    "source": "Pley.gg",
@@ -183,9 +407,9 @@
    "published": "2026-12-16T10:57:51+00:00",
    "summary": "Sentinels announce SEN City Classic 2026 with LOUD, 100 Thieves and Fnatic Sheep Esports",
    "teams": [
+    "100 Thieves",
     "LOUD",
     "Sentinels",
-    "100 Thieves",
     "FNATIC"
    ],
    "players": [],
@@ -583,6 +807,23 @@
    "reasons": []
   },
   {
+   "game": "dota2",
+   "source": "Esports.net",
+   "title": "Host Indonesia opens WEC26 push against Egypt as 157 national teams chase $500,000",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOM0pVQ2dkbUxXOEJjYXJTekJ2aS1JTGZyN01HRVJzUnBFV2tmS2VTN2RCMmtYQkFOZnlELTNkWXZHNGREZWRtdEg0TWlRSzkyR1gzODNmOTkxc0RQTVFORk9fUDFYTUV4d1NTREd6MHlOUlVRQm9BdDdnbVNJWERNOEpWSUpkc3V2Q3hPdC03c193QW9fRnJEZTRnZG9vMFk3eWN0LTJlR3BmVzhaam90S1dZeE9EaTRY?oc=5",
+   "published": "2026-12-15T11:04:46+00:00",
+   "summary": "Host Indonesia opens WEC26 push against Egypt as 157 national teams chase $500,000 Esports.net",
+   "teams": [
+    "Egypt",
+    "Indonesia"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "valorant",
    "source": "Pley.gg",
    "title": "Stage 2 champions xavi8k and Autumn move to RRQ together",
@@ -602,6 +843,22 @@
      "team": "Global Esports"
     }
    ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Esports Insider",
+   "title": "RRQ reunite ex-Global Esports pair autumn and xavi8k under Faded for VCT Pacific 2027",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZjZlUXZxRGViTk1MTFlMVFFOYjBfRk04eFdUUjhlUEVOZjlDU0RSX3JVNWZENUtZOEk4MWFZb3N2MERzczRQUjVzR0s0N0lCTmFjbnpUMXBLOUR4UEFvY3ZzbVp5Nzc4aWY3a3VuamNoWDQzYkMxNDRBS09ycHF5UkF3QTBTVzlKRnVEc3F6d1hNYkZPMzRQNldsU04ybWh3OC12VlFvWkMtM2QtYmxNb1VwUG54ckZMbnJGTw?oc=5",
+   "published": "2026-12-15T08:00:00+00:00",
+   "summary": "RRQ reunite ex-Global Esports pair autumn and xavi8k under Faded for VCT Pacific 2027 Esports Insider",
+   "teams": [
+    "Global Esports"
+   ],
+   "players": [],
    "score": 0,
    "grade": "neutral",
    "rules": [],
@@ -1300,6 +1557,22 @@
    "reasons": []
   },
   {
+   "game": "dota2",
+   "source": "VCGamers",
+   "title": "Complete List of WEC Indonesia 2026 Roster",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSGtXNjVPdW9VenFSUDltblI3X2I3MTdsbF9ES0FldDB1ejNGb2pqeHo2aXJVZ2xvNmJiNF9HSExhVWJwVmpHbnZpTktyQ2ZaQUlJaGpoUnZIYk0zMjJJaVhYVlRZaHJ3SUl6c2hhSjRzRUVkZWdrMGRlODB1YnpEY29n?oc=5",
+   "published": "2026-12-14T07:08:36+00:00",
+   "summary": "Complete List of WEC Indonesia 2026 Roster VCGamers",
+   "teams": [
+    "Indonesia"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "valorant",
    "source": "Inven Global",
    "title": "VALORANT VCT Pacific Kickoff to Be Held in Bangkok",
@@ -1488,22 +1761,6 @@
    ]
   },
   {
-   "game": "valorant",
-   "source": "Esports Insider",
-   "title": "RRQ reunite ex-Global Esports pair autumn and xavi8k under Faded for VCT Pacific 2027",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZjZlUXZxRGViTk1MTFlMVFFOYjBfRk04eFdUUjhlUEVOZjlDU0RSX3JVNWZENUtZOEk4MWFZb3N2MERzczRQUjVzR0s0N0lCTmFjbnpUMXBLOUR4UEFvY3ZzbVp5Nzc4aWY3a3VuamNoWDQzYkMxNDRBS09ycHF5UkF3QTBTVzlKRnVEc3F6d1hNYkZPMzRQNldsU04ybWh3OC12VlFvWkMtM2QtYmxNb1VwUG54ckZMbnJGTw?oc=5",
-   "published": "2026-12-13T19:16:12+00:00",
-   "summary": "RRQ reunite ex-Global Esports pair autumn and xavi8k under Faded for VCT Pacific 2027 Esports Insider",
-   "teams": [
-    "Global Esports"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
    "game": "cs2",
    "source": "HLTV",
    "title": "FalleN: \"I want to enjoy this bond that this team has as much as I can and once this bond is broken, I think I'll stop\"",
@@ -1665,8 +1922,8 @@
    "published": "2026-12-13T17:12:10+00:00",
    "summary": "Xipto Esports Sweep Sharper Esport in VCT SEA Qualifier destroy all fanboys!",
    "teams": [
-    "Sharper Esports",
-    "Xipto Esports"
+    "Xipto Esports",
+    "Sharper Esports"
    ],
    "players": [],
    "score": 0,
@@ -1839,8 +2096,8 @@
    "published": "2026-12-13T14:30:50+00:00",
    "summary": "Xipto Esports beat Sharper Esport 3-0 to take VCT Pacific Kickoff SEA qualifier Esports News UK",
    "teams": [
-    "Sharper Esports",
-    "Xipto Esports"
+    "Xipto Esports",
+    "Sharper Esports"
    ],
    "players": [],
    "score": 0,
@@ -1882,6 +2139,24 @@
    "reasons": []
   },
   {
+   "game": "cs2",
+   "source": "OG Prediction Markets",
+   "title": "Natus Vincere vs Furia eSports Prediction & Odds - Counter-Strike 2 - OG.com",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ZU2VQZFdMaUNrS0psSUpYbjA4dlFGaGF4aU1MSHFlMkNGVjJ4NTNJdTIxVVJZSFFKWXBxUGJLanFtWHA1bExBR050emJNWmlUY2lHeDY2YjEtRUhZcTFOTXk3aHhYeGVmSExxQ3hYNXk1YWZtMTBFa0V4SQ?oc=5",
+   "published": "2026-12-13T10:54:49+00:00",
+   "summary": "Natus Vincere vs Furia eSports Prediction & Odds - Counter-Strike 2 - OG.com OG Prediction Markets",
+   "teams": [
+    "FURIA",
+    "Natus Vincere",
+    "OG"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "valorant",
    "source": "Sheep Esports",
    "title": "Xipto Esports secure VCT Pacific Kickoff spot with 3-0 win over Sharper in the SEA Qualifier",
@@ -1889,8 +2164,8 @@
    "published": "2026-12-13T10:25:00+00:00",
    "summary": "Xipto Esports secure VCT Pacific Kickoff spot with 3-0 win over Sharper in the SEA Qualifier Sheep Esports",
    "teams": [
-    "Sharper Esports",
-    "Xipto Esports"
+    "Xipto Esports",
+    "Sharper Esports"
    ],
    "players": [],
    "score": 0,
@@ -2142,8 +2417,8 @@
    "published": "2026-12-12T14:23:57+00:00",
    "summary": "Sharper Esport sweep Fancy United to set up Xipto Esports rematch in VCT Pacific qualifier Esports News UK",
    "teams": [
-    "Sharper Esports",
-    "Xipto Esports"
+    "Xipto Esports",
+    "Sharper Esports"
    ],
    "players": [],
    "score": 0,
@@ -3542,6 +3817,27 @@
    "reasons": [
     "a game patch or meta change"
    ]
+  },
+  {
+   "game": "cs2",
+   "source": "escorenews.com",
+   "title": "Stavn pulls off first 1v5 clutch in 11 years of Major playoff history",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOR3U5US1VaEl4Z2ttYVZlU1d6U21fN2ZBQTN1aWcyM2wzRFBFa0lZRm4xOVdCNUhjSUpPYzFkdDc0UllfSktIbnZ5X3pkdUd6YWExby1ZZGxvc1Q1S0lYTl9KUkIzckVXUWpOTEdZWUtJNmdTeVhrd002NGF1VGRLdE85OUNnVHd2Tk9oSHZidklKY1dfNXF1X1ZUZmI0WFRKWVExUlVNQlZKNGpCUm12Ug?oc=5",
+   "published": "2026-12-10T13:18:00+00:00",
+   "summary": "Stavn pulls off first 1v5 clutch in 11 years of Major playoff history escorenews.com",
+   "teams": [
+    "9z"
+   ],
+   "players": [
+    {
+     "name": "history",
+     "team": "9z"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
   },
   {
    "game": "cs2",
@@ -5740,27 +6036,6 @@
    "reasons": []
   },
   {
-   "game": "cs2",
-   "source": "Pley.gg",
-   "title": "NAVI roster changes: two rumoured, iM tipped to leave",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOelotQngxa1VIRVcyUGIxdnhBUUNTYlFRbVZFSm1sNGZoYnFCMVlJa2hjczNfdS1MZWFqVUVKTE5NbzR2Yl9OeU0wOFdxRVBvTGpEdzA0NF92TF95cDRfR0M2NnVYQ3ZJbGtlaERqdU5vV3ZaRk1uOXY3enlFeVAxYjVORjA?oc=5",
-   "published": "2026-12-07T10:00:00+00:00",
-   "summary": "NAVI roster changes: two rumoured, iM tipped to leave Pley.gg",
-   "teams": [
-    "DAMAJUANA"
-   ],
-   "players": [
-    {
-     "name": "changes",
-     "team": "DAMAJUANA"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
    "game": "valorant",
    "source": "Pley.gg",
    "title": "VCT Awards 2026: erde tops the winners with three awards",
@@ -5800,6 +6075,27 @@
    "reasons": [
     "a new player joins; no record with the team yet"
    ]
+  },
+  {
+   "game": "cs2",
+   "source": "Pley.gg",
+   "title": "NAVI roster changes: two rumoured, iM tipped to leave",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOelotQngxa1VIRVcyUGIxdnhBUUNTYlFRbVZFSm1sNGZoYnFCMVlJa2hjczNfdS1MZWFqVUVKTE5NbzR2Yl9OeU0wOFdxRVBvTGpEdzA0NF92TF95cDRfR0M2NnVYQ3ZJbGtlaERqdU5vV3ZaRk1uOXY3enlFeVAxYjVORjA?oc=5",
+   "published": "2026-12-07T08:00:00+00:00",
+   "summary": "NAVI roster changes: two rumoured, iM tipped to leave Pley.gg",
+   "teams": [
+    "DAMAJUANA"
+   ],
+   "players": [
+    {
+     "name": "changes",
+     "team": "DAMAJUANA"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
   },
   {
    "game": "valorant",
@@ -7475,277 +7771,24 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "molodoy on FalleN's U-turn: \"He told us on the first day of the Major; everybody was shocked\"",
-   "link": "https://www.hltv.org/news/46180/molodoy-on-fallens-u-turn-he-told-us-on-the-first-day-of-the-major-everybody-was-shocked",
-   "published": "2026-12-04T21:08:00+00:00",
-   "summary": "The Kazakhstani AWPer said \"nobody knew\" that 'The Professor' would postpone retirement.",
-   "teams": [
-    "FURIA"
-   ],
-   "players": [
-    {
-     "name": "molodoy",
-     "team": "FURIA"
-    },
-    {
-     "name": "FalleN",
-     "team": "FURIA"
-    }
-   ],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "departure"
-   ],
-   "reasons": [
-    "a player or coach leaves"
-   ]
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "SK Gaming vs Movistar KOI | LEC 2027 Week 4 | 4 February 2027",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOFJabm1xQ0s2a1kzQ0dBRy1WYnFKWWtXc0gtbDB3cGFuaTZGZzZrdWJDSDR1VjI0Z0RzS1pUX1haOXZIZUdMXzhxYnpjWkJ0eTVqd1FheWFVbXdGNWY4aFJaVG5oYngtejR2S19obkpXcDJYVERWaHJ2VXM5RjdsbnEyWVo4eGVvT3FFY05wMmU1aDVacWRPcHVIWjdBUWVLZVdXN01R?oc=5",
-   "published": "2026-12-04T20:08:54+00:00",
-   "summary": "SK Gaming vs Movistar KOI | LEC 2027 Week 4 | 4 February 2027 Sheep Esports",
-   "teams": [
-    "Movistar KOI",
-    "SK Gaming"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Shifters vs SK Gaming | LEC 2027 Week 2 | 21 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZGkzWTM3VWFiUk94UFdxcFJJTS1PWmVYa3hQZGlEV25MYW9CVDd5dE9OODdHWklPWE9fRVR2MHhsN1BKZE12SWVVWmNuZVdZOGdnWlIwZ2NPdHVvSm1uOTJwT0JJWjk1N0VjS0F3TUVfZzZqMktVZFpDNlRtMHExdVZmTFNlOGZxQldpeWRQeHhKTlFNZmt5RlRFbmlDZ1hUVWhBYW53?oc=5",
-   "published": "2026-12-04T20:07:18+00:00",
-   "summary": "Shifters vs SK Gaming | LEC 2027 Week 2 | 21 January 2027 Sheep Esports",
-   "teams": [
-    "SK Gaming",
-    "Shifters"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Team Vitality vs Fnatic | LEC 2027 Week 2 | 22 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNWHBaQXJiaWtlajkzZGpuVGFoZDdyNFVwYzFET2dTbXVFQ2preVhvWW1pUjhkNDU2c3otSE1fSUVZaExwSHR3YWdkYTkzY2xkM3lqR3dYY0w2eGNETWEwSVJkV0dTcDktT3NFSExVRGNVLUlHakowdm9zcVhtZjFFWE42SlFuTm5uaVRtRlRGM05wVURXaTVJ?oc=5",
-   "published": "2026-12-04T20:07:11+00:00",
-   "summary": "Team Vitality vs Fnatic | LEC 2027 Week 2 | 22 January 2027 Sheep Esports",
-   "teams": [
-    "Team Vitality",
-    "Fnatic"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "G2 Esports vs Fnatic | LEC 2027 Week 3 | 31 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSzJSMjNqZ1NsejNlQjRISGZlcXNjTjhFclI1SlZHTGZVTENaMjdycXdHWUJyaUJIWTJhRGhaUkQ2bkc1MUIzS1VOLWZnZVpEeTh2aTRFb2IyZER3TXdKUi1iRFZxems2V2pHQ2dWb3VodXhLRDRzQXJ0VlltSWl3Z3FFYzJxclFLaWs0SnZLY3pjMmEzM0Fz?oc=5",
-   "published": "2026-12-04T20:07:10+00:00",
-   "summary": "G2 Esports vs Fnatic | LEC 2027 Week 3 | 31 January 2027 Sheep Esports",
-   "teams": [
-    "G2 Esports",
-    "Fnatic"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Team Vitality vs G2 Esports | LEC 2027 Week 3 | 28 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZUJTRURZVjZwcUUtbTFxSTBHdUp6UmpHZFRtTHBxR045UEpHNGgzemNPOF9aVU1URFpzbUFMaFhoaFlBbU9yVlBxQTdCZHFTWTZOWWdkbTNPdWdNYkVfZDlDNXpRZnl2cWN6YjNoZm9RVVJvU1FYb2pqeGNKZTZRcG1UdFdxdm1rRGoxeG9wbGJFejlUZ2ZF?oc=5",
-   "published": "2026-12-04T20:07:08+00:00",
-   "summary": "Team Vitality vs G2 Esports | LEC 2027 Week 3 | 28 January 2027 Sheep Esports",
-   "teams": [
-    "G2 Esports",
-    "Team Vitality"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Movistar KOI vs Team Vitality | LEC 2027 Week 2 | 24 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYWxtNVVYUGpUQUZITEQ4M1l3NWtxd3dRcG9KbUZnVjN1ckxNWWZiMlRkOG5keU5HWkJOVFZidGNGVmVuMG93eUhtVGdNQllKZzVkTnZqTS1GMUtlenZXZmZNSFZQaExWVFZzXzZPbm8wRTI2bHN1VjEzN0EwN0t5UlVqVGJNdG5VZEdFdUFIM2NYd3BMOGdV?oc=5",
-   "published": "2026-12-04T20:07:05+00:00",
-   "summary": "Movistar KOI vs Team Vitality | LEC 2027 Week 2 | 24 January 2027 Sheep Esports",
-   "teams": [
-    "Movistar KOI",
-    "Team Vitality"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Team Heretics vs Movistar KOI | LEC 2027 Week 2 | 23 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPc0pqV1JjVjNtS3gwSlo0YTQwMy1hR0JFNHZnOVRHd1I1d0h2UllSY2pBb08ycnM1R1pxZmRyYjJQc0pSWm04UDlWLWFjTlJGUEhXd0JtQ25xbWlROE1UREJVNmpJZ0dSWDRJOFVaN19HblJYdEIwbFplWFNqWGtJWFdhYS1uLUJtcXpCOExqcmdQbTJNczdKV3BoZnNBTnpBdlpDaFJR?oc=5",
-   "published": "2026-12-04T20:07:02+00:00",
-   "summary": "Team Heretics vs Movistar KOI | LEC 2027 Week 2 | 23 January 2027 Sheep Esports",
-   "teams": [
-    "Movistar KOI",
-    "Team Heretics"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "GIANTX vs Movistar KOI | LEC 2027 Week 3 | 29 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNc3l2Qjg5R3FqUlF3T0dLR0xFc3VMSzlmTnhSNktoTE5JS3J3bUFST1VWM0NNQ0hjb0tSYm5XWU9EcUIzc1RMSkJpbmxWcXFCbEczd1B2ZTVDN190Z2plbWFoWC00S3plUHNzcWUySXVWVldqc0Q0eU9BalZFc3pEazVyUlVaOHVXa00yb0o5a1VXNXJSMWxlQUNmRDFJWDlqQlMxdEFB?oc=5",
-   "published": "2026-12-04T20:06:56+00:00",
-   "summary": "GIANTX vs Movistar KOI | LEC 2027 Week 3 | 29 January 2027 Sheep Esports",
-   "teams": [
-    "Movistar KOI",
-    "GIANTX"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Fnatic vs Shifters | LEC 2027 Week 2 | 24 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbHVPOWh3dVBPa21fcVZxUG9kU0J1SXhxM1lkbnlFWDhJeGhBa0xITHpTVlU0WWF6RE9VWWFPYUhJWkxTUXpOZl9yYnFtUFVDaHlfajZKNlRXUGE0NHJWNnJwSDhaSDgydjlNdUxzRmFJUkpCY21GZzZ2eG1Va0JPa2dMVmZRY1NqNm5ZQ0hPdFZjT2tMZmtQMzh6MWNFZmNObHRQRWh3?oc=5",
-   "published": "2026-12-04T20:06:51+00:00",
-   "summary": "Fnatic vs Shifters | LEC 2027 Week 2 | 24 January 2027 Sheep Esports",
-   "teams": [
-    "Fnatic",
-    "Shifters"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "SK Gaming vs Natus Vincere | LEC 2027 Week 2 | 24 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPckVfSTdiVE5IOE93czlQVWxPYkRzc0Nrb3NONDJkX3MySmtQSnFCMkRxVF9VcE5XVW00REdoUGNNeVFjYmhvNXFKNkxqTFFkM1dUQWdzODdGbWotcVhHZk5QXzhJdzVBcFpGV1NJNVItRU5Yd210b1dSYXRkbHF6bG9MeXpDQ1ZyOWQ5bDNsSG10Vjh0dVhrQ3NtTjZLaFlhQ3lIREdR?oc=5",
-   "published": "2026-12-04T20:06:49+00:00",
-   "summary": "SK Gaming vs Natus Vincere | LEC 2027 Week 2 | 24 January 2027 Sheep Esports",
-   "teams": [
-    "SK Gaming",
-    "Natus Vincere"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "GIANTX vs G2 Esports | LEC 2027 Week 2 | 23 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU2dQc2ZGVjh5Rm16LVhUMzg1cmFhUHNNdk9felc2MTFaaFk5RERKckx4TDlfbHJBeXY3N3VHWmZyS3ZsM29tMnRKeGNWb3lOelZrRXVHVzE0VlpEdXZpNFlIQ3VFSE4yc2JxT1Jfd2dYeFJnMkRFTXlDNXd0WlVHY3prUk5kMEhxR3ROcmhnRkk0blpPOVdz?oc=5",
-   "published": "2026-12-04T20:05:00+00:00",
-   "summary": "GIANTX vs G2 Esports | LEC 2027 Week 2 | 23 January 2027 Sheep Esports",
-   "teams": [
-    "G2 Esports",
-    "GIANTX"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "GIANTX vs Shifters | LEC 2027 Week 3 | 31 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSVNhQjhuX0xWdGR1NTR3QXd0TDJuM19rcS15SzVOMFlwNlE4Q2EyNFJLNWhhMktwOVByaVZ0NTZwa09FRTEwQXBXcG5HRnhPYm9kZ2phNWRpN1cwczMwU0owMFh6dG5iT2x4OGdUQTl3aDFHXzhDSURYQUxsMV9JeHNVdmJjXzdaWmVHTzBZX0xPa3IyZGtJ?oc=5",
-   "published": "2026-12-04T20:04:58+00:00",
-   "summary": "GIANTX vs Shifters | LEC 2027 Week 3 | 31 January 2027 Sheep Esports",
-   "teams": [
-    "GIANTX",
-    "Shifters"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "G2 Esports vs Shifters | LEC 2027 Week 2 | 25 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSktORVcyLU1talFXSW9rU0dqS2VHYmdvZHp0WWhZODhaQkFZanZ2WEptZlZha0x2Tjl1ajg2aV92YkZQa1RjalFrbjRJY21VNGJaYWNodzVVbVdUMEloYzlDUTJQVEJvaXZJSnlFOHh1ZGdlbE5pR1VEajNfaEJ2VVUzM00xaExsVVh4ZFNiNW1qZ3U4eVV6cw?oc=5",
-   "published": "2026-12-04T20:04:54+00:00",
-   "summary": "G2 Esports vs Shifters | LEC 2027 Week 2 | 25 January 2027 Sheep Esports",
-   "teams": [
-    "G2 Esports",
-    "Shifters"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Movistar KOI vs G2 Esports | LEC 2027 Week 4 | 7 February 2027",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMTVia2xYSjFrNFd3ald0a2Z6ZzVmWnZWYlZGZVoyNnRCUktuOTlXdmtiQ1lkXzhSbTJPUE5aamNLT1ZQdTF6c0tEU0xnMVIwc1pKd0RyVC1DTEZtWFFpQ1E1V0RybmVCVDJPaTNBUWxaU1F2R0kzY0xnUk1YUXFDY2lnMXgwa25TN2Fua3JFcHBJVlJuT0lj?oc=5",
-   "published": "2026-12-04T20:04:54+00:00",
-   "summary": "Movistar KOI vs G2 Esports | LEC 2027 Week 4 | 7 February 2027 Sheep Esports",
-   "teams": [
-    "Movistar KOI",
-    "G2 Esports"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
   "cs2": {
+   "Fluxo": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure"
+    ]
+   },
+   "tao toma": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure"
+    ]
+   },
    "Overtake Sector": {
     "score": -1,
     "items": 1,
@@ -7783,32 +7826,17 @@
    },
    "Falcons": {
     "score": -1,
-    "items": 9,
+    "items": 3,
     "rules": [
      "benched"
     ]
    },
    "Alliance": {
     "score": -2,
-    "items": 6,
+    "items": 3,
     "rules": [
      "benched",
      "departure"
-    ]
-   },
-   "Inner Circle": {
-    "score": 1,
-    "items": 1,
-    "rules": [
-     "return",
-     "coach"
-    ]
-   },
-   "Fluxo": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "benched"
     ]
    }
   },
