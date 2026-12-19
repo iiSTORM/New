@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T19:15:42.872323+00:00",
+ "generated_at": "2026-12-19T23:58:31.791220+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -67,37 +67,37 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 44,
+   "items": 45,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 24,
+   "items": 27,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 88,
+   "items": 92,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 51,
+   "items": 52,
    "error": null
   },
   {
    "game": "cs2",
    "source": "HLTV",
-   "items": 0,
-   "error": "403 Client Error: Forbidden for url: https://www.hltv.org/rss/news"
+   "items": 10,
+   "error": null
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 49,
+   "items": 57,
    "error": null
   },
   {
@@ -109,17 +109,54 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 25,
+   "items": 26,
    "error": null
   },
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 44,
+   "items": 42,
    "error": null
   }
  ],
  "items": [
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "Zero's road from local LANs in Guangdong to the big stage",
+   "link": "https://www.hltv.org/news/45991/zeros-road-from-local-lans-in-guangdong-to-the-big-stage",
+   "published": "2026-12-19T23:45:00+00:00",
+   "summary": "The former HLTV Prospect looks back on his route to TYLOO and a first year that put his game to the test against stronger opposition.",
+   "teams": [
+    "TYLOO"
+   ],
+   "players": [
+    {
+     "name": "Zero",
+     "team": "TYLOO"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "TalkEsport",
+   "title": "FaZe Kaysan Vows to Fix CS2 Team, Says He Never Made CS Decisions",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBtcU5TdWZCb0YzcGdrV3BYbkJDd2ZYdTFSaVZ1RDJrVDNFSnNSVTcwVDJ5SEFYdDhDYXlQZndwS1pJekVNalUxZDE2dmVvR0Y5S2pDRFJiczBweWxuWXVLTW1TbjY5bXVIRUNFNC1wQWMyeDcxclZ5amd3?oc=5",
+   "published": "2026-12-19T21:44:50+00:00",
+   "summary": "FaZe Kaysan Vows to Fix CS2 Team, Says He Never Made CS Decisions TalkEsport",
+   "teams": [
+    "FaZe"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
   {
    "game": "valorant",
    "source": "destroy all fanboys!",
@@ -141,7 +178,7 @@
    "source": "Sheep Esports",
    "title": "League of Legends 2027 Patch Schedule",
    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaEVfZmF4NDVnTTRWc3dfMEU0NUx2MzNoRnZWS3Q1aGR3RFp0NHdaY3haVDVhSlVkdkFiN0c5dG1BZUJtaXpPXy10UnNuQlFYWjZod2VpQmp2UnhIY1pxX1JpOEhnM0hsU0JiSVVnQTdEdzhrd3U3S0FRVTRUTGJ3MTNqb2swdUI5?oc=5",
-   "published": "2026-12-19T17:59:51+00:00",
+   "published": "2026-12-19T18:00:00+00:00",
    "summary": "League of Legends 2027 Patch Schedule Sheep Esports",
    "teams": [
     "SU Esports"
@@ -158,11 +195,75 @@
    "reasons": []
   },
   {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "DENDELE set to bench maxxkor",
+   "link": "https://www.hltv.org/news/46287/dendele-set-to-bench-maxxkor",
+   "published": "2026-12-19T17:53:00+00:00",
+   "summary": "The Brazilian team is in the market for a new AWPer.",
+   "teams": [
+    "DENDELE"
+   ],
+   "players": [
+    {
+     "name": "maxxkor",
+     "team": "DENDELE"
+    }
+   ],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "benched"
+   ],
+   "reasons": [
+    "a regular is out of the lineup"
+   ]
+  },
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "Media: MIBR target Nikodeon",
+   "link": "https://www.hltv.org/news/46286/media-mibr-target-nikodeon",
+   "published": "2026-12-19T17:37:00+00:00",
+   "summary": "The Brazilian organization has identified a potential replacement for insani.",
+   "teams": [
+    "MIBR",
+    "MOUZ NXT"
+   ],
+   "players": [
+    {
+     "name": "Nikodeon",
+     "team": "MOUZ NXT"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "EGamersWorld",
+   "title": "BC.Game Esports vs FlyQuest Prediction & Betting Tip | Counter-Strike (CS2)",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOekxJNXZwOWE5UVJqOWVzMURhcDdibHg5dlItN005VFZDVmFJMjZMZE9aZEZqc3JwNkdaekQtVjBoT0dOQnZmeWRpQi1IX3FBRTRPUFJvRV85RUxfdHIzRXRsMkJMZDA5Z3VKdlp5dDN2TmdPSnhFRy1vNGt3dTF4MDY2RVhqNFRxa21tbTBCMjJUR0hjUlE?oc=5",
+   "published": "2026-12-19T15:45:19+00:00",
+   "summary": "BC.Game Esports vs FlyQuest Prediction & Betting Tip | Counter-Strike (CS2) EGamersWorld",
+   "teams": [
+    "FlyQuest",
+    "BC.Game"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "valorant",
    "source": "Esports News UK",
    "title": "Sharper Esport overturn opening map to see off Kryon Esports in VCT Pacific LCQ",
    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRnY3OUJESFRMVTFHaGNwRVNtQ0Vwa1RkSnlrRXUyQURIbzhuYjZtbTBYeXdpQ0RFTzNTZl80dzlvWTFTT3JnUWdtX09DSU5uQm1NWkpWa3Q5NHI1cmQwaTJIdEVYdmZNSnR2TzNjbUZCdW9aUU1kanZZOHYta2dUMjhTQ3BYek95QjZ6SllNemxxWnhyZ0cwWDVocmJDM3lYLUpOX3hPVGNxYTdLcEdyNlE4Z182S0lLa1E?oc=5",
-   "published": "2026-12-19T15:06:56+00:00",
+   "published": "2026-12-19T15:16:29+00:00",
    "summary": "Sharper Esport overturn opening map to see off Kryon Esports in VCT Pacific LCQ Esports News UK",
    "teams": [
     "Sharper Esports"
@@ -177,7 +278,7 @@
    "game": "lol",
    "source": "Sheep Esports",
    "title": "Invictus Gaming welcomes Zika, Elk, and head coach BigWei ahead of 2027 LPL season",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcXhpRE8xTzhNenBDU0VqVzhOWnktWkJSWDJvenZuRkxyOVNjc0xPMWZuSW1PWC03ME9sLUxiMGxLTXNkUUdKZUdDVzg4UGxZQ0VLM1YzVUIyR3ZLTzdlSlJvcUNZdU5PU0QtZl9aQXgzbmw0X19WVUc3elZPTlZzZkJxeWpBT2ZRaGF3WEk4Y05OVXBWQThzSmpJU0I3Y3ZjcU5FZjd0QjY5Wkw0UzZWYWZOa1ZLaXppbVV3Z19n?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUzV1RGZVeTRNZTl4WW9QVTlkWllnRjkxaGpFZTBsMlV6NWp2SUh0WUV1NFRtaUZXRUI0eTdzelByb3V0X292STNPT1praEhOeVNYVWZIM2VqNTZ3NHJLYnhCQm5rVHBlQnZXVl9TQ0FBZENqc1BHd01tN1NYRi1kTmpPMXY0U3FGYmlaVGktS1cxbDZGUklKdjFYOXcybDBXUkpJdzhmMmxDYTBVcF9FV3M1bVBSSHBmZDAwaV93T2RCdw?oc=5",
    "published": "2026-12-19T14:40:00+00:00",
    "summary": "Invictus Gaming welcomes Zika, Elk, and head coach BigWei ahead of 2027 LPL season Sheep Esports",
    "teams": [
@@ -202,6 +303,22 @@
    "reasons": [
     "a coaching change"
    ]
+  },
+  {
+   "game": "lol",
+   "source": "Players",
+   "title": "Dplus KIA's Financial Crisis Deepens: Club Owes Players Months of Salary Amid Delayed Stake Sale",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPM1VfZlJUTENHckJMcW9qMWt1RVdpVFF2WGM5UHZkZEhvcUhSay16UWRSaGJMU1RfSURmbTBTQWdqVUVzZVBqMWNuS2hrYVpLZkdmTFY0TGNxUVhLUE5EenlhX1ZpZXZnTnVNTVk1U2xkbmtIbEZsenhNbGFZSFpwc3c0MWJYZS1aaFRKNVBJSWotMWtrQ3QyVTk1a3hHTG1ndWdqaVFBXzBZaHBLOWJsVEctUlVnRGw3MXgzVkhJTndrRVMwSWfSAc4BQVVfeXFMT1ZFN050ekpYYUhQcjVXOXlHdG95NjdERWZnN0JNZmthU2FSbkt0a29TeEhUTkRHMUFEOTZSMHhTMzJoUXozSENJeGVlNmp3WTg3eGdrWWRsVGhsSXZKUXVQRFJVMWV1bkd5djZzQUVpTnJIV2F1UTZrVDlFUEtENUloVEp5dmxqRFFYekNGVVJzVHF3ZEVkMkJmNUNJQ0dQWG9rV3pKZk1vMVFFR3hXM2x1Q1BfTjdlZF80QThHNFJpN1k2aUNZbldSU1d5Wnc?oc=5",
+   "published": "2026-12-19T14:32:08+00:00",
+   "summary": "Dplus KIA's Financial Crisis Deepens: Club Owes Players Months of Salary Amid Delayed Stake Sale Players",
+   "teams": [
+    "Dplus KIA"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
   },
   {
    "game": "valorant",
@@ -277,12 +394,12 @@
   {
    "game": "cs2",
    "source": "Skin.Club Community",
-   "title": "FaZe esports executive Kaysan on the CS2 team: “Trying to save it”",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQWpJVExjWm8zQlBod2xuTEpkZkVEWDZuS2gwam9JcTFQVG5EcmdBWlFFRnZ0MS1rY1F2YlVRMktudW1US192V3kyWnh3TXpEaDYzY0V4R1RhYlN3eXFXWFlZQWRQeUVpb1JPWnJYUmg4RUEyMWkxUDRrSkRleENDTU5vS1lEVk94U2d3MVdwbWxBcldncm1HZ0tneHFnV21t?oc=5",
+   "title": "BC.Game reach the eXTREMESLAND 2026 playoffs",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdGw4a295SjdDQzlTY1MzeFpZZmxmendHUERTaGItTllrUUstOWZ1cndtR1E1bFlYVEVVWlNQOTRDQnc1YkQwVGhpX0ZVTXViWmVpR20zUkVxdXpkMk9hdzVYSWZtXzZNRTZNcGhoSkRzajRmYzdyYjl4anhWT19ZWE1peXRnLWM?oc=5",
    "published": "2026-12-19T11:39:35+00:00",
-   "summary": "FaZe esports executive Kaysan on the CS2 team: “Trying to save it” Skin.Club Community",
+   "summary": "BC.Game reach the eXTREMESLAND 2026 playoffs Skin.Club Community",
    "teams": [
-    "FaZe"
+    "BC.Game"
    ],
    "players": [],
    "score": 0,
@@ -293,12 +410,12 @@
   {
    "game": "cs2",
    "source": "Skin.Club Community",
-   "title": "BC.Game reach the eXTREMESLAND 2026 playoffs",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdGw4a295SjdDQzlTY1MzeFpZZmxmendHUERTaGItTllrUUstOWZ1cndtR1E1bFlYVEVVWlNQOTRDQnc1YkQwVGhpX0ZVTXViWmVpR20zUkVxdXpkMk9hdzVYSWZtXzZNRTZNcGhoSkRzajRmYzdyYjl4anhWT19ZWE1peXRnLWM?oc=5",
+   "title": "FaZe esports executive Kaysan on the CS2 team: “Trying to save it”",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQWpJVExjWm8zQlBod2xuTEpkZkVEWDZuS2gwam9JcTFQVG5EcmdBWlFFRnZ0MS1rY1F2YlVRMktudW1US192V3kyWnh3TXpEaDYzY0V4R1RhYlN3eXFXWFlZQWRQeUVpb1JPWnJYUmg4RUEyMWkxUDRrSkRleENDTU5vS1lEVk94U2d3MVdwbWxBcldncm1HZ0tneHFnV21t?oc=5",
    "published": "2026-12-19T11:39:35+00:00",
-   "summary": "BC.Game reach the eXTREMESLAND 2026 playoffs Skin.Club Community",
+   "summary": "FaZe esports executive Kaysan on the CS2 team: “Trying to save it” Skin.Club Community",
    "teams": [
-    "BC.Game"
+    "FaZe"
    ],
    "players": [],
    "score": 0,
@@ -488,6 +605,22 @@
    "reasons": []
   },
   {
+   "game": "valorant",
+   "source": "VALORANT Esports",
+   "title": "M8 VS MIBR",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5HQ3RFNnpQeFA2TjVNNGNZaGhvcHQ5WlVFWUpzZTZncTFSWVJleXJhT1dNYVpuLWZNa1EzekFVZFBtRWZuNy1wUHZvcDJyTjUtUHJoZ2RZTV84UXZUZzVPWkt3?oc=5",
+   "published": "2026-12-19T05:12:38+00:00",
+   "summary": "M8 VS MIBR VALORANT Esports",
+   "teams": [
+    "MIBR"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "lol",
    "source": "Sheep Esports",
    "title": "Karmine Corp vs Fnatic | LEC 2027 Week 1 | 17 January 2027",
@@ -641,6 +774,27 @@
     {
      "name": "Twistzz",
      "team": "FaZe"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Dexerto",
+   "title": "G2 Caps determined to make Worlds dream a reality with rebuilt roster",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdi1wM2l6YUhGMXlSRmZjUTVXYV9meUhMVW1zV05yODF5azBiZWhuR3dMMm9GSjJCT21EV3hUZi12Si1aX1lwaVZtTUg2MW1aU3BpUWU1ak93Y0lFRXVzOXU3dzBoaFlHVmZQSVRLaDc1RUduX3lhdXBYOGlpTFB0ZkI0cHRQSXRNM3NtV29DZHZFQ1NZVDQtXzBiZTd3SkVTOFpGTFBqZm1TNklveXBLLUkxNFljeVdJSzRKeQ?oc=5",
+   "published": "2026-12-18T21:03:57+00:00",
+   "summary": "G2 Caps determined to make Worlds dream a reality with rebuilt roster Dexerto",
+   "teams": [
+    "G2 Esports"
+   ],
+   "players": [
+    {
+     "name": "Caps",
+     "team": "G2 Esports"
     }
    ],
    "score": 0,
@@ -1117,27 +1271,6 @@
     "Global Esports"
    ],
    "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "Skin.Club Community",
-   "title": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaUhnUDY0UjZ6THh3X1IwU2MzNFBTYjc3bnFfekV1dkF0d0NVSWstVDVwdDJtYmptSVUxdlNvNWF4REVUNzlBYXJONVpyUWJFdnNaNlgwUmo2M2wzSjhvN054UTJFU202WjZqWDRZRFBRdTFxSmtlVHY0MnNqdHdlMFduZWVVMFhITnk5ampaN0tUT3EzckExNTg1X3MtQk0yYUZ5T2M1U2RqYW8?oc=5",
-   "published": "2026-12-18T07:08:28+00:00",
-   "summary": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors Skin.Club Community",
-   "teams": [
-    "DAMAJUANA"
-   ],
-   "players": [
-    {
-     "name": "changes",
-     "team": "DAMAJUANA"
-    }
-   ],
    "score": 0,
    "grade": "neutral",
    "rules": [],
@@ -1948,6 +2081,27 @@
    "reasons": []
   },
   {
+   "game": "cs2",
+   "source": "Skin.Club Community",
+   "title": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaUhnUDY0UjZ6THh3X1IwU2MzNFBTYjc3bnFfekV1dkF0d0NVSWstVDVwdDJtYmptSVUxdlNvNWF4REVUNzlBYXJONVpyUWJFdnNaNlgwUmo2M2wzSjhvN054UTJFU202WjZqWDRZRFBRdTFxSmtlVHY0MnNqdHdlMFduZWVVMFhITnk5ampaN0tUT3EzckExNTg1X3MtQk0yYUZ5T2M1U2RqYW8?oc=5",
+   "published": "2026-12-17T08:00:00+00:00",
+   "summary": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors Skin.Club Community",
+   "teams": [
+    "DAMAJUANA"
+   ],
+   "players": [
+    {
+     "name": "changes",
+     "team": "DAMAJUANA"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "valorant",
    "source": "Esports Insider",
    "title": "Team Liquid keep nAts and buy Kicks back, completing every VCT EMEA partner roster",
@@ -2596,6 +2750,23 @@
    ]
   },
   {
+   "game": "cs2",
+   "source": "Dexerto",
+   "title": "FaZe Clan stun fans with surprise addition of NEO to CS:GO line-up",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQOEFja3JpM2Y1dVJsMk5Qc1EzVkZGc3JxRnpuR1BlTS1FcmhlLUk5ZFE3VTF4dGtOWWRVOFRoU0hKM2RxSlIwRzc0cjNoTVlYRXNlS2s5VU9CZ3hoNXQtb2Y5aUc3MDhiRm8xRFlzSWtCcmRQOGxBQVkwM05IN2x0aktDZWltaFBBWXhUNA?oc=5",
+   "published": "2026-12-16T08:00:00+00:00",
+   "summary": "FaZe Clan stun fans with surprise addition of NEO to CS:GO line-up Dexerto",
+   "teams": [
+    "FaZe",
+    "FaZe Clan"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "lol",
    "source": "Players",
    "title": "Faker, Keria, and Zeus Named \"Stars of the Year\" at South Korea's Esports Hall of Fame Ceremony",
@@ -2712,8 +2883,8 @@
    "summary": "Sentinels announce SEN City Classic 2026 with LOUD, 100 Thieves and Fnatic Sheep Esports",
    "teams": [
     "LOUD",
-    "100 Thieves",
     "Sentinels",
+    "100 Thieves",
     "FNATIC"
    ],
    "players": [],
@@ -3133,8 +3304,8 @@
    "published": "2026-12-15T08:00:00+00:00",
    "summary": "Fnatic face BBL Esports rematch in 2027 VCT EMEA Kickoff, with Karmine Corp next Esports Insider",
    "teams": [
-    "FNATIC",
     "Karmine Corp",
+    "FNATIC",
     "BBL Esports"
    ],
    "players": [],
@@ -3152,6 +3323,22 @@
    "summary": "EDward Gaming win Valorant Champions 2024: Final standings and recap Dexerto",
    "teams": [
     "EDward Gaming"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Dexerto",
+   "title": "Evil Geniuses win Valorant Champions 2023: Final standings and recap",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQVG9uY3hIa0h2bkJqRVB5NU5Yc0FrMzRyU1JrUEVwcVUwTnRXUmJwTEtmZEpwX3NWYU53ZFR6blhkdXc5ZmkwbDBOckZCRTg2UFdIUjY0bkJHbFVVU3A4eFlMcVFxOVhiNjJfQjhyT1poMzJNOFhMMnAwRlJMcDM2elNadzhpbFY2QXBsaml2YWVCOUJxTVpZOU5n?oc=5",
+   "published": "2026-12-15T08:00:00+00:00",
+   "summary": "Evil Geniuses win Valorant Champions 2023: Final standings and recap Dexerto",
+   "teams": [
+    "Evil Geniuses"
    ],
    "players": [],
    "score": 0,
@@ -3278,23 +3465,6 @@
    "reasons": [
     "a player or coach leaves"
    ]
-  },
-  {
-   "game": "cs2",
-   "source": "Dexerto",
-   "title": "FaZe Clan stun fans with surprise addition of NEO to CS:GO line-up",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQOEFja3JpM2Y1dVJsMk5Qc1EzVkZGc3JxRnpuR1BlTS1FcmhlLUk5ZFE3VTF4dGtOWWRVOFRoU0hKM2RxSlIwRzc0cjNoTVlYRXNlS2s5VU9CZ3hoNXQtb2Y5aUc3MDhiRm8xRFlzSWtCcmRQOGxBQVkwM05IN2x0aktDZWltaFBBWXhUNA?oc=5",
-   "published": "2026-12-14T20:31:10+00:00",
-   "summary": "FaZe Clan stun fans with surprise addition of NEO to CS:GO line-up Dexerto",
-   "teams": [
-    "FaZe",
-    "FaZe Clan"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "valorant",
@@ -3518,8 +3688,8 @@
    "published": "2026-12-14T17:00:00+00:00",
    "summary": "Fnatic Draw BBL Esports in VCT EMEA Kickoff, Karmine Corp Await The Loadout",
    "teams": [
-    "FNATIC",
     "Karmine Corp",
+    "FNATIC",
     "BBL Esports"
    ],
    "players": [],
@@ -3948,8 +4118,8 @@
    "published": "2026-12-14T09:02:00+00:00",
    "summary": "Fnatic draw BBL Esports at VCT EMEA Kickoff 2027, with Karmine Corp next in Berlin Dot Esports",
    "teams": [
-    "FNATIC",
     "Karmine Corp",
+    "FNATIC",
     "BBL Esports"
    ],
    "players": [],
@@ -4324,8 +4494,8 @@
    "published": "2026-12-13T17:12:10+00:00",
    "summary": "Xipto Esports Sweep Sharper Esport in VCT SEA Qualifier destroy all fanboys!",
    "teams": [
-    "Xipto Esports",
-    "Sharper Esports"
+    "Sharper Esports",
+    "Xipto Esports"
    ],
    "players": [],
    "score": 0,
@@ -4535,8 +4705,8 @@
    "published": "2026-12-13T14:30:50+00:00",
    "summary": "Xipto Esports beat Sharper Esport 3-0 to take VCT Pacific Kickoff SEA qualifier Esports News UK",
    "teams": [
-    "Xipto Esports",
-    "Sharper Esports"
+    "Sharper Esports",
+    "Xipto Esports"
    ],
    "players": [],
    "score": 0,
@@ -4638,8 +4808,8 @@
    "published": "2026-12-13T10:25:00+00:00",
    "summary": "Xipto Esports secure VCT Pacific Kickoff spot with 3-0 win over Sharper in the SEA Qualifier Sheep Esports",
    "teams": [
-    "Xipto Esports",
-    "Sharper Esports"
+    "Sharper Esports",
+    "Xipto Esports"
    ],
    "players": [],
    "score": 0,
@@ -4681,6 +4851,22 @@
    "summary": "The Game Awards 2026: LoL retakes Best Esports Game, Vitality and Yatoro also win GINX TV",
    "teams": [
     "Team Vitality"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Red Bull",
+   "title": "G2 Esports team profile page",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTVNSREZuekkwejdJV19adjJBYzFmOFUtVFFPdzJnX28tbkxhWHlhektYQURkLVpaYXpWaDI4RGRyaUJiYW5nNTlLVUJrUHBTMVp4bGdseTZsWGc?oc=5",
+   "published": "2026-12-13T08:00:00+00:00",
+   "summary": "G2 Esports team profile page Red Bull",
+   "teams": [
+    "G2 Esports"
    ],
    "players": [],
    "score": 0,
@@ -4905,8 +5091,8 @@
    "published": "2026-12-12T14:23:57+00:00",
    "summary": "Sharper Esport sweep Fancy United to set up Xipto Esports rematch in VCT Pacific qualifier Esports News UK",
    "teams": [
-    "Xipto Esports",
-    "Sharper Esports"
+    "Sharper Esports",
+    "Xipto Esports"
    ],
    "players": [],
    "score": 0,
@@ -7335,23 +7521,19 @@
   },
   {
    "game": "lol",
-   "source": "Dexerto",
-   "title": "League of Legends pro Rookie steps down from Invictus Gaming",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMzZpbThfX3RXSjNsU0Zjd05wM1VOenQtQ25pUkxTTnlBM0J2VUQzS0M0d1dCTkdvWjYwTHQ0Y0EtQTFVNXUzMFVrcXVWNkozSzFVRVVHdFhFMVViOXoyemltcHhXV2xzSVpuekIyTHpIUmxna1Z4VlctVS1SR3BuQ2VFTm56LXR1QnRYWjIyV1ljMHdzN0ZFSV9DblVXX1pDSU5nTWszSVV3RGloTGJR?oc=5",
+   "source": "Sheep Esports",
+   "title": "Team WE releases 5 players from the 2026 LPL Split 3 roster",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVHVsM0FNOUJTNnpnMWQwZzVqcy1sbVhJUXpvOVhGX1dzMVFuYV9RYWIyMjlrVW5vRHNvOXFUanp3N2MyVFhDZER3OVRJSHhmdGxCTHFxOXZpY0lfWXZFMUNxWTJmR2dOY2tuZEphWHF5ZVNYUUVaQ2dMY0tud1RnRkdZLWh6M0VxM3BZcXhLaU45dml4blpzdVBzVWdjQkxkS0FtR2xB?oc=5",
    "published": "2026-12-09T08:00:00+00:00",
-   "summary": "League of Legends pro Rookie steps down from Invictus Gaming Dexerto",
+   "summary": "Team WE releases 5 players from the 2026 LPL Split 3 roster Sheep Esports",
    "teams": [
-    "Invictus Gaming"
+    "Team WE"
    ],
    "players": [],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "departure"
-   ],
-   "reasons": [
-    "a player or coach leaves"
-   ]
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
   },
   {
    "game": "valorant",
@@ -7432,19 +7614,23 @@
   },
   {
    "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Team WE releases 5 players from the 2026 LPL Split 3 roster",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVHVsM0FNOUJTNnpnMWQwZzVqcy1sbVhJUXpvOVhGX1dzMVFuYV9RYWIyMjlrVW5vRHNvOXFUanp3N2MyVFhDZER3OVRJSHhmdGxCTHFxOXZpY0lfWXZFMUNxWTJmR2dOY2tuZEphWHF5ZVNYUUVaQ2dMY0tud1RnRkdZLWh6M0VxM3BZcXhLaU45dml4blpzdVBzVWdjQkxkS0FtR2xB?oc=5",
+   "source": "Dexerto",
+   "title": "League of Legends pro Rookie steps down from Invictus Gaming",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMzZpbThfX3RXSjNsU0Zjd05wM1VOenQtQ25pUkxTTnlBM0J2VUQzS0M0d1dCTkdvWjYwTHQ0Y0EtQTFVNXUzMFVrcXVWNkozSzFVRVVHdFhFMVViOXoyemltcHhXV2xzSVpuekIyTHpIUmxna1Z4VlctVS1SR3BuQ2VFTm56LXR1QnRYWjIyV1ljMHdzN0ZFSV9DblVXX1pDSU5nTWszSVV3RGloTGJR?oc=5",
    "published": "2026-12-09T08:00:00+00:00",
-   "summary": "Team WE releases 5 players from the 2026 LPL Split 3 roster Sheep Esports",
+   "summary": "League of Legends pro Rookie steps down from Invictus Gaming Dexerto",
    "teams": [
-    "Team WE"
+    "Invictus Gaming"
    ],
    "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure"
+   ],
+   "reasons": [
+    "a player or coach leaves"
+   ]
   },
   {
    "game": "cs2",
@@ -7676,209 +7862,17 @@
    "reasons": [
     "a new player joins; no record with the team yet"
    ]
-  },
-  {
-   "game": "valorant",
-   "source": "Players",
-   "title": "NRG Withdraws from Red Bull Home Ground 2026 Due to Visa Issues — ENVY Takes Their Slot",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNblA2eDBYZ0d3RGgwZ3hvaFJPZ3NPZldVd1FLaGluMzE5a3RSWUJibEFJN191QjV2ZnBrNTZtWS1JM0V1VWI3Sm1YMUNlQ2xTUlZBZzdhZmpTSm9WZFlkeHk5bnE4ZVZTaFNTVWtpNHlSaWFEV19paXlEVmJhQjRfaDEzWTdUY3ZNZDF2dlIwVFMxOUp0TjN0SFBFajVrczhkNm5HWkFZNDJ3aHlpQmRlVGJPdkFiMHoz0gHAAUFVX3lxTE5SZFRKR2pGLUMteDZiaGl5ZFVIYzNHdy1ad1RnUHc3NDJYS3RHb2RmbG9LZ2NsVW10RGl5SjNLU3dtdE5TOFplUFpwUWI3M0ItaDFWUE85OFVMMUl5VkdPVEk5aTlmOEhYVGN5TEk3eFpOUEVpYWhSLTNnaEpCaHRETFV2VlFlRnNlcWRtODQ0U3dvS09MMWJzbXRvTVplRGFLZi1KY04yUk8yLUNZelNMY2xBOGl0QlBWR0g5Q3pfaw?oc=5",
-   "published": "2026-12-08T16:28:56+00:00",
-   "summary": "NRG Withdraws from Red Bull Home Ground 2026 Due to Visa Issues — ENVY Takes Their Slot Players",
-   "teams": [
-    "ENVY",
-    "NRG"
-   ],
-   "players": [],
-   "score": -2,
-   "grade": "negative",
-   "rules": [
-    "visa"
-   ],
-   "reasons": [
-    "a player may not be able to travel or play"
-   ]
-  },
-  {
-   "game": "lol",
-   "source": "懂球帝",
-   "title": "Disguised unveil 2027 LCS roster led by jungler Contractz",
-   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9CWDNiODlMN2dmOXloemZGS0lERUF5NjhUTkhEWUxIQS10dXZZSjZmWnA5UDd0SFNETnNvcTlWRkt6U2ZKMm95eE42WjNUZWs?oc=5",
-   "published": "2026-12-08T16:05:00+00:00",
-   "summary": "Disguised unveil 2027 LCS roster led by jungler Contractz 懂球帝",
-   "teams": [
-    "Disguised",
-    "Shopify Rebellion"
-   ],
-   "players": [
-    {
-     "name": "Contractz",
-     "team": "Shopify Rebellion"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "dota2",
-   "source": "Esports News UK",
-   "title": "LGD Gaming come from behind to beat second-ranked PARIVISION at DreamLeague Season 30",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWFBSMmR2LXlXQ0daTFNXLUZoSVRsaG80dFhtQnJSbVVWN1B6bWwySHFuS2J4cldBS1hRbFUwbHNaS0stSU82bXdNODh5WUxkVVdJUVV1dHVPOHhwbzg3ZEk3SXd0Z1JHcmNoNkdqVllXZnFFYlFZV3lZMUgwa2twcGFkbjVfWk5rLVRmeUNFNHBvQW5qMzdSTkpfSU5PVC0zTGY4elhKQnlBVXBNUXRNdU5xVWZ5aEtpczlyWkhIMlJLQQ?oc=5",
-   "published": "2026-12-08T15:40:47+00:00",
-   "summary": "LGD Gaming come from behind to beat second-ranked PARIVISION at DreamLeague Season 30 Esports News UK",
-   "teams": [
-    "LGD Gaming",
-    "PARIVISION"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Sheep Esports",
-   "title": "NS Ivy: \"We need to sort out overlapping roles and review strategies tailored to the new patch\"",
-   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPcTR0aW5DYlI5Q2lWUEM0YjUzWTJBU0Z6SjZ1ejJNeGx6M3hGeW5kcFBzLURRbE1YTlhYTFk2X0lzcVM1cFhiWDMtSWR3YWNMUXlrdFhySmFuS21OekVwSGRZYkdUV21MZklVSm9KekpSMXZNMU9xNzlpWDVGSEdjVmtIOVRFQ0pHd2dIVUMtNjY2clBWOWVXcDVZeVNwVkprZlhUX2p4bzBkMXVTN0haU2FiSmNBSnM2UnRxUW1sVTBrV28yWDZRTmJieGswdw?oc=5",
-   "published": "2026-12-08T13:25:07+00:00",
-   "summary": "NS Ivy: \"We need to sort out overlapping roles and review strategies tailored to the new patch\" Sheep Esports",
-   "teams": [
-    "Nongshim RedForce"
-   ],
-   "players": [
-    {
-     "name": "Ivy",
-     "team": "Nongshim RedForce"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Insider Gaming",
-   "title": "NRG to Miss Red Bull Home Ground with Visa Issues",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNkZEWTcyQjN6aC1pM1FkblBJYWJTSTFIQi1OZU05M2R6MkxmYjJyR2cyYWFGc3kwN3lWSWgxX1B2czUtQzRVM0VGVF9wWGs0ai1xMmI0QVU0Ym9nRlJXdWJWaDF6LUpWZU16eFBXTHo1Wk5VUVVjZXZzTzlkOEh4eE8taw?oc=5",
-   "published": "2026-12-08T12:33:25+00:00",
-   "summary": "NRG to Miss Red Bull Home Ground with Visa Issues Insider Gaming",
-   "teams": [
-    "NRG"
-   ],
-   "players": [],
-   "score": -2,
-   "grade": "negative",
-   "rules": [
-    "visa"
-   ],
-   "reasons": [
-    "a player may not be able to travel or play"
-   ]
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "huNter-: \"The last couple of months were one of the toughest periods in my career, but we just kept believing\"",
-   "link": "https://www.hltv.org/news/46190/hunter-the-last-couple-of-months-were-one-of-the-toughest-periods-in-my-career-but-we-just-kept-believing",
-   "published": "2026-12-08T12:30:00+00:00",
-   "summary": "huNter- emphasises shutting out the noise and only caring about what happens inside the practice room.",
-   "teams": [
-    "G2"
-   ],
-   "players": [
-    {
-     "name": "huNter-",
-     "team": "G2"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "escorenews.com",
-   "title": "\"How am I supposed to control this shit?\" Hally and magixx argument in Singapore revealed by Spirit",
-   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNdDgzakFFUzhsdjZFMXJTaVNIR21jTW9Ya3VHU1dOSS1zdURZQnpESS1nTXl2TXdRYkRSQjdadnRqNzVxNXZkc1NLUlZ0VkNfVGI3NS1lRnhjYk5BTVJWNmFPVm1vNlNOY1ZoZXkxX19uNkpBa3RNTlVKaGZCZUk5bDBoMERTUTEzM05Obnd4TGs4Yjg1RmI1WnpzQ2NKamlHazhpRXhpaWZMYmhIX0VlVXh0elJlR0FmaE5Dcml4OG5KTzE1Y2ZVU3VTWF9PZU5zSnBNTQ?oc=5",
-   "published": "2026-12-08T12:25:00+00:00",
-   "summary": "\"How am I supposed to control this shit?\" Hally and magixx argument in Singapore revealed by Spirit escorenews.com",
-   "teams": [
-    "Spirit"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Shunn joins CTBC Flying Oyster in the LCP",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNUxwWVZ0MmRIbkxTRld2MmxvMURIbEk1WE5QMHBFNUlYQ0h6Y3o1TzNvVDZBMVZOTFVMVnA4Z0xtYmwtM1VpWmpQeDJZbTJwdW5lN0pxWFN5TFZidTIzc0dUajZRcmZUOVNCbHJPZ1hWdnotb3pxajU3Y0dhNDM0SEhLZ2s0VklWcGpjVGVB?oc=5",
-   "published": "2026-12-08T11:57:18+00:00",
-   "summary": "Shunn joins CTBC Flying Oyster in the LCP Sheep Esports",
-   "teams": [
-    "CTBC Flying Oyster"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "mithR leaves JiJieHao",
-   "link": "https://www.hltv.org/news/46207/mithr-leaves-jijiehao",
-   "published": "2026-12-08T10:58:00+00:00",
-   "summary": "The Danish coach is taking a break from activity after a hectic year.",
-   "teams": [
-    "JiJieHao"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "coach"
-   ],
-   "reasons": [
-    "a coaching change"
-   ]
-  },
-  {
-   "game": "dota2",
-   "source": "Robinhood",
-   "title": "December 8, 2026: Red John vs. Zero Tenacity Esports Prediction Market",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMk4xMU5CeVZEVWo2Q3J6WVJyTWt6cl9QaWtadEozOV9nbHlKTFd0bVNzdDlydUhHSG1LMnQ0TEZBQi1OdU1pVFBHRlE0TnpyMldLOFR0QzBWV3ZQWWlkUWdlakgwNFRLenprNTljbzJUd3czR3BEOVhBM2lVczRhV0p6d3BidWh6RlBWb0xxaWlCNUx2dTR0WjgzU1RKbjZpY1E?oc=5",
-   "published": "2026-12-08T08:22:14+00:00",
-   "summary": "December 8, 2026: Red John vs. Zero Tenacity Esports Prediction Market Robinhood",
-   "teams": [
-    "Red John",
-    "Zero Tenacity"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
   "cs2": {
+   "DENDELE": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "benched"
+    ]
+   },
    "Wildcard": {
     "score": -1,
     "items": 2,
