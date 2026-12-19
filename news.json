@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T15:09:02.477644+00:00",
+ "generated_at": "2026-12-19T19:15:42.872323+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,7 +61,7 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 89,
+   "items": 93,
    "error": null
   },
   {
@@ -79,25 +79,25 @@
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 83,
+   "items": 88,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 52,
+   "items": 51,
    "error": null
   },
   {
    "game": "cs2",
    "source": "HLTV",
-   "items": 10,
-   "error": null
+   "items": 0,
+   "error": "403 Client Error: Forbidden for url: https://www.hltv.org/rss/news"
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 52,
+   "items": 49,
    "error": null
   },
   {
@@ -109,22 +109,75 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 26,
+   "items": 25,
    "error": null
   },
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 45,
+   "items": 44,
    "error": null
   }
  ],
  "items": [
   {
+   "game": "valorant",
+   "source": "destroy all fanboys!",
+   "title": "Sharper Esport beat Kryon Esports in VCT Pacific LCQ",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRU1UOWdnX0VVTEVVUGFCZ0tmeVp4ZkhPXzg4SUpzYU10QTRwUEMtTzJlRFV1Tlk1SWdvRjlZS1FhZjJSYnlmRVlPVWlDTkNwajlBZmVHbHBZU19zNnFHTWFTS2FXaVVtWHZWTXlzR3ZDT29zZG5VOWdDZm4xVjMwdlpoWGVocUk0MlVWTy1vVWdselJl?oc=5",
+   "published": "2026-12-19T18:01:50+00:00",
+   "summary": "Sharper Esport beat Kryon Esports in VCT Pacific LCQ destroy all fanboys!",
+   "teams": [
+    "Sharper Esports"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "League of Legends 2027 Patch Schedule",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaEVfZmF4NDVnTTRWc3dfMEU0NUx2MzNoRnZWS3Q1aGR3RFp0NHdaY3haVDVhSlVkdkFiN0c5dG1BZUJtaXpPXy10UnNuQlFYWjZod2VpQmp2UnhIY1pxX1JpOEhnM0hsU0JiSVVnQTdEdzhrd3U3S0FRVTRUTGJ3MTNqb2swdUI5?oc=5",
+   "published": "2026-12-19T17:59:51+00:00",
+   "summary": "League of Legends 2027 Patch Schedule Sheep Esports",
+   "teams": [
+    "SU Esports"
+   ],
+   "players": [
+    {
+     "name": "Patch",
+     "team": "SU Esports"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Esports News UK",
+   "title": "Sharper Esport overturn opening map to see off Kryon Esports in VCT Pacific LCQ",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRnY3OUJESFRMVTFHaGNwRVNtQ0Vwa1RkSnlrRXUyQURIbzhuYjZtbTBYeXdpQ0RFTzNTZl80dzlvWTFTT3JnUWdtX09DSU5uQm1NWkpWa3Q5NHI1cmQwaTJIdEVYdmZNSnR2TzNjbUZCdW9aUU1kanZZOHYta2dUMjhTQ3BYek95QjZ6SllNemxxWnhyZ0cwWDVocmJDM3lYLUpOX3hPVGNxYTdLcEdyNlE4Z182S0lLa1E?oc=5",
+   "published": "2026-12-19T15:06:56+00:00",
+   "summary": "Sharper Esport overturn opening map to see off Kryon Esports in VCT Pacific LCQ Esports News UK",
+   "teams": [
+    "Sharper Esports"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "lol",
    "source": "Sheep Esports",
    "title": "Invictus Gaming welcomes Zika, Elk, and head coach BigWei ahead of 2027 LPL season",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUzV1RGZVeTRNZTl4WW9QVTlkWllnRjkxaGpFZTBsMlV6NWp2SUh0WUV1NFRtaUZXRUI0eTdzelByb3V0X292STNPT1praEhOeVNYVWZIM2VqNTZ3NHJLYnhCQm5rVHBlQnZXVl9TQ0FBZENqc1BHd01tN1NYRi1kTmpPMXY0U3FGYmlaVGktS1cxbDZGUklKdjFYOXcybDBXUkpJdzhmMmxDYTBVcF9FV3M1bVBSSHBmZDAwaV93T2RCdw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcXhpRE8xTzhNenBDU0VqVzhOWnktWkJSWDJvenZuRkxyOVNjc0xPMWZuSW1PWC03ME9sLUxiMGxLTXNkUUdKZUdDVzg4UGxZQ0VLM1YzVUIyR3ZLTzdlSlJvcUNZdU5PU0QtZl9aQXgzbmw0X19WVUc3elZPTlZzZkJxeWpBT2ZRaGF3WEk4Y05OVXBWQThzSmpJU0I3Y3ZjcU5FZjd0QjY5Wkw0UzZWYWZOa1ZLaXppbVV3Z19n?oc=5",
    "published": "2026-12-19T14:40:00+00:00",
    "summary": "Invictus Gaming welcomes Zika, Elk, and head coach BigWei ahead of 2027 LPL season Sheep Esports",
    "teams": [
@@ -242,7 +295,7 @@
    "source": "Skin.Club Community",
    "title": "BC.Game reach the eXTREMESLAND 2026 playoffs",
    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdGw4a295SjdDQzlTY1MzeFpZZmxmendHUERTaGItTllrUUstOWZ1cndtR1E1bFlYVEVVWlNQOTRDQnc1YkQwVGhpX0ZVTXViWmVpR20zUkVxdXpkMk9hdzVYSWZtXzZNRTZNcGhoSkRzajRmYzdyYjl4anhWT19ZWE1peXRnLWM?oc=5",
-   "published": "2026-12-19T11:30:17+00:00",
+   "published": "2026-12-19T11:39:35+00:00",
    "summary": "BC.Game reach the eXTREMESLAND 2026 playoffs Skin.Club Community",
    "teams": [
     "BC.Game"
@@ -270,14 +323,15 @@
    "reasons": []
   },
   {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Top Esports completed Roster for LPL 2027",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWnNrM3Rrb0FfOXlGWmwxVlRtWjQxRHd4TjFfdmIwZnVsZzFtc1BSN3hfT0s3dHp0RnBOREo1VW5UVVJQcWRoX3ZCNlgzTTNNQm42YUtIUWtNQWx5T1pRYVB0eUczVXRQNFh3YWpzdEY3YjlZaFRiUlBlY0pSMjBHRnlJTjNTN0VtTmxJc2Vn?oc=5",
-   "published": "2026-12-19T11:15:45+00:00",
-   "summary": "Top Esports completed Roster for LPL 2027 Sheep Esports",
+   "game": "cs2",
+   "source": "Skin.Club Community",
+   "title": "fnatic beat magic to qualify for ESL Pro League Season 25",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRmUwMHFpUjFoWDFkY0F4Q0pBSVVMSm9idjQ3RjBNamRtVTR0VWVHRV9yVVlLMFh1MGRFZHhwd2QxM0w4cDNtaDhtNmxhZm9pM3Npc01IMUV1T1hvRnNMVW1iQjgzSEllNDFjZDJobHl2dFdkNDdweTRLREF2VlZsWWh3NWY2X3pLVmV2Mm5pNnZFNDRIN2hRag?oc=5",
+   "published": "2026-12-19T11:24:23+00:00",
+   "summary": "fnatic beat magic to qualify for ESL Pro League Season 25 Skin.Club Community",
    "teams": [
-    "Top Esports"
+    "fnatic",
+    "magic"
    ],
    "players": [],
    "score": 0,
@@ -286,15 +340,14 @@
    "reasons": []
   },
   {
-   "game": "cs2",
-   "source": "Skin.Club Community",
-   "title": "fnatic beat magic to qualify for ESL Pro League Season 25",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRmUwMHFpUjFoWDFkY0F4Q0pBSVVMSm9idjQ3RjBNamRtVTR0VWVHRV9yVVlLMFh1MGRFZHhwd2QxM0w4cDNtaDhtNmxhZm9pM3Npc01IMUV1T1hvRnNMVW1iQjgzSEllNDFjZDJobHl2dFdkNDdweTRLREF2VlZsWWh3NWY2X3pLVmV2Mm5pNnZFNDRIN2hRag?oc=5",
-   "published": "2026-12-19T11:14:54+00:00",
-   "summary": "fnatic beat magic to qualify for ESL Pro League Season 25 Skin.Club Community",
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "Top Esports completed Roster for LPL 2027",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWnNrM3Rrb0FfOXlGWmwxVlRtWjQxRHd4TjFfdmIwZnVsZzFtc1BSN3hfT0s3dHp0RnBOREo1VW5UVVJQcWRoX3ZCNlgzTTNNQm42YUtIUWtNQWx5T1pRYVB0eUczVXRQNFh3YWpzdEY3YjlZaFRiUlBlY0pSMjBHRnlJTjNTN0VtTmxJc2Vn?oc=5",
+   "published": "2026-12-19T11:15:45+00:00",
+   "summary": "Top Esports completed Roster for LPL 2027 Sheep Esports",
    "teams": [
-    "fnatic",
-    "magic"
+    "Top Esports"
    ],
    "players": [],
    "score": 0,
@@ -479,6 +532,28 @@
     "Karmine Corp"
    ],
    "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Dot Esports",
+   "title": "Diable transfer reportedly underway as BNK FearX talk with LCK orgs",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQXBKZ0RsNUhqZHI2SmFKenJTVHZpR3Q3OHRScGU3UzJ5cFVCSEhKWXg4SDFIYTc2dHpmQzFZOTV2ZFNseXdpWWkwd3VoOFFmWnRqNXRYWmt2RHBUdzh3VVdET2gwamoxT3lvRXBGMWVJRDNCR0x0UmNIanRLemxrNDBIQlpSX1hRTjBYNExWcw?oc=5",
+   "published": "2026-12-19T00:54:45+00:00",
+   "summary": "Diable transfer reportedly underway as BNK FearX talk with LCK orgs Dot Esports",
+   "teams": [
+    "BNK FearX",
+    "Nongshim RedForce"
+   ],
+   "players": [
+    {
+     "name": "Diable",
+     "team": "Nongshim RedForce"
+    }
+   ],
    "score": 0,
    "grade": "neutral",
    "rules": [],
@@ -6454,27 +6529,6 @@
    "reasons": []
   },
   {
-   "game": "cs2",
-   "source": "Pley.gg",
-   "title": "frozen on FaZe’s future: “There definitely will be changes”",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE91TVZ5RndZWWtJMEhsUGF3VnJLSHZQUk9YLTJ4YmE0TTYxWm9HRVgtUVJqakx6MDJiX2VWUGFXa3k5a19Zc2RwRlotRTRvWm1LY3pSeFdneVMxSlBuZzktN2huS2xwc3ppRy1QRXNjTzNiUWc?oc=5",
-   "published": "2026-12-10T08:00:00+00:00",
-   "summary": "frozen on FaZe’s future: “There definitely will be changes” Pley.gg",
-   "teams": [
-    "FaZe"
-   ],
-   "players": [
-    {
-     "name": "frozen",
-     "team": "FaZe"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
    "game": "dota2",
    "source": "Dexerto",
    "title": "TI9: OG roster become first back-to-back Grand Finalists at The International",
@@ -6525,6 +6579,27 @@
     {
      "name": "Yatoro",
      "team": "Korb3n Team"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "Pley.gg",
+   "title": "frozen on FaZe’s future: “There definitely will be changes”",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE91TVZ5RndZWWtJMEhsUGF3VnJLSHZQUk9YLTJ4YmE0TTYxWm9HRVgtUVJqakx6MDJiX2VWUGFXa3k5a19Zc2RwRlotRTRvWm1LY3pSeFdneVMxSlBuZzktN2huS2xwc3ppRy1QRXNjTzNiUWc?oc=5",
+   "published": "2026-12-10T08:00:00+00:00",
+   "summary": "frozen on FaZe’s future: “There definitely will be changes” Pley.gg",
+   "teams": [
+    "FaZe"
+   ],
+   "players": [
+    {
+     "name": "frozen",
+     "team": "FaZe"
     }
    ],
    "score": 0,
@@ -6899,14 +6974,14 @@
    "reasons": []
   },
   {
-   "game": "dota2",
+   "game": "valorant",
    "source": "EGamersWorld",
-   "title": "CGN Esports vs Team Liquid Prediction & Betting Tip | VALORANT",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb2g0SUdjSjJWc25BVVNXaTUwQVlsX20taUkya0V3cUo1aXp4clhWX1BtdHhrdU5LZ3MyOEJGSHhVcmlMQ25XUWZFZFZzMHVIZWFEY1hPcWdqSmdJM3NGaWdRUWkyZlNGalU1eUFCTHdXZU9lR3RRd3JJay1nRlBiSzB1Q1V4MVg2VnctQThoYw?oc=5",
+   "title": "FUT Esports vs Aurora Gaming Prediction & Betting Tip | VALORANT",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQT2dCeXdWWVlQejV0UVhWSHlxbFl1Y01Cbk9sSEN0dkZReVFzSDZiUkVrdnJlbnJFeXVBeG5jb19Sei1ZTmRRbEdxTFp0dzdOclNDX2xmcTdoSkhvZUQyOE1mMjVzM3V6YTdfOEZjQ29OSVdJVXJubU1WZUtaSUFtSGNYekdhbUF3WDdsMGF0OC0?oc=5",
    "published": "2026-12-09T17:15:35+00:00",
-   "summary": "CGN Esports vs Team Liquid Prediction & Betting Tip | VALORANT EGamersWorld",
+   "summary": "FUT Esports vs Aurora Gaming Prediction & Betting Tip | VALORANT EGamersWorld",
    "teams": [
-    "Team Liquid"
+    "FUT Esports"
    ],
    "players": [],
    "score": 0,
@@ -6917,12 +6992,12 @@
   {
    "game": "dota2",
    "source": "EGamersWorld",
-   "title": "FUT Esports vs Aurora Gaming Prediction & Betting Tip | VALORANT",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQT2dCeXdWWVlQejV0UVhWSHlxbFl1Y01Cbk9sSEN0dkZReVFzSDZiUkVrdnJlbnJFeXVBeG5jb19Sei1ZTmRRbEdxTFp0dzdOclNDX2xmcTdoSkhvZUQyOE1mMjVzM3V6YTdfOEZjQ29OSVdJVXJubU1WZUtaSUFtSGNYekdhbUF3WDdsMGF0OC0?oc=5",
+   "title": "CGN Esports vs Team Liquid Prediction & Betting Tip | VALORANT",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb2g0SUdjSjJWc25BVVNXaTUwQVlsX20taUkya0V3cUo1aXp4clhWX1BtdHhrdU5LZ3MyOEJGSHhVcmlMQ25XUWZFZFZzMHVIZWFEY1hPcWdqSmdJM3NGaWdRUWkyZlNGalU1eUFCTHdXZU9lR3RRd3JJay1nRlBiSzB1Q1V4MVg2VnctQThoYw?oc=5",
    "published": "2026-12-09T17:15:35+00:00",
-   "summary": "FUT Esports vs Aurora Gaming Prediction & Betting Tip | VALORANT EGamersWorld",
+   "summary": "CGN Esports vs Team Liquid Prediction & Betting Tip | VALORANT EGamersWorld",
    "teams": [
-    "Aurora Gaming"
+    "Team Liquid"
    ],
    "players": [],
    "score": 0,
@@ -7260,22 +7335,6 @@
   },
   {
    "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Team WE releases 5 players from the 2026 LPL Split 3 roster",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVHVsM0FNOUJTNnpnMWQwZzVqcy1sbVhJUXpvOVhGX1dzMVFuYV9RYWIyMjlrVW5vRHNvOXFUanp3N2MyVFhDZER3OVRJSHhmdGxCTHFxOXZpY0lfWXZFMUNxWTJmR2dOY2tuZEphWHF5ZVNYUUVaQ2dMY0tud1RnRkdZLWh6M0VxM3BZcXhLaU45dml4blpzdVBzVWdjQkxkS0FtR2xB?oc=5",
-   "published": "2026-12-09T08:00:00+00:00",
-   "summary": "Team WE releases 5 players from the 2026 LPL Split 3 roster Sheep Esports",
-   "teams": [
-    "Team WE"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
    "source": "Dexerto",
    "title": "League of Legends pro Rookie steps down from Invictus Gaming",
    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMzZpbThfX3RXSjNsU0Zjd05wM1VOenQtQ25pUkxTTnlBM0J2VUQzS0M0d1dCTkdvWjYwTHQ0Y0EtQTFVNXUzMFVrcXVWNkozSzFVRVVHdFhFMVViOXoyemltcHhXV2xzSVpuekIyTHpIUmxna1Z4VlctVS1SR3BuQ2VFTm56LXR1QnRYWjIyV1ljMHdzN0ZFSV9DblVXX1pDSU5nTWszSVV3RGloTGJR?oc=5",
@@ -7370,6 +7429,22 @@
    "reasons": [
     "a regular is out of the lineup"
    ]
+  },
+  {
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "Team WE releases 5 players from the 2026 LPL Split 3 roster",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVHVsM0FNOUJTNnpnMWQwZzVqcy1sbVhJUXpvOVhGX1dzMVFuYV9RYWIyMjlrVW5vRHNvOXFUanp3N2MyVFhDZER3OVRJSHhmdGxCTHFxOXZpY0lfWXZFMUNxWTJmR2dOY2tuZEphWHF5ZVNYUUVaQ2dMY0tud1RnRkdZLWh6M0VxM3BZcXhLaU45dml4blpzdVBzVWdjQkxkS0FtR2xB?oc=5",
+   "published": "2026-12-09T08:00:00+00:00",
+   "summary": "Team WE releases 5 players from the 2026 LPL Split 3 roster Sheep Esports",
+   "teams": [
+    "Team WE"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
   },
   {
    "game": "cs2",
@@ -7796,85 +7871,6 @@
     "Zero Tenacity"
    ],
    "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Sheep Esports",
-   "title": "Team Liquid completed roster for VCT EMEA 2027",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMGVrLUFEendvTkRab2s0bWpnajZSa241NVd1Q2lhOERhV3FXNV9TSGpmNmJyeGlCLUx5OVdWV3VnS2VidUE4M1JmbzcxZHRKMEFzaGVuNS14UGF6UHNlOUhRYjFCRnFMVmIzZFU0R01DT0J3dkFwcVB5WEhVZTBGbHNGb0Fna0RNNkFadEJwSXV6YjhC?oc=5",
-   "published": "2026-12-08T08:00:00+00:00",
-   "summary": "Team Liquid completed roster for VCT EMEA 2027 Sheep Esports",
-   "teams": [
-    "Team Liquid"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Sheep Esports",
-   "title": "Sources: Kicks set to return to Team Liquid for VCT EMEA 2027 season",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOa3kzMVNjQlFxanZsaVBzLVJmQm1ZQVBnYmItam42dGpkeHVDdVNmVDlzc2k0THRUNERXaE5VU19RN0dQUi01U0RnZkkzeUM4TTBJZ2ZINlJGbXhQdzRJeUZjTGdpZHMxcmJORHdlbnZzY19OZUZmRllTRDhxSnZMM25sZTVRWmg2VFlJXzlPcFJyR2VDVndUUm9FUmJYODFGS2lGbW5kR0ZHMjdEbTdPeQ?oc=5",
-   "published": "2026-12-08T08:00:00+00:00",
-   "summary": "Sources: Kicks set to return to Team Liquid for VCT EMEA 2027 season Sheep Esports",
-   "teams": [
-    "Team Liquid"
-   ],
-   "players": [
-    {
-     "name": "Kicks",
-     "team": "Team Liquid"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "dota2",
-   "source": "escorenews.com",
-   "title": "Misha: Puppey to build team with Satanic, Collapse, and zai as position 4",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPU1hTQ0xDby0xWjJZaE1nM19QSkthb3NJUXNHc3V1XzZsYUdCcHBkNFVyZElvSWRSbFU1UHlyWWlMeEx6ekxYVHpwWXgyYWVxdUx2SFlZaDFHZGpSOFlsWFUzYVJmSEFUTUt2MHhpU2o1Nm81TW5ZbDFDY09ib1FrZ3RQWGpTSEVRS1BmNVVDcUllcjZNY0tYVF9tdEtzbTBZR3pBbWdZWlJtb3M5OEdELURQX0E?oc=5",
-   "published": "2026-12-08T08:00:00+00:00",
-   "summary": "Misha: Puppey to build team with Satanic, Collapse, and zai as position 4 escorenews.com",
-   "teams": [
-    "PARIVISION"
-   ],
-   "players": [
-    {
-     "name": "Satanic",
-     "team": "PARIVISION"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "Skin.Club Community",
-   "title": "donk stands out in CS2 first-shot movement analysis",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOek5HS0hfNmFsUFN2TDMzLVBwU3FNU1FuaUU1U2dXdUdsdkU5RVFIX3E5bENVVHNtV2ppaVlodDBHOVN1SHJMSFBhZURDM2U4ZC1mX25WNUxBQlk3MDJWWHljd2s1dFhIZkJTVlR1blRFWHdnbzNTYmx2b2xzSEI2MHJvR1NScHE2OW5KbVliYnpzTm5ibmdLTnRNN2tReDZzcG02MjFqMFg1TloyTk0w?oc=5",
-   "published": "2026-12-08T08:00:00+00:00",
-   "summary": "donk stands out in CS2 first-shot movement analysis Skin.Club Community",
-   "teams": [
-    "Spirit"
-   ],
-   "players": [
-    {
-     "name": "donk",
-     "team": "Spirit"
-    }
-   ],
    "score": 0,
    "grade": "neutral",
    "rules": [],
