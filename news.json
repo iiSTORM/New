@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T11:00:26.125064+00:00",
+ "generated_at": "2026-12-25T18:57:16.606992+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,25 +61,25 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 61,
+   "items": 58,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 51,
+   "items": 47,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 23,
+   "items": 24,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 74,
+   "items": 75,
    "error": null
   },
   {
@@ -97,13 +97,13 @@
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 46,
+   "items": 47,
    "error": null
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 50,
+   "items": 47,
    "error": null
   },
   {
@@ -115,11 +115,83 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 38,
+   "items": 37,
    "error": null
   }
  ],
  "items": [
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "Top 20 players of 2026: xertioN (18)",
+   "link": "https://www.hltv.org/news/46313/top-20-players-of-2026-xertion-18",
+   "published": "2026-12-25T16:00:00+00:00",
+   "summary": "Taking on the mantle of in-game leader did little to disrupt xertioN's individual consistency, as the Israeli rifler secures his third consecutive HLTV Top 20 appearance, brought to you by 1xBet, SkinClub and ATK Gear.",
+   "teams": [
+    "MOUZ",
+    "BANGARANGA"
+   ],
+   "players": [
+    {
+     "name": "xertioN",
+     "team": "MOUZ"
+    },
+    {
+     "name": "rifler",
+     "team": "BANGARANGA"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "Pley.gg",
+   "title": "zont1x out of Spirit lineup a year after his return",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5aZ01maU13Z3RWTGxvRTRmRDYtQllMWTNTQ0c2dXNkcGMzQ3N1Skh6RE0xNjJNV0RvRUVzMXNIQ3ZWUTI4anRRY2c0eGUwS2RHNEFoRTZVRW5ZQ3hTamIyb3VUQnc0RHBhajRJUDVEQ1hHS0JvbjdDclFfNXo?oc=5",
+   "published": "2026-12-25T15:27:20+00:00",
+   "summary": "zont1x out of Spirit lineup a year after his return Pley.gg",
+   "teams": [
+    "Spirit"
+   ],
+   "players": [
+    {
+     "name": "zont1x",
+     "team": "Spirit"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "Spirit bench zont1x",
+   "link": "https://www.hltv.org/news/46312/spirit-bench-zont1x",
+   "published": "2026-12-25T15:09:00+00:00",
+   "summary": "The Ukrainian's second stint with Spirit comes to an end after a year.",
+   "teams": [
+    "Spirit"
+   ],
+   "players": [
+    {
+     "name": "zont1x",
+     "team": "Spirit"
+    }
+   ],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "benched"
+   ],
+   "reasons": [
+    "a regular is out of the lineup"
+   ]
+  },
   {
    "game": "lol",
    "source": "Sheep Esports",
@@ -135,6 +207,32 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Sheep Esports",
+   "title": "Sources: oonzmlp set to join KIWOOM DRX ahead of next VCT Pacific qualifier",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZnE5RmpmNGRfeEpuekh6NnFaZHQ4VXlELW93RkExb05lMlp0OWdpcjZ3VmxSaTZQNG1FMDQxTm1SRGRpMmNrVkxtMmtDNmJhdWliM052dGxOS0JLNG8wNlotUUxDT18tT3JETWlRUmEzZHlCU2VJdTJHcFlJUjZWVWhOZjBLNWJCWXlSMi1ONVk2VnRJczJHRzVJdC0xYS1kQWpmeW9SQko0U2laX184Zg?oc=5",
+   "published": "2026-12-25T08:00:00+00:00",
+   "summary": "Sources: oonzmlp set to join KIWOOM DRX ahead of next VCT Pacific qualifier Sheep Esports",
+   "teams": [
+    "KIWOOM DRX",
+    "VARREL"
+   ],
+   "players": [
+    {
+     "name": "oonzmlp",
+     "team": "VARREL"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
   },
   {
    "game": "valorant",
@@ -160,28 +258,6 @@
    "reasons": [
     "a new player joins; no record with the team yet"
    ]
-  },
-  {
-   "game": "lol",
-   "source": "Dot Esports",
-   "title": "Diable transfer reportedly underway as BNK FearX talk with LCK orgs",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQXBKZ0RsNUhqZHI2SmFKenJTVHZpR3Q3OHRScGU3UzJ5cFVCSEhKWXg4SDFIYTc2dHpmQzFZOTV2ZFNseXdpWWkwd3VoOFFmWnRqNXRYWmt2RHBUdzh3VVdET2gwamoxT3lvRXBGMWVJRDNCR0x0UmNIanRLemxrNDBIQlpSX1hRTjBYNExWcw?oc=5",
-   "published": "2026-12-24T22:53:24+00:00",
-   "summary": "Diable transfer reportedly underway as BNK FearX talk with LCK orgs Dot Esports",
-   "teams": [
-    "BNK FearX",
-    "Nongshim RedForce"
-   ],
-   "players": [
-    {
-     "name": "Diable",
-     "team": "Nongshim RedForce"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "cs2",
@@ -241,6 +317,22 @@
     "Legends Gaming",
     "Team Spirit",
     "Team Spirit Academy"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "dota2",
+   "source": "Decrypt",
+   "title": "Dota 2: Legends Gaming vs Pandilo Brothers (BO3) - Esports Pro Circuit Seed Stage Group A",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOUxJYzNybVRpNFVEZk1NNXZGa2VJLWtrWk1kVC04aUI3dUpCMHBBSm9WV0g1NV9YS3NqRXY0bDJFSDBVbHpjVDItN01velFRdnJLeFdydEpObm1jLVNybkNvRlZaV2lCTWpCUFVNRXZ4QXA2S200eW5QaXBjc0stYXZGLXhUSnMyUXhDejRtRzNBVHpLMFdTWWMzTHB4NTBSSF9IWmtDblUxSjFYYXktR3pvaWQ?oc=5",
+   "published": "2026-12-24T16:49:00+00:00",
+   "summary": "Dota 2: Legends Gaming vs Pandilo Brothers (BO3) - Esports Pro Circuit Seed Stage Group A Decrypt",
+   "teams": [
+    "Legends Gaming"
    ],
    "players": [],
    "score": 0,
@@ -1647,6 +1739,26 @@
   },
   {
    "game": "valorant",
+   "source": "Dot Esports",
+   "title": "Sentinels set to sign 2 Brazilian world champions to VALORANT roster",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSGtaU0hSLTkybGpFRi1DZTBXV09CSVQ0V2VKZUdHbjVXTl94M0doN0pLUzdQVlBPTzJhc3NQTnBCSEVwUFBUSXdpWmZKVWFiVHJTN01jWnoxTDh5anp5R2s2RXpoeVhGcElPNDF5cFllS2duY1Z4dEhMRFZiZHRYbnNPZWVDVE4wTmJxbFZJRW1BVkZmRlhxN0N3OHE1bkRrY3lpSHZkVjQ?oc=5",
+   "published": "2026-12-21T19:51:00+00:00",
+   "summary": "Sentinels set to sign 2 Brazilian world champions to VALORANT roster Dot Esports",
+   "teams": [
+    "Sentinels"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
+  },
+  {
+   "game": "valorant",
    "source": "TechnoSports Media Group",
    "title": "BABYBAY Joins Weibo Gaming for VCT China 2027",
    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBiLWtQN1dRcW5WcFpsUkVfNnhTT21KYTBDM0tWWGYwdUtHSlJpcUlsX1F5bGNGazlDaXB5bUszMFJjNjFjeWVaZnVZVmZuZkFwbjdoM3RiVC1Mc0hib1Y3RF9RS29IenhWbEdUS29DZlV5YVZBc29aNg?oc=5",
@@ -2216,13 +2328,13 @@
   },
   {
    "game": "dota2",
-   "source": "Decrypt",
-   "title": "Dota 2: Troll Division vs V (BO3) - Esports Pro Circuit Seed Stage Group B",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcG0tVXUwTWI4am1pZExfTjJlRC1BMTIyYlhzVjlvaEVFSktxdkYtbUFtY19pTVpqY2VaZWNRcFpid0w1aDFwVGF6UHB0SGlyWEg1aTRDQTRaQTB3WXdGSGljUzVSdDFlSm9fQVR1WW02RmEtSk93S01yd19TNDZSMHFlbThRMGRGTXlxQTVsYktfNnpvYUhpM2xzaVpoUWI0U215TzZn?oc=5",
+   "source": "LawInSport",
+   "title": "ESIC issues sanctions against two players from Dota 2 team “The Warriors”",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPV0xQQ3BhLU52WTdKcm1jLWwyVVNoUVc2UzlyazA0bS1fY1FlS2xFMDZHTnlVSjJWNWRMYWlvWlJoX0NfMWtWLUlxZ1ZuTDdoRUwwYVAxUDExVzdzSGZFb1ZQUXhZSnlmc1RLZ2VVNlNfRmwzV1ZUUWpkNXJucm1zYVJNUVUzX2k5R1J4am5fVDU5b3RteWxRaGNIdkRmSTVUY0JrSnJyX1JRZG1JMWZmb2NUc2hMNjRX?oc=5",
    "published": "2026-12-21T08:00:00+00:00",
-   "summary": "Dota 2: Troll Division vs V (BO3) - Esports Pro Circuit Seed Stage Group B Decrypt",
+   "summary": "ESIC issues sanctions against two players from Dota 2 team “The Warriors” LawInSport",
    "teams": [
-    "V"
+    "The Warriors"
    ],
    "players": [],
    "score": 0,
@@ -2232,13 +2344,13 @@
   },
   {
    "game": "dota2",
-   "source": "LawInSport",
-   "title": "ESIC issues sanctions against two players from Dota 2 team “The Warriors”",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPV0xQQ3BhLU52WTdKcm1jLWwyVVNoUVc2UzlyazA0bS1fY1FlS2xFMDZHTnlVSjJWNWRMYWlvWlJoX0NfMWtWLUlxZ1ZuTDdoRUwwYVAxUDExVzdzSGZFb1ZQUXhZSnlmc1RLZ2VVNlNfRmwzV1ZUUWpkNXJucm1zYVJNUVUzX2k5R1J4am5fVDU5b3RteWxRaGNIdkRmSTVUY0JrSnJyX1JRZG1JMWZmb2NUc2hMNjRX?oc=5",
+   "source": "Decrypt",
+   "title": "Dota 2: Troll Division vs V (BO3) - Esports Pro Circuit Seed Stage Group B",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcG0tVXUwTWI4am1pZExfTjJlRC1BMTIyYlhzVjlvaEVFSktxdkYtbUFtY19pTVpqY2VaZWNRcFpid0w1aDFwVGF6UHB0SGlyWEg1aTRDQTRaQTB3WXdGSGljUzVSdDFlSm9fQVR1WW02RmEtSk93S01yd19TNDZSMHFlbThRMGRGTXlxQTVsYktfNnpvYUhpM2xzaVpoUWI0U215TzZn?oc=5",
    "published": "2026-12-21T08:00:00+00:00",
-   "summary": "ESIC issues sanctions against two players from Dota 2 team “The Warriors” LawInSport",
+   "summary": "Dota 2: Troll Division vs V (BO3) - Esports Pro Circuit Seed Stage Group B Decrypt",
    "teams": [
-    "The Warriors"
+    "V"
    ],
    "players": [],
    "score": 0,
@@ -2295,6 +2407,22 @@
      "team": "Ninjas in Pyjamas"
     }
    ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "VALORANT Esports",
+   "title": "LOUD VS LEV",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9CVlFlYzREeGdITGhMcTJoN0VIZ3F1QzI0NDFLRGRoTGdiaEVTb051ajF4bTh6aWgxblJFWlpCQzJkVnN3N3oxeFZ0V1MwLVhwcFZlM3VRdi1HSW52YXpZZ20tODY3NDRYTFEtZzM0aWFveTVPRjNlX0Jn?oc=5",
+   "published": "2026-12-21T04:19:33+00:00",
+   "summary": "LOUD VS LEV VALORANT Esports",
+   "teams": [
+    "LOUD"
+   ],
+   "players": [],
    "score": 0,
    "grade": "neutral",
    "rules": [],
@@ -2837,8 +2965,8 @@
    "published": "2026-12-20T08:10:41+00:00",
    "summary": "100 Thieves rout hosts Sentinels to go unbeaten at SEN City Classic Pley.gg",
    "teams": [
-    "100 Thieves",
-    "Sentinels"
+    "Sentinels",
+    "100 Thieves"
    ],
    "players": [],
    "score": 0,
@@ -3698,6 +3826,28 @@
    "reasons": []
   },
   {
+   "game": "lol",
+   "source": "Dot Esports",
+   "title": "Diable transfer reportedly underway as BNK FearX talk with LCK orgs",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQXBKZ0RsNUhqZHI2SmFKenJTVHZpR3Q3OHRScGU3UzJ5cFVCSEhKWXg4SDFIYTc2dHpmQzFZOTV2ZFNseXdpWWkwd3VoOFFmWnRqNXRYWmt2RHBUdzh3VVdET2gwamoxT3lvRXBGMWVJRDNCR0x0UmNIanRLemxrNDBIQlpSX1hRTjBYNExWcw?oc=5",
+   "published": "2026-12-19T00:54:45+00:00",
+   "summary": "Diable transfer reportedly underway as BNK FearX talk with LCK orgs Dot Esports",
+   "teams": [
+    "BNK FearX",
+    "Nongshim RedForce"
+   ],
+   "players": [
+    {
+     "name": "Diable",
+     "team": "Nongshim RedForce"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "cs2",
    "source": "The Esports Advocate",
    "title": "OG’s Counter-Strike Company Goes Bankrupt Months After Saying It Could Pay Its Bills",
@@ -3821,12 +3971,12 @@
   {
    "game": "lol",
    "source": "Dexerto",
-   "title": "Fnatic’s Nemesis slams League of Legends’ new Pro View feature",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQek5HaEExRWU4Mk9qVzBHU3JkanhSTjlFZUJMSHpwbjhwcVUyQi1Ja2wwYXIxX2ZYRTJOcFJoR3RkSUgxRVhZTGw1Q1lGWHR4X3NVSVNVYm9DQ205V24wbU5zSUwzdThtWW1QLUozZlU4MDNtV1p4WkI2M3RBYmFLWGwySVB1ZFFtd0FFODFZTkdOc2RoTWlCeTZreC05dw?oc=5",
+   "title": "Top 20 highest earning Apex Legends pros",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWHM1aFNOWndZSWhnTXRwTnlUQzRxN3FHdTdsR2h6RS1tYkNFLVpYc2lYSmtWSnpXWTV1ME9zWjM4WWwybkxPYUJGZkpLRkItRUlRNTNGSU1RVGtPSG8zMjgzMHkwaFFvY29FZ3BUUG9hS0UyaTN3bzNMbmx4ZXRybkUtRm5pNXh0MDBkZGFn?oc=5",
    "published": "2026-12-18T21:03:57+00:00",
-   "summary": "Fnatic’s Nemesis slams League of Legends’ new Pro View feature Dexerto",
+   "summary": "Top 20 highest earning Apex Legends pros Dexerto",
    "teams": [
-    "Fnatic"
+    "Top Esports"
    ],
    "players": [],
    "score": 0,
@@ -3957,12 +4107,12 @@
   {
    "game": "lol",
    "source": "Dexerto",
-   "title": "Top 20 highest earning Apex Legends pros",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWHM1aFNOWndZSWhnTXRwTnlUQzRxN3FHdTdsR2h6RS1tYkNFLVpYc2lYSmtWSnpXWTV1ME9zWjM4WWwybkxPYUJGZkpLRkItRUlRNTNGSU1RVGtPSG8zMjgzMHkwaFFvY29FZ3BUUG9hS0UyaTN3bzNMbmx4ZXRybkUtRm5pNXh0MDBkZGFn?oc=5",
+   "title": "Fnatic’s Nemesis slams League of Legends’ new Pro View feature",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQek5HaEExRWU4Mk9qVzBHU3JkanhSTjlFZUJMSHpwbjhwcVUyQi1Ja2wwYXIxX2ZYRTJOcFJoR3RkSUgxRVhZTGw1Q1lGWHR4X3NVSVNVYm9DQ205V24wbU5zSUwzdThtWW1QLUozZlU4MDNtV1p4WkI2M3RBYmFLWGwySVB1ZFFtd0FFODFZTkdOc2RoTWlCeTZreC05dw?oc=5",
    "published": "2026-12-18T21:03:57+00:00",
-   "summary": "Top 20 highest earning Apex Legends pros Dexerto",
+   "summary": "Fnatic’s Nemesis slams League of Legends’ new Pro View feature Dexerto",
    "teams": [
-    "Top Esports"
+    "Fnatic"
    ],
    "players": [],
    "score": 0,
@@ -4240,7 +4390,7 @@
    ]
   },
   {
-   "game": "cs2",
+   "game": "dota2",
    "source": "Insider Gaming",
    "title": "GG for OG: OG's CS Division Files for Bankruptcy",
    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1WckFJQjVGaDVwdy1JZDk1N2dZQ2tFajNTal9GU0w0VWF6ekVHNlRkY1JwRHZhWUdZMDgzdTlIRTRzUFBjdXlhOXpfXzZZRTZUMjVvV0M2QjZDTWR2WEJ2enBpN1V0M1doNkozV3d2aFI3UEpjSk84YTc5azVZU3c?oc=5",
@@ -5977,9 +6127,9 @@
    "published": "2026-12-16T10:57:51+00:00",
    "summary": "Sentinels announce SEN City Classic 2026 with LOUD, 100 Thieves and Fnatic Sheep Esports",
    "teams": [
-    "LOUD",
-    "100 Thieves",
     "Sentinels",
+    "100 Thieves",
+    "LOUD",
     "FNATIC"
    ],
    "players": [],
@@ -6691,8 +6841,8 @@
    "published": "2026-12-15T08:00:00+00:00",
    "summary": "Fnatic face BBL Esports rematch in 2027 VCT EMEA Kickoff, with Karmine Corp next Esports Insider",
    "teams": [
-    "Karmine Corp",
     "FNATIC",
+    "Karmine Corp",
     "BBL Esports"
    ],
    "players": [],
@@ -7066,8 +7216,8 @@
    "published": "2026-12-14T17:00:00+00:00",
    "summary": "Fnatic Draw BBL Esports in VCT EMEA Kickoff, Karmine Corp Await The Loadout",
    "teams": [
-    "Karmine Corp",
     "FNATIC",
+    "Karmine Corp",
     "BBL Esports"
    ],
    "players": [],
@@ -7469,8 +7619,8 @@
    "published": "2026-12-14T09:02:00+00:00",
    "summary": "Fnatic draw BBL Esports at VCT EMEA Kickoff 2027, with Karmine Corp next in Berlin Dot Esports",
    "teams": [
-    "Karmine Corp",
     "FNATIC",
+    "Karmine Corp",
     "BBL Esports"
    ],
    "players": [],
@@ -7829,147 +7979,17 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "destroy all fanboys!",
-   "title": "Xipto Esports Sweep Sharper Esport in VCT SEA Qualifier",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNekdyZ2xXOXN3MW1HQXJ0SXdjdWcxVUtZREpKajZ1UmFLYUNWcnlscWVPaDlfZWg5VzF3b3JlWHRRRDlmUTRYZFRya2JHSl9qa2FSVUVHQld3SV9zd0FuQWpobVZkUkhuak9KaERHZjhBMlZrRWdNaW52TXk0eVZwSmYtNDcweFc2Zlk5U19TLWRqc3YyRGpQcTZ6NnZlQ2MyTnRfZ21R?oc=5",
-   "published": "2026-12-13T17:12:10+00:00",
-   "summary": "Xipto Esports Sweep Sharper Esport in VCT SEA Qualifier destroy all fanboys!",
-   "teams": [
-    "Sharper Esports",
-    "Xipto Esports"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "Sheep Esports",
-   "title": "FURIA become the first Brazilian organization to win a Counter-Strike Major",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQS0VXZTRQeUUzSzJuazVBQmVtT29XM3lDS21qZnpOczVmWGRXdU5BMndaWkozbmNBXzVqcF9udTVueUFGREozamdPMXNpaDFsMzNoaVE1YUtVTkNueVBocE5hN1RLZGF5dkE3OS1tQTRyMkdWcUNmdzRkY1FBbDQ4a2R1VmN6OENpd0xOd2k3R2pEOGlfNkZ2dzZEQVg1M0oxY3hoRUtaQVotQUk3aktnYUNpdUtCMEhFNjBj?oc=5",
-   "published": "2026-12-13T16:40:45+00:00",
-   "summary": "FURIA become the first Brazilian organization to win a Counter-Strike Major Sheep Esports",
-   "teams": [
-    "FURIA"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "raalz to retire at end of season",
-   "link": "https://www.hltv.org/news/46249/raalz-to-retire-at-end-of-season",
-   "published": "2026-12-13T16:40:00+00:00",
-   "summary": "The Danish veteran is hanging up the mouse after competing in three iterations of the game.",
-   "teams": [
-    "9INE Pusulabet"
-   ],
-   "players": [
-    {
-     "name": "raalz",
-     "team": "9INE Pusulabet"
-    }
-   ],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "departure"
-   ],
-   "reasons": [
-    "a player or coach leaves"
-   ]
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "PGL Major Singapore grand final as it happened",
-   "link": "https://www.hltv.org/news/46240/pgl-major-singapore-grand-final-as-it-happened",
-   "published": "2026-12-13T16:36:00+00:00",
-   "summary": "FURIA seek to clinch a fairytale end to the season, while NAVI aim to cap off a remarkable resurgence.",
-   "teams": [
-    "FURIA"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "escorenews.com",
-   "title": "FalleN on winning Singapore Major: \" It's about the people. The trophies? Later someone is going to win more\"",
-   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQR1dOR1pidG04RWtpUmE4T3h3dGVydUstci1nYmNOeXZOMXozUXVoOGhqN3FXRzdXSjJqSllOQjRtM0ZhRkVmQ256VGZlcndLVU9MLXJpaUxXczZSdXBwZkNKSm1kRU1kQmgzQm1VYWtMdjhpTFB4OEU5dmQ1WVJWekFLM2FfeVVDU24xSDhSUFlnLWw4QTZubTZWMFoyZ2hKSllpVFdIUUxTc1FwYngzN3ZWcHFWYnVNUVcwSWJvdUJzbkQ5N1V6YjJWbEljWE1MWVBqc1ZyVDZ6dUhodVE?oc=5",
-   "published": "2026-12-13T16:25:00+00:00",
-   "summary": "FalleN on winning Singapore Major: \" It's about the people. The trophies? Later someone is going to win more\" escorenews.com",
-   "teams": [
-    "FURIA"
-   ],
-   "players": [
-    {
-     "name": "FalleN",
-     "team": "FURIA"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "escorenews.com",
-   "title": "Molodoy posts third-best Major MVP rating behind donk and s1mple at PGL Singapore 2026",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZHRvYWVCcTJ2TWlZcjFuRE1FU295eWhJRi1VSm9UM3VYc3h3MEJEMW45RE52Sk9XamQ0SVI0YjU5Z2VaWjdkN0hsQlpkSWpLY05rSXJUcVZRX3RtUU1NVkxXUFhJRjBwVjB0N3ZJR3BiSko3ZmtueTQyYUtwdFVHWm5HdmNvbUNrb0VJTmRSZmphOWZaXzlDS2x3ZklxcFdXVUFRX2FHQUxoMUloU29ZUzNWckFFMkg0Qm1XVExvNmk2aXpXSUpR?oc=5",
-   "published": "2026-12-13T15:47:00+00:00",
-   "summary": "Molodoy posts third-best Major MVP rating behind donk and s1mple at PGL Singapore 2026 escorenews.com",
-   "teams": [
-    "Spirit"
-   ],
-   "players": [
-    {
-     "name": "donk",
-     "team": "Spirit"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "molodoy claims PGL Major Singapore MVP medal",
-   "link": "https://www.hltv.org/news/46244/molodoy-claims-pgl-major-singapore-mvp-medal",
-   "published": "2026-12-13T15:44:00+00:00",
-   "summary": "2025's Rookie of the Year has ended 2026 with a bang.",
-   "teams": [
-    "FURIA"
-   ],
-   "players": [
-    {
-     "name": "molodoy",
-     "team": "FURIA"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
   "cs2": {
+   "Spirit": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "benched"
+    ]
+   },
    "TYLOO": {
     "score": -1,
     "items": 2,
@@ -8042,13 +8062,6 @@
     ]
    },
    "FaZe Clan": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "departure"
-    ]
-   },
-   "Johnny Speeds": {
     "score": -1,
     "items": 1,
     "rules": [
