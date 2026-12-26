@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T10:33:11.937419+00:00",
+ "generated_at": "2026-12-26T17:49:14.778115+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -67,37 +67,37 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 49,
+   "items": 51,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 20,
+   "items": 21,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 72,
+   "items": 70,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 45,
+   "items": 44,
    "error": null
   },
   {
    "game": "cs2",
    "source": "HLTV",
-   "items": 0,
-   "error": "403 Client Error: Forbidden for url: https://www.hltv.org/rss/news"
+   "items": 10,
+   "error": null
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 43,
+   "items": 42,
    "error": null
   },
   {
@@ -109,17 +109,100 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 20,
+   "items": 24,
    "error": null
   },
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 35,
+   "items": 36,
    "error": null
   }
  ],
  "items": [
+  {
+   "game": "dota2",
+   "source": "games.gg",
+   "title": "Team Yandex Dota 2 Roster: Players and Saksa's Break",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9KZ28xUFJJbW9DbHE0LXZ6eW5FeEQtNWZUX2lrRG95U3NPUGkxZzhMRndPLVZUc0k2c2VxZ3E1bWxmLUxVQ3VNaUVvM212YmNWMkc3WU1weXVpVWdPOWFUbGszdnQ1UmFZ?oc=5",
+   "published": "2026-12-26T16:08:18+00:00",
+   "summary": "Team Yandex Dota 2 Roster: Players and Saksa's Break games.gg",
+   "teams": [
+    "Team Yandex"
+   ],
+   "players": [
+    {
+     "name": "Saksa",
+     "team": "Team Yandex"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "Top 20 players of 2026: latto (17)",
+   "link": "https://www.hltv.org/news/46315/top-20-players-of-2026-latto-17",
+   "published": "2026-12-26T16:00:00+00:00",
+   "summary": "Elite performances against top opposition and a quartet of event awards see latto break into the HLTV Top 20 for the very first time. The list is brought to you by 1xBet, SkinClub and ATK Gear.",
+   "teams": [
+    "Legacy"
+   ],
+   "players": [
+    {
+     "name": "latto",
+     "team": "Legacy"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "Skin.Club Community",
+   "title": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaUhnUDY0UjZ6THh3X1IwU2MzNFBTYjc3bnFfekV1dkF0d0NVSWstVDVwdDJtYmptSVUxdlNvNWF4REVUNzlBYXJONVpyUWJFdnNaNlgwUmo2M2wzSjhvN054UTJFU202WjZqWDRZRFBRdTFxSmtlVHY0MnNqdHdlMFduZWVVMFhITnk5ampaN0tUT3EzckExNTg1X3MtQk0yYUZ5T2M1U2RqYW8?oc=5",
+   "published": "2026-12-26T14:41:40+00:00",
+   "summary": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors Skin.Club Community",
+   "teams": [
+    "DAMAJUANA"
+   ],
+   "players": [
+    {
+     "name": "changes",
+     "team": "DAMAJUANA"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "Skin.Club Community",
+   "title": "chopper comments on zont1x's departure from Team Spirit",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONHVaUk1GMDdKZ29XSmRpT1B2dVBTbk92TE05elJ4UTdpakZQMzR0Mi1UdnhJajM5YTFTckZySTl6czJ0bGlsaHpBSmdxTm5HdWtWWXFCM3J3MEwxQWVScjBjdU5VVHFtcndGU3VBNmM5endTRm1RTmpnVWU3TUpSdFd4UzVzc19yQVZWWUo5dUxSWDFyOVEyS0xoZVktcG42TUE?oc=5",
+   "published": "2026-12-26T14:11:38+00:00",
+   "summary": "chopper comments on zont1x's departure from Team Spirit Skin.Club Community",
+   "teams": [
+    "Spirit"
+   ],
+   "players": [],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure"
+   ],
+   "reasons": [
+    "a player or coach leaves"
+   ]
+  },
   {
    "game": "lol",
    "source": "Sheep Esports",
@@ -161,7 +244,7 @@
    "source": "Esports.net",
    "title": "Spirit bench zont1x after a 0.98-rated 2026 as syph0 emerges ahead of PGL Bucharest",
    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPYnNXVkx4M2lnRUhyVllrZE1SUXBTZmFpeVdMelpINlliVUhGYVg3eFlDVlRFY09MaEQtNURNSmgydlVlNDB0NnpVdnBxWUVWWFJRSGs2MGhaSWdzcFZWdUZ2QVZuWEVLdUM4M2lud2NCWW1NOHpWVWRxT3B5dWlmOGJaaGhaR29sWEFkRHJUaThqb1o4SjlVTjg5eERGLU0wdmxJWEhZQ1VjRktWa29ZZlhmRm00MVZqRFVCdg?oc=5",
-   "published": "2026-12-26T06:14:53+00:00",
+   "published": "2026-12-26T06:14:38+00:00",
    "summary": "Spirit bench zont1x after a 0.98-rated 2026 as syph0 emerges ahead of PGL Bucharest Esports.net",
    "teams": [
     "Spirit"
@@ -1948,6 +2031,22 @@
   },
   {
    "game": "valorant",
+   "source": "Dot Esports",
+   "title": "Sentinels begin VALORANT rebuild with two former XSET players",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNEFINGRMQVhJbFRsVEs3a3d3R2pCQVhQQk1JN2xsN056UHYzS0JLWDdPNE5UVlo5dWI2a1FCaHlQS0hiNzhHWjR5MUQwWE5lMU9hNzd1bTVoOHp0clNGQjMwN0lvckFMUVVsT2ZHLVlUTXMzTkNfVldYNmdCY2hMQlZrZGhvOHVvR0dBajBPTERaZzNDNjRqNnBvLXhrMVNCYlZPZG5B?oc=5",
+   "published": "2026-12-21T19:51:00+00:00",
+   "summary": "Sentinels begin VALORANT rebuild with two former XSET players Dot Esports",
+   "teams": [
+    "Sentinels"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
    "source": "TechnoSports Media Group",
    "title": "BABYBAY Joins Weibo Gaming for VCT China 2027",
    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBiLWtQN1dRcW5WcFpsUkVfNnhTT21KYTBDM0tWWGYwdUtHSlJpcUlsX1F5bGNGazlDaXB5bUszMFJjNjFjeWVaZnVZVmZuZkFwbjdoM3RiVC1Mc0hib1Y3RF9RS29IenhWbEdUS29DZlV5YVZBc29aNg?oc=5",
@@ -2496,17 +2595,17 @@
    "summary": "KRÜ 2027 roster: Darker, Shyy, benG, raised and David Pley.gg",
    "teams": [
     "KRÜ Esports",
-    "LOUD",
-    "FURIA"
+    "FURIA",
+    "LOUD"
    ],
    "players": [
     {
-     "name": "Darker",
-     "team": "LOUD"
-    },
-    {
      "name": "Shyy",
      "team": "FURIA"
+    },
+    {
+     "name": "Darker",
+     "team": "LOUD"
     }
    ],
    "score": 0,
@@ -4904,6 +5003,22 @@
    "reasons": []
   },
   {
+   "game": "dota2",
+   "source": "Insider Gaming",
+   "title": "GG for OG: OG's CS Division Files for Bankruptcy",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1WckFJQjVGaDVwdy1JZDk1N2dZQ2tFajNTal9GU0w0VWF6ekVHNlRkY1JwRHZhWUdZMDgzdTlIRTRzUFBjdXlhOXpfXzZZRTZUMjVvV0M2QjZDTWR2WEJ2enBpN1V0M1doNkozV3d2aFI3UEpjSk84YTc5azVZU3c?oc=5",
+   "published": "2026-12-18T08:00:00+00:00",
+   "summary": "GG for OG: OG's CS Division Files for Bankruptcy Insider Gaming",
+   "teams": [
+    "OG"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "lol",
    "source": "TechnoSports Media Group",
    "title": "Top Esports Announce LPL 2027 Roster With HongQ, JiaQi",
@@ -4933,22 +5048,6 @@
    "reasons": [
     "a new player joins; no record with the team yet"
    ]
-  },
-  {
-   "game": "dota2",
-   "source": "Insider Gaming",
-   "title": "GG for OG: OG's CS Division Files for Bankruptcy",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1WckFJQjVGaDVwdy1JZDk1N2dZQ2tFajNTal9GU0w0VWF6ekVHNlRkY1JwRHZhWUdZMDgzdTlIRTRzUFBjdXlhOXpfXzZZRTZUMjVvV0M2QjZDTWR2WEJ2enBpN1V0M1doNkozV3d2aFI3UEpjSk84YTc5azVZU3c?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "GG for OG: OG's CS Division Files for Bankruptcy Insider Gaming",
-   "teams": [
-    "OG"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "lol",
@@ -5755,27 +5854,6 @@
    "reasons": []
   },
   {
-   "game": "cs2",
-   "source": "Skin.Club Community",
-   "title": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaUhnUDY0UjZ6THh3X1IwU2MzNFBTYjc3bnFfekV1dkF0d0NVSWstVDVwdDJtYmptSVUxdlNvNWF4REVUNzlBYXJONVpyUWJFdnNaNlgwUmo2M2wzSjhvN054UTJFU202WjZqWDRZRFBRdTFxSmtlVHY0MnNqdHdlMFduZWVVMFhITnk5ampaN0tUT3EzckExNTg1X3MtQk0yYUZ5T2M1U2RqYW8?oc=5",
-   "published": "2026-12-17T08:00:00+00:00",
-   "summary": "CS2 winter rostermania — all 2026–2027 roster changes and transfer rumors Skin.Club Community",
-   "teams": [
-    "DAMAJUANA"
-   ],
-   "players": [
-    {
-     "name": "changes",
-     "team": "DAMAJUANA"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
    "game": "dota2",
    "source": "Hawk Live",
    "title": "Noticed Spoke About Serious Disagreements Among PARIVISION Players",
@@ -5808,11 +5886,11 @@
    ],
    "players": [
     {
-     "name": "nAts",
+     "name": "Kicks",
      "team": "Team Liquid"
     },
     {
-     "name": "Kicks",
+     "name": "nAts",
      "team": "Team Liquid"
     }
    ],
@@ -6394,9 +6472,9 @@
    "published": "2026-12-16T10:57:51+00:00",
    "summary": "Sentinels announce SEN City Classic 2026 with LOUD, 100 Thieves and Fnatic Sheep Esports",
    "teams": [
-    "LOUD",
     "100 Thieves",
     "Sentinels",
+    "LOUD",
     "FNATIC"
    ],
    "players": [],
@@ -6980,22 +7058,6 @@
   },
   {
    "game": "valorant",
-   "source": "Decrypt",
-   "title": "Valorant: Fire Flux Esports vs Snake Team (BO3) - Spike Series Convergence EMEA - Türkiye Playoffs",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWGU1QXFUT2VJWUh0VW54SVVCQ0w4M0pDMktSd0VSTl80YlZ5dHFWU1NRVHVJeVplaFZEYVBoT3JjTnV5bWswV083RXlhZDB3VU14UHhkREhtRmFONjNoMTFNQ0w1SlJyN0R0TjluM1gteTNncVdXVUdwaWtfa0liMTFfUDdJcDFPQXZHdzU4OTNIV0MtN0kwUE5RYVpiRlBIMEVsa0hUS2xIRGJ5OTBua1V0Qms?oc=5",
-   "published": "2026-12-15T08:00:00+00:00",
-   "summary": "Valorant: Fire Flux Esports vs Snake Team (BO3) - Spike Series Convergence EMEA - Türkiye Playoffs Decrypt",
-   "teams": [
-    "Fire Flux Esports"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
    "source": "Dexerto",
    "title": "EDward Gaming win Valorant Champions 2024: Final standings and recap",
    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUEhiREdRbkswcEhIR2x1S3ZvNEhkSzIwdnFmZkZCanQ2YXhJX0VSc0JLWjJpV09mUXBQSFdhVy1FMXlNbFRDeFM4ZVk3OGN6QzJtWTRPM1F4QXFSMXFUbDFwUWlaeWR5NUNDT2NTdVp1QlBUSlo5Y1QyVXBweFFtZS11a2ZWRnZlN0dDSWEyNm5pMlNoRFRDeUF3?oc=5",
@@ -7019,6 +7081,22 @@
    "summary": "NAVI sweep G2 to reach first Major final since Copenhagen 2024 at PGL Major Singapore Esports.net",
    "teams": [
     "G2"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Decrypt",
+   "title": "Valorant: Fire Flux Esports vs Snake Team (BO3) - Spike Series Convergence EMEA - Türkiye Playoffs",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWGU1QXFUT2VJWUh0VW54SVVCQ0w4M0pDMktSd0VSTl80YlZ5dHFWU1NRVHVJeVplaFZEYVBoT3JjTnV5bWswV083RXlhZDB3VU14UHhkREhtRmFONjNoMTFNQ0w1SlJyN0R0TjluM1gteTNncVdXVUdwaWtfa0liMTFfUDdJcDFPQXZHdzU4OTNIV0MtN0kwUE5RYVpiRlBIMEVsa0hUS2xIRGJ5OTBua1V0Qms?oc=5",
+   "published": "2026-12-15T08:00:00+00:00",
+   "summary": "Valorant: Fire Flux Esports vs Snake Team (BO3) - Spike Series Convergence EMEA - Türkiye Playoffs Decrypt",
+   "teams": [
+    "Fire Flux Esports"
    ],
    "players": [],
    "score": 0,
@@ -7108,8 +7186,8 @@
    "published": "2026-12-15T08:00:00+00:00",
    "summary": "Fnatic face BBL Esports rematch in 2027 VCT EMEA Kickoff, with Karmine Corp next Esports Insider",
    "teams": [
-    "FNATIC",
     "Karmine Corp",
+    "FNATIC",
     "BBL Esports"
    ],
    "players": [],
@@ -7483,8 +7561,8 @@
    "published": "2026-12-14T17:00:00+00:00",
    "summary": "Fnatic Draw BBL Esports in VCT EMEA Kickoff, Karmine Corp Await The Loadout",
    "teams": [
-    "FNATIC",
     "Karmine Corp",
+    "FNATIC",
     "BBL Esports"
    ],
    "players": [],
@@ -7866,98 +7944,9 @@
    "published": "2026-12-14T09:02:00+00:00",
    "summary": "Fnatic draw BBL Esports at VCT EMEA Kickoff 2027, with Karmine Corp next in Berlin Dot Esports",
    "teams": [
-    "FNATIC",
     "Karmine Corp",
+    "FNATIC",
     "BBL Esports"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "The Loadout",
-   "title": "Zeph Set to Become Karmine Corp Head Coach for LEC 2027",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zcGFwM01BU0RJR2hjWWlYb3RfZHpQNi01Mm8yOVNPZkVabUJyM2RVaEhMSkN3Uk1zS1VtS05qTXc5a0NZV3J3b1h2em9DQXhIYjhMMFRHMy02SVl1c2k1UEtZaU9oUmc1Q0Vaag?oc=5",
-   "published": "2026-12-14T08:00:00+00:00",
-   "summary": "Zeph Set to Become Karmine Corp Head Coach for LEC 2027 The Loadout",
-   "teams": [
-    "Karmine Corp"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "coach"
-   ],
-   "reasons": [
-    "a coaching change"
-   ]
-  },
-  {
-   "game": "valorant",
-   "source": "games.gg",
-   "title": "RRQ sign xavi8k, reuniting him with autumn for VCT Pacific 2027",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8tSVQ3M0NObURTeUFIRVM4Y0p0YjVIZ0pjclQ4ZGZ3YTdPY3F4bFZJNlJrMUFNN3laN2wyczhmTDRFVlVycDczd3ZoQVAwSVdqWVVScUpPcEUwdGJjSEptUGx1RXRET3Bj?oc=5",
-   "published": "2026-12-14T08:00:00+00:00",
-   "summary": "RRQ sign xavi8k, reuniting him with autumn for VCT Pacific 2027 games.gg",
-   "teams": [
-    "Global Esports"
-   ],
-   "players": [
-    {
-     "name": "xavi8k",
-     "team": "Global Esports"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "cs2",
-   "source": "escorenews.com",
-   "title": "Who is syph0? What we know about 18-year-old Nemiga rifler rumored to join Team Spirit",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY251Nmh3d09mS2ZXT0FQUVlrT2xEdFFzdkp3WkRycTJiZlFOWS1GSV9oOGthalMzVWlzYnpKZUREUTc1VlZjTFNXY0NIUjdRYmx6eGNSLUUtdVBUbVBOd3o0bFE1T3dxMFVHNHdBbnJ0MjlMTkRpLVZzYndnZGx6aFBhaXhpaHRHMC01aFdvSHJzU1ZhRmg2WGJwQmFnVnVnYmw2MDc4THBVa285VF8wZi1XNWstTW5OYzV1Wmp6RW5aV3prNnc4UE1n?oc=5",
-   "published": "2026-12-14T08:00:00+00:00",
-   "summary": "Who is syph0? What we know about 18-year-old Nemiga rifler rumored to join Team Spirit escorenews.com",
-   "teams": [
-    "Nemiga",
-    "Spirit",
-    "BANGARANGA"
-   ],
-   "players": [
-    {
-     "name": "rifler",
-     "team": "BANGARANGA"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "cs2",
-   "source": "Dexerto",
-   "title": "CS:GO pro seemingly leaks FaZe Clan’s unannounced fifth member",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY19ZLUVWbWIyNzE5d1BOMkNDcnFxd1NvMEM3SnIyc2x2V0lpbzRXVmdHT3diRGZFbHF1eHNNSWxJR2s3MktMTmFsRE5vVUItMTJMMXBTUzN2cFU3Qm5KQmQtb2JPOXIyQ21aa0MwWEhIaE9IZVBiWUFEZ0k3cmJiUWk2LTlEN01zbjlrNUtnVkdpOTUwN3Z1c0xVOXpmUQ?oc=5",
-   "published": "2026-12-14T08:00:00+00:00",
-   "summary": "CS:GO pro seemingly leaks FaZe Clan’s unannounced fifth member Dexerto",
-   "teams": [
-    "FaZe",
-    "FaZe Clan"
    ],
    "players": [],
    "score": 0,
@@ -7967,20 +7956,12 @@
   }
  ],
  "signals": {
-  "lol": {
-   "Top Esports": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "departure"
-    ]
-   }
-  },
   "cs2": {
    "Spirit": {
-    "score": -1,
-    "items": 2,
+    "score": -2,
+    "items": 3,
     "rules": [
+     "departure",
      "benched"
     ]
    },
@@ -8040,12 +8021,14 @@
     "rules": [
      "benched"
     ]
-   },
-   "Wildcard": {
+   }
+  },
+  "lol": {
+   "Top Esports": {
     "score": -1,
     "items": 1,
     "rules": [
-     "benched"
+     "departure"
     ]
    }
   }
