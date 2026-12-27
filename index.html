@@ -10777,11 +10777,7 @@ try {
       style: {
         color: theme.accent
       }
-    }, "\xB7 results missing for ", behind.join(", ")), status === "live" && quietDays >= QUIET_DAYS && React.createElement("span", {
-      style: {
-        color: theme.accent
-      }
-    }, "\xB7 newest result ", new Date(`${lastResult}T12:00:00Z`).toLocaleDateString(undefined, {
+    }, "\xB7 results missing for ", behind.join(", ")), status === "live" && quietDays >= QUIET_DAYS && React.createElement("span", null, "\xB7 newest result ", new Date(`${lastResult}T12:00:00Z`).toLocaleDateString(undefined, {
       month: "short",
       day: "numeric"
     }), " (", quietDays, " days ago)")), status !== "loading" && React.createElement("button", {
@@ -11181,17 +11177,18 @@ try {
           wins: m.winner === team ? Math.max(...wins) : Math.min(...wins)
         } : {})
       });
+      const numbered = /^Round (\d+)$/.exec(name);
       return {
         day,
         tournament: m.tournament || "",
-        rank: playoffRoundRank(name),
+        rank: numbered ? Number(numbered[1]) : playoffRoundRank(name),
         stage: split ? `${part}: ${lower ? "lower" : "upper"} bracket` : part,
         match: {
           id: m.match_id || m.base_game_id || `${day}|${m.teamA}|${m.teamB}|${name}`,
           state: m.winner ? "completed" : "unstarted",
           start: when.length > 10 ? when : `${day}T12:00:00`,
           dateOnly: when.length <= 10,
-          block: name || part,
+          block: name.replace(/^(upper|lower)\s+/i, "") || part,
           best_of: m.best_of || null,
           teams: [side(m.teamA), side(m.teamB)]
         }
@@ -11629,7 +11626,7 @@ try {
       tree: halves
     } = bracketRounds(stage.matches);
     const tree = halves && !stage.linear;
-    const boxW = isDesktop ? 190 : 100;
+    const boxW = isDesktop ? 190 : stage.linear ? 148 : 100;
     const gap = isDesktop ? 44 : 12;
     const slot = 104;
     const height = Math.max(1, rounds[0] ? rounds[0].matches.length : 1) * slot;

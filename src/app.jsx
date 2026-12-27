@@ -9277,7 +9277,7 @@ function DataStatus({ status, lastUpdated, errorDetail, onRetry, regions }) {
             <span style={{ color: theme.accent }}>· results missing for {behind.join(", ")}</span>
           )}
           {status === "live" && quietDays >= QUIET_DAYS && (
-            <span style={{ color: theme.accent }}>
+            <span>
               · newest result {new Date(`${lastResult}T12:00:00Z`).toLocaleDateString(undefined, { month: "short", day: "numeric" })} ({quietDays} days ago)
             </span>
           )}
@@ -9645,11 +9645,16 @@ function playoffEvent(region) {
     const side = (team) => ({ name: team || "TBD", team,
       ...(m.winner ? { outcome: m.winner === team ? "win" : "loss" } : {}),
       ...(m.winner && scored ? { wins: m.winner === team ? Math.max(...wins) : Math.min(...wins) } : {}) });
-    return { day, tournament: m.tournament || "", rank: playoffRoundRank(name),
+    // gol.gg numbers its rounds; a lower-bracket "Round 3" can be played after
+    // "Round 4", and reads as a mistake in that order.
+    const numbered = /^Round (\d+)$/.exec(name);
+    return { day, tournament: m.tournament || "", rank: numbered ? Number(numbered[1]) : playoffRoundRank(name),
       stage: split ? `${part}: ${lower ? "lower" : "upper"} bracket` : part,
       match: { id: m.match_id || m.base_game_id || `${day}|${m.teamA}|${m.teamB}|${name}`,
         state: m.winner ? "completed" : "unstarted", start: when.length > 10 ? when : `${day}T12:00:00`,
-        dateOnly: when.length <= 10, block: name || part, best_of: m.best_of || null,
+        dateOnly: when.length <= 10,
+        // The stage's own title already says which bracket.
+        block: name.replace(/^(upper|lower)\s+/i, "") || part, best_of: m.best_of || null,
         teams: [side(m.teamA), side(m.teamB)] } };
   };
   const past = ((region && region.past_matches) || []).map(read).filter(Boolean);
@@ -9672,7 +9677,6 @@ function playoffEvent(region) {
     // Upper before lower, whichever happened to play first.
     stages: [...stages.entries()].sort((a, b) => byDay(a[1][0], b[1][0]) || /lower/.test(a[0]) - /lower/.test(b[0]))
       .map(([name, list]) => ({ name, linear: true, bracket: true,
-        // Named rounds in bracket order; numbered ones as they were played.
         sections: [{ name, matches: list.slice().sort((a, b) =>
           (a.rank !== null && b.rank !== null ? a.rank - b.rank : 0) || byDay(a, b)).map((r) => r.match) }] })),
   };
@@ -9856,7 +9860,9 @@ function BracketView({ stage, teams, isDesktop }) {
   const { rounds, tree: halves } = bracketRounds(stage.matches);
   const tree = halves && !stage.linear;
   // Sized so a phone shows quarterfinals to final without scrolling.
-  const boxW = isDesktop ? 190 : 100;
+  // A league's own bracket carries full team names and no short codes, so it
+  // gets the width to show them and scrolls instead.
+  const boxW = isDesktop ? 190 : stage.linear ? 148 : 100;
   const gap = isDesktop ? 44 : 12;
   const slot = 104;                                   // px per first-round match
   const height = Math.max(1, rounds[0] ? rounds[0].matches.length : 1) * slot;

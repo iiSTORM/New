@@ -237,11 +237,12 @@ check("domestic playoffs: rounds in order, the winner's score on the winner", ()
   const ev = app.playoffEvent({ past_matches: [
     po("2026-02-08", "WEEK4", "G2", "KC", "G2", "2-0", { tournament: "LEC 2026 Versus Season", stage: "regular" }),
     po("2026-03-01", "Finals", "G2", "KC", "KC", "2-3"), po("2026-02-16", "Round1", "G2", "MKOI", "G2", "2-1"),
+    po("2026-02-20", "Round4", "G2", "FNC", "G2", "2-1"), po("2026-02-22", "Round3", "KC", "FNC", "KC", "2-1"),
     po("2025-09-20", "Finals", "G2", "MKOI", "G2", "3-0", { tournament: "LEC 2025 Summer Playoffs" })] });
   eq(ev.stages.length, 1, "one stage");
-  eq(ev.stages[0].sections[0].matches.map((m) => m.block), ["Round 1", "Finals"], "rounds");
-  eq(ev.stages[0].sections[0].matches[1].teams.map((t) => t.wins), [2, 3], "wins");
-  eq(app.eventWinner(ev.stages[0].sections[0].matches[1]), "KC", "winner");
+  eq(ev.stages[0].sections[0].matches.map((m) => m.block), ["Round 1", "Round 3", "Round 4", "Finals"], "rounds");
+  eq(ev.stages[0].sections[0].matches[3].teams.map((t) => t.wins), [2, 3], "wins");
+  eq(app.eventWinner(ev.stages[0].sections[0].matches[3]), "KC", "winner");
 });
 
 check("domestic playoffs: a VCT stage splits into upper and lower brackets", () => {
@@ -250,7 +251,7 @@ check("domestic playoffs: a VCT stage splits into upper and lower brackets", () 
     v("2026-08-20", "Playoffs: Upper Final", "A", "B"), v("2026-08-10", "Playoffs: Upper Round 1", "A", "C"),
     v("2026-08-15", "Playoffs: Lower Round 1", "C", "D"), v("2026-08-30", "Playoffs: Grand Final", "A", "B")] });
   eq(ev.stages.map((s) => s.name), ["Playoffs: upper bracket", "Playoffs: lower bracket"], "stages");
-  eq(ev.stages[0].sections[0].matches.map((m) => m.block), ["Upper Round 1", "Upper Final", "Grand Final"], "upper");
+  eq(ev.stages[0].sections[0].matches.map((m) => m.block), ["Round 1", "Final", "Grand Final"], "upper");
 });
 
 check("domestic playoffs: no playoff match means no bracket; next split's fixtures replace the old one", () => {
