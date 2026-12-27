@@ -3870,10 +3870,12 @@ function pointInTimeLeagueAvgStat(pastMatches, teams, statKey, cutoffDate) {
   for (const m of pastMatches) {
     if (cutoffDate !== null && (!m.date || m.date >= cutoffDate)) continue;
     if (!m.actual) continue;
-    for (const [team, opp] of [[m.teamA, m.teamB], [m.teamB, m.teamA]]) {
+    // A row with one name on both sides counts once, as the per-team scan
+    // has it. (Skipping by name skipped both passes, so it counted never.)
+    const sides = m.teamA === m.teamB ? [[m.teamA, m.teamB]] : [[m.teamA, m.teamB], [m.teamB, m.teamA]];
+    for (const [team, opp] of sides) {
       const acc = totals.get(team);
       if (!acc || !opp) continue;
-      if (m.teamA === m.teamB && team === m.teamB) continue;   // the per-team scan counted such a row once
       const sourceTeam = statKey === "d" ? opp : team;
       const sourceData = m.actual[sourceTeam];
       if (!sourceData) continue;
@@ -9179,6 +9181,23 @@ function oldestRegion(regions, fallback) {
   return { at: new Date(worstAt).toISOString(), region: worstKey, perRegion: true };
 }
 
+/* The newest finished match on file, which is a different question again from
+   when a scrape last ran: bo3.gg closed its API on 2026-12-05 and for three
+   weeks the scraper kept re-saving December 4th's matches under a fresh
+   timestamp. Both ages are shown once this one is worth knowing. In an off
+   season it simply says when the season ended, which is also true. */
+function newestResult(regions) {
+  let newest = "";
+  for (const region of Object.values(regions || {})) {
+    for (const m of (region && region.past_matches) || []) {
+      const day = String((m && m.date) || "").slice(0, 10);
+      if (day > newest) newest = day;
+    }
+  }
+  return /^\d{4}-\d{2}-\d{2}$/.test(newest) ? newest : null;
+}
+const QUIET_DAYS = 4;
+
 // A region more than this far behind the freshest one is not just old,
 // it is out of step with the rest of the page -- which is the thing
 // worth naming, and it is what a half-scraped run looks like.
@@ -9202,6 +9221,8 @@ function DataStatus({ status, lastUpdated, errorDetail, onRetry, regions }) {
   const lagging = oldest.perRegion && freshest.length > 1
     && Math.max(...freshest) - new Date(oldest.at).getTime() > REGION_LAG_HOURS * 3600 * 1000
     ? oldest.region : null;
+  const lastResult = useMemo(() => newestResult(regions), [regions]);
+  const quietDays = lastResult ? Math.floor((Date.now() - Date.parse(`${lastResult}T00:00:00Z`)) / 86400000) : 0;
   const label =
     status === "live" ? `Live data · updated ${relative || "recently"}` :
     status === "loading" ? "Loading live data…" :
@@ -9221,6 +9242,11 @@ function DataStatus({ status, lastUpdated, errorDetail, onRetry, regions }) {
           {lagging && (
             <span style={{ color: theme.accent }}>
               · {lagging} is {relativeTime(oldest.at)}
+            </span>
+          )}
+          {status === "live" && quietDays >= QUIET_DAYS && (
+            <span style={{ color: theme.accent }}>
+              · newest result {new Date(`${lastResult}T12:00:00Z`).toLocaleDateString(undefined, { month: "short", day: "numeric" })} ({quietDays} days ago)
             </span>
           )}
         </div>

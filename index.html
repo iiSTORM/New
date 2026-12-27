@@ -3887,10 +3887,10 @@ try {
     for (const m of pastMatches) {
       if (cutoffDate !== null && (!m.date || m.date >= cutoffDate)) continue;
       if (!m.actual) continue;
-      for (const [team, opp] of [[m.teamA, m.teamB], [m.teamB, m.teamA]]) {
+      const sides = m.teamA === m.teamB ? [[m.teamA, m.teamB]] : [[m.teamA, m.teamB], [m.teamB, m.teamA]];
+      for (const [team, opp] of sides) {
         const acc = totals.get(team);
         if (!acc || !opp) continue;
-        if (m.teamA === m.teamB && team === m.teamB) continue;
         const sourceTeam = statKey === "d" ? opp : team;
         const sourceData = m.actual[sourceTeam];
         if (!sourceData) continue;

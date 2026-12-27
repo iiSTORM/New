@@ -526,3 +526,66 @@ class TestComboGradingCs2AndValorant:
                         "2026-10-16T02:00:00-04:00", maps=1, line=30.5)],
             {"valorant": {"regions": regions(self.valorant_total_only())}})
         assert rows == [] and "no per-map" in " ".join(refused)
+
+
+class TestEvidenceThatHasGone:
+    """The CS2 file keeps a team's last few matches, so what a line was
+    graded on disappears. Between 2026-11-08 and 12-27 that dropped 171
+    graded rows and quietly regraded 30 against the other match of the day.
+    """
+    LINE = {"game": "cs2", "player": "p", "team": "A", "stat": "kills", "maps": 1, "line": 10.5,
+            "start_time": "2026-10-07T20:00:00+00:00", "odds_type": "standard"}
+
+    def match(self, opponent="B", kills=14, hour=20, **over):
+        return {"date": "2026-10-07", "start_time": f"2026-10-07T{hour:02d}:00:00+00:00",
+                "teamA": "A", "teamB": opponent, "games": 1,
+                "actual": {"A": {"p": {"k": kills}}, opponent: {}}, **over}
+
+    def data(self, *matches, history=()):
+        return {"cs2": {"regions": {"CS2": {"past_matches": list(matches),
+                                            "history_matches": list(history)}}}}
+
+    def run(self, previous, data, records=None):
+        import score_props as sp
+        why = {}
+        graded, _ = sp.grade(records if records is not None else [self.LINE], data, why)
+        return sp.carry_forward(previous, graded, data, why)[0]
+
+    def test_the_other_match_that_day_does_not_take_the_line(self):
+        import score_props as sp
+        graded, refused = sp.grade([self.LINE], self.data(self.match("C", 30, hour=10)))
+        assert not graded and refused == {sp.TOO_FAR: 1}
+
+    def test_a_late_start_is_still_the_same_match(self):
+        import score_props as sp
+        assert sp.grade([self.LINE], self.data(self.match(hour=23)))[0][0]["actual"] == 14
+
+    def test_a_result_survives_its_match_leaving(self):
+        before = self.run([], self.data(self.match()))
+        assert [(r["opponent"], r["actual"]) for r in self.run(before, self.data())] == [("B", 14)]
+
+    def test_a_regrade_against_another_opponent_does_not_win(self):
+        before = self.run([], self.data(self.match()))
+        after = self.run(before, self.data(self.match("C", 30, hour=21)))
+        assert [(r["opponent"], r["actual"]) for r in after] == [("B", 14)]
+
+    def test_a_corrected_box_score_does_win(self):
+        before = self.run([], self.data(self.match(kills=14)))
+        assert self.run(before, self.data(self.match(kills=15)))[0]["actual"] == 15
+
+    def test_a_renamed_team_does_not_erase_the_result(self):
+        before = self.run([], self.data(self.match()))
+        renamed = self.match()
+        renamed["actual"] = {"A Clan": {"p": {"k": 14}}, "B": {}}
+        assert self.run(before, self.data(renamed))[0]["actual"] == 14
+
+    def test_a_line_taken_out_of_the_history_stays_out(self):
+        before = self.run([], self.data(self.match()))
+        assert self.run(before, self.data(self.match()), records=[]) == []
+
+    def test_a_match_carried_into_history_still_grades(self):
+        assert self.run([], self.data(history=[self.match()]))[0]["actual"] == 14
+
+    def test_one_match_in_two_lists_is_not_a_double_header(self):
+        m = self.match(match_id="m1")
+        assert len(self.run([], self.data(m, history=[m]))) == 1
