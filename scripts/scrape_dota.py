@@ -374,7 +374,10 @@ def merge_past_matches(previous, fresh, per_team=MATCHES_KEPT_PER_TEAM):
     either side still wants it (CS2's rule)."""
     by_key = {}
     for m in list(previous or []) + list(fresh or []):
-        if m and m.get("teamA") and m.get("teamB"):
+        # Both sides under one name is two teams the source cannot tell apart
+        # (a national event's two New Zealand squads, 2026-12-17). Neither
+        # side's record can use it.
+        if m and m.get("teamA") and m.get("teamB") and m["teamA"] != m["teamB"]:
             by_key[m["match_id"]] = m
     ordered = sorted(by_key.values(), key=lambda m: m.get("start_time") or "", reverse=True)
     kept, seen = [], collections.Counter()

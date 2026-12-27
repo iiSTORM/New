@@ -1038,7 +1038,9 @@ def project_point_in_time(past_matches, teams, player, team, opponent_team, game
         past_matches, team, player["name"], cfg["key"], cutoff_date,
         weights["recencyHalfLife"], ref_patch, weights["patchDiscount"]
     )
-    hist_rate = player["hist"][cfg["key"]] if player.get("hist") else None
+    # .get: a prior split can lack one stat (LoL has no headshots), and one
+    # such line used to end the whole board's projections with a KeyError.
+    hist_rate = (player.get("hist") or {}).get(cfg["key"])
 
     if pt_rate is not None:
         base = weights["history"] * hist_rate + (1 - weights["history"]) * pt_rate if hist_rate is not None else pt_rate
@@ -1479,7 +1481,7 @@ def collect_opponent_diagnosis_rows(region_data, stat_type, weights):
                         weights["recencyHalfLife"], None, 0
                     )
                     if own_rate is None:
-                        own_rate = player["hist"][cfg["key"]] if player.get("hist") else None
+                        own_rate = (player.get("hist") or {}).get(cfg["key"])
                     if own_rate is None:
                         continue
 

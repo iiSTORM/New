@@ -14,9 +14,9 @@ point-in-time projections, just done once here to seed "cur"/"hist" fields.
 
 VCT is organized as discrete events (Kickoff -> Stage 1 -> Stage 2 ->
 Champions) rather than a continuous split like LCS/LEC. REGIONS below maps
-each region to its current and prior *event* IDs — these need manual
-updates as new events start. VLR.gg doesn't expose a "give me whatever's
-current" lookup any more than gol.gg does for LCK/LPL splits.
+each region to its current and prior *event* IDs, and is only the fallback:
+which events are on is read off vlr.gg's own season pages every run
+(season.py), so a new stage needs no edit here.
 
 Known uncertainty flagged with diagnostics: the exact CSS class VLR uses to
 mark a player's "all rounds combined" K/D/A (as opposed to the attack-only
@@ -38,6 +38,7 @@ from bs4 import BeautifulSoup
 
 import map_context
 import odds_store
+import season
 
 BASE = "https://www.vlr.gg"
 HEADERS = {
@@ -56,7 +57,7 @@ _ZERO_ROW_MATCH_COUNT = 0
 _MAP_ID_DEBUG_DONE = False
 
 # Current (Stage 2) and prior (Stage 1) event IDs per region, 2026 season.
-# Update these when a region moves to its next stage/event.
+# The fallback for a first run that cannot read vlr.gg's season pages.
 REGIONS = {
     "VCT Americas": {"current": 2977, "historical": 2860},
     "VCT EMEA": {"current": 2976, "historical": 2863},
@@ -81,8 +82,7 @@ REGIONS = {
     # the fetch is skipped and "hist" is left empty, which the app already
     # handles by falling back to current-event form.
     #
-    # Event ids are not discoverable programmatically; they come off the
-    # vlr.gg URL. Champions 2026 runs Sep 24 - Oct 18 as event 2766.
+    # Champions 2026 ran Sep 24 - Oct 18 as event 2766.
     "VCT Champions": {"current": 2766, "historical": None},
 }
 
@@ -1048,6 +1048,38 @@ def lend_rosters_from_home_regions(regions):
     return report
 
 
+def events_to_scrape(previous_regions, today):
+    """{region: {"current", "historical", "started"}} for this run.
+
+    vlr.gg's season pages for this year and last say which events exist and
+    when each starts. A region they do not mention keeps the event it was on,
+    and REGIONS is what is left when nothing else is known.
+    """
+    found = []
+    for year in (today.year, today.year - 1):
+        try:
+            found += season.parse_vct_events(get(f"{BASE}/vct-{year}"))
+        except Exception as e:
+            print(f"! could not read vlr.gg's {year} event list: {e}", file=sys.stderr)
+    picked = season.pick_vct_season(found, today)
+    out = {}
+    for key in list(REGIONS) + [k for k in picked if k not in REGIONS]:
+        before = previous_regions.get(key) or {}
+        if key in picked:
+            out[key] = picked[key]
+            if before.get("event_id") not in (None, picked[key]["current"]):
+                print(f"*** {key} has moved on: event {before['event_id']} -> "
+                      f"{picked[key]['current']} ({picked[key]['slug']})")
+        elif found and key not in season.VCT_REGIONS.values():
+            print(f"{key}: event is long over, region dropped")
+        elif before.get("event_id"):
+            out[key] = {"current": before["event_id"], "historical": before.get("prior_event_id"),
+                        "started": before.get("event_started")}
+        else:
+            out[key] = {**REGIONS[key], "started": None}
+    return out
+
+
 def main():
     # refreshed_at, per region, says when that region was last actually
     # re-fetched. A region that fails here is DROPPED rather than
@@ -1060,18 +1092,28 @@ def main():
         "generated_at": now_iso,
         "regions": {},
     }
-    for region_key, cfg in REGIONS.items():
+    previous_regions = load_previous_regions()
+    today = datetime.now(timezone.utc).date()
+    for region_key, cfg in events_to_scrape(previous_regions, today).items():
         try:
             region = build_region_payload(
                 region_key, cfg["current"], cfg["historical"]
             )
             region["refreshed_at"] = now_iso
+            region["event_id"] = cfg["current"]
+            region["prior_event_id"] = cfg["historical"]
+            region["event_started"] = cfg["started"]
+            if region_key in season.VCT_REGIONS.values():
+                waiting = season.carry_waiting_teams(
+                    region["teams"], (previous_regions.get(region_key) or {}).get("teams"),
+                    cfg["started"], today)
+                if waiting:
+                    print(f"  {len(waiting)} team(s) yet to play this event keep their last roster: {waiting}")
             payload["regions"][region_key] = region
         except Exception as e:
             print(f"! region {region_key} failed entirely: {e}", file=sys.stderr)
 
-    for key, before, after in accumulate_history(payload["regions"],
-                                                 load_previous_regions()):
+    for key, before, after in accumulate_history(payload["regions"], previous_regions):
         print(f"{key}: {after} match(es) of history beyond this event "
               f"({before} from this run's prior-event fetch)")
 

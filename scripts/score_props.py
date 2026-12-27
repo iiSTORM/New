@@ -113,11 +113,30 @@ def load_history(path):
     return records
 
 
+def all_matches(region):
+    """A region's completed matches: this season's, then the carried ones."""
+    return (region.get("past_matches") or []) + (region.get("history_matches") or [])
+
+
 def index_matches(regions):
-    """{(team, date): [match, ...]} over every completed match."""
+    """{(team, date): [match, ...]} over every completed match.
+
+    history_matches included: when a season or event rolls over, the matches
+    a line was graded on move there from past_matches, and a result does not
+    stop being a result because a new split began.
+    """
     index = collections.defaultdict(list)
+    seen = set()
     for region in (regions or {}).values():
-        for match in region.get("past_matches") or []:
+        for match in all_matches(region):
+            # An event's match can sit under its own region and in a home
+            # region's history. Twice in the index would read as a team that
+            # played twice that day, and be refused.
+            key = match.get("match_id") or match.get("base_game_id")
+            if key is not None:
+                if key in seen:
+                    continue
+                seen.add(key)
             date = None
             raw = match.get("date")
             if raw:
@@ -248,6 +267,15 @@ def actual_over_window(match, team, player, stat, maps, game, first_map=1):
 DOUBLE_HEADER_TOLERANCE_HOURS = 4
 
 
+TOO_FAR = "the only match on file that day started hours from the line"
+
+#: Refusals that mean the evidence has gone, not that the grade was wrong. A
+#: row graded while the evidence was there survives them (see carry_forward);
+#: any other refusal is a judgement about the line and overrules the old row.
+EVIDENCE_GONE = ("no completed match on that date", "team played more than once that day",
+                 "player missing from the box score", "player missing from a map's box score")
+
+
 def nearest_by_start_time(candidates, line_start):
     """The one match a posted line belongs to, or None if unsettled.
 
@@ -299,12 +327,26 @@ def find_match(index, team, start_time):
         if match is None:
             return None, "team played more than once that day"
         return match, None
+    # One match on file is not proof it is the right one. The CS2 file keeps
+    # only a team's last few matches, so when a team played twice in a day
+    # and the earlier match has rolled off, the one left is the WRONG one:
+    # 30 rows had been quietly regraded that way by 2026-12-27. Judged only
+    # when both sides carry a clock.
+    want, when = parse_time(start_time), parse_time(candidates[0].get("start_time"))
+    if want and when and abs((when - want).total_seconds()) > DOUBLE_HEADER_TOLERANCE_HOURS * 3600:
+        return None, TOO_FAR
     return candidates[0], None
 
 
-def grade(records, data_by_game):
-    """Attach an outcome to every observation that can carry one."""
+def grade(records, data_by_game, refused_keys=None):
+    """Attach an outcome to every observation that can carry one.
+
+    `refused_keys`, when given, is filled with {graded_key: reason} so
+    carry_forward can tell a line whose evidence has gone from one that was
+    refused on its merits.
+    """
     graded, refused = [], collections.Counter()
+    refused_keys = {} if refused_keys is None else refused_keys
     indexes = {g: index_matches(d.get("regions")) for g, d in data_by_game.items()}
 
     for rec in records:
@@ -316,12 +358,14 @@ def grade(records, data_by_game):
         match, reason = find_match(index, rec.get("team"), rec.get("start_time"))
         if match is None:
             refused[reason] += 1
+            refused_keys[graded_key(rec)] = reason
             continue
         value, reason = actual_over_window(
             match, rec.get("team"), rec.get("player"),
             rec.get("stat"), rec.get("maps"), game, rec.get("map") or 1)
         if value is None:
             refused[reason] += 1
+            refused_keys[graded_key(rec)] = reason
             continue
 
         line = rec.get("line")
@@ -468,7 +512,7 @@ def graded_key(row):
             row.get("map") or 1, row.get("line"), row.get("start_time"), row.get("odds_type"))
 
 
-def carry_forward(previous, graded, data_by_game):
+def carry_forward(previous, graded, data_by_game, refused_keys=None):
     """(graded plus the rows from last run worth keeping, how many were kept).
 
     Every run regrades from scratch against the CURRENT data files, and the
@@ -478,27 +522,50 @@ def carry_forward(previous, graded, data_by_game):
     the under-rate priors and the closing-line history, and moving figures
     quoted for a past date.
 
-    A row from the last run is kept only when it is not regraded now AND its
-    match is no longer in the data (no match that day for that team). A row
-    whose match IS still on file but no longer grades was refused on purpose
-    -- a duplicate line, a map-2 line once mislabelled map 1 -- and is not
+    A row from the last run is kept when:
+
+      - its match is no longer on file and nothing regraded it;
+      - it is refused now only because its evidence has gone (EVIDENCE_GONE):
+        the team or a player was renamed in the data, or the other half of a
+        double-header is all that is left. 171 rows went that way in the
+        seven weeks to 2026-12-27;
+      - or it WAS regraded, but against a different opponent with a different
+        result. The same line cannot have been on two matches; the row
+        written while the right match was on file wins.
+
+    A row whose match is on file but which was refused for any other reason,
+    or is no longer in the history at all, was dropped on purpose -- a
+    duplicate line, a map-2 line once mislabelled map 1 -- and is not
     resurrected.
     """
+    refused_keys = refused_keys or {}
+    before = {graded_key(r): r for r in previous or []}
+    out, kept = [], 0
+    for row in graded:
+        old = before.get(graded_key(row))
+        if (old and old.get("opponent") and row.get("opponent")
+                and old["opponent"] != row["opponent"] and old.get("actual") != row.get("actual")):
+            out.append(old)
+            kept += 1
+        else:
+            out.append(row)
     fresh = {graded_key(r) for r in graded}
     on_file = collections.defaultdict(set)
     for game, data in (data_by_game or {}).items():
         for region in ((data or {}).get("regions") or {}).values():
-            for m in (region.get("past_matches") or []) + (region.get("history_matches") or []):
+            for m in all_matches(region):
                 for team in (m.get("teamA"), m.get("teamB")):
                     on_file[game].add((str(m.get("date") or "")[:10], team))
-    kept = []
-    for row in previous or []:
-        if graded_key(row) in fresh:
+    for key, row in before.items():
+        if key in fresh:
             continue
-        if (str(row.get("match_date") or "")[:10], row.get("team")) in on_file.get(row.get("game"), ()):
-            continue
-        kept.append(row)
-    return list(graded) + kept, len(kept)
+        reason = refused_keys.get(key)
+        rolled_off = ((str(row.get("match_date") or "")[:10], row.get("team"))
+                      not in on_file.get(row.get("game"), ()))
+        if reason in EVIDENCE_GONE or rolled_off:
+            out.append(row)
+            kept += 1
+    return out, kept
 
 
 def main():
@@ -533,7 +600,8 @@ def main():
             print(f"  ! {path} unreadable — {game} lines cannot be graded",
                   file=sys.stderr)
 
-    graded, refused = grade(records, data_by_game)
+    refused_keys = {}
+    graded, refused = grade(records, data_by_game, refused_keys)
     print(f"{len(records)} observation(s) on file, {len(graded)} gradeable\n")
     if args.json_out:
         try:
@@ -541,7 +609,7 @@ def main():
                 previous = json.load(f).get("graded") or []
         except (OSError, ValueError):
             previous = []
-        graded, carried = carry_forward(previous, graded, data_by_game)
+        graded, carried = carry_forward(previous, graded, data_by_game, refused_keys)
         if carried:
             print(f"{carried} line(s) kept from the last run: their matches have rolled "
                   f"out of the data files, so they can no longer be regraded\n")

@@ -36,10 +36,14 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+import zlib
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import aiohttp
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import source_guard
 
 BASE = "https://api.bo3.gg/api/v1"
 HEADERS = {
@@ -122,6 +126,8 @@ DAY_HALF_LIFE = 180  # days -- MEASURED (scripts/sweep_cs2_day_half_life.py), bu
 ACCEPTED_TIERS = {"s", "a"}
 MIN_STARS = 3
 
+BREAKER = source_guard.Breaker("bo3.gg")
+
 _semaphore = None  # created inside build_career_data(), once the event loop is running
 _debug_shape_printed = False  # ensures the tier/star fallback debug dump below fires once total, not once per player
 
@@ -149,15 +155,20 @@ async def bo3_get(session, path, params=None, retries=3):
             return None
         url = f"{BASE}{path}"
         for attempt in range(retries):
+            if BREAKER.decline():
+                return None
             try:
                 REQUEST_TOTAL["n"] += 1
                 async with session.get(url, headers=HEADERS, params=params or {},
                                         timeout=aiohttp.ClientTimeout(total=20)) as resp:
+                    refused = BREAKER.note(resp.status, resp.headers)
                     if resp.status == 200:
                         return await resp.json()
                     if resp.status == 404:
                         return None
                     print(f"  ! {url} -> HTTP {resp.status}", file=sys.stderr)
+                    if refused and resp.status != 429:
+                        return None  # only "too many requests" is worth asking again
             except Exception as e:
                 print(f"  ! {url} attempt {attempt + 1}/{retries} failed: {e}", file=sys.stderr)
             await asyncio.sleep(1 + attempt)
@@ -480,9 +491,52 @@ def skip_known_empty(no_stats, game_id, begin_at, now=None):
     return ((now or datetime.now(timezone.utc)) - began).days >= NO_STATS_AFTER_DAYS
 
 
-async def process_one_player(session, name, progress, total, previous=None):
+#: A player nobody has seen play since the last look has no new games to find,
+#: and asking anyway was most of the ~7,900 requests a run was making by
+#: 2026-12-04, right before bo3.gg closed its API. Looked at when a match of
+#: theirs has landed since, and otherwise once in this many days, spread over
+#: the days by name so they do not all come due in one run.
+RECHECK_DAYS = 7
+
+
+def last_played_dates(data):
+    """{player: their latest match day on file} from cs2_data.json."""
+    out = {}
+    for region in ((data or {}).get("regions") or {}).values():
+        for m in region.get("past_matches") or []:
+            day = str(m.get("date") or "")[:10]
+            for side in (m.get("actual") or {}).values():
+                for name in side or {}:
+                    if day > out.get(name, ""):
+                        out[name] = day
+    return out
+
+
+def due_for_a_look(name, record, last_played, now=None):
+    """Whether this player's match list is worth requesting this run."""
+    record = record or {}
+    checked = parse_stored_date(record.get("checked_at"))
+    if not record.get("player_id") or checked is None \
+            or record.get("games_schema") != CAREER_GAME_SCHEMA:
+        return True
+    # The day before as well: a match late on the day of the last look may
+    # have finished after it, and stats arrive a while after the match does.
+    if (last_played or {}).get(name, "") >= (checked - timedelta(days=1)).date().isoformat():
+        return True
+    now = now or datetime.now(timezone.utc)
+    # crc32, not hash(): hash() of a string changes from run to run.
+    stagger = zlib.crc32(name.encode()) % RECHECK_DAYS
+    return (now - checked).days >= RECHECK_DAYS or \
+        ((now - checked).days >= 1 and now.toordinal() % RECHECK_DAYS == stagger)
+
+
+async def process_one_player(session, name, progress, total, previous=None, last_played=None):
     prev = (previous or {}).get(name) or {}
-    if budget_exhausted():
+    if last_played is not None and not due_for_a_look(name, prev, last_played):
+        progress["done"] += 1
+        progress["not_due"] = progress.get("not_due", 0) + 1
+        return name, prev
+    if budget_exhausted() or BREAKER.open:
         # Every player is scheduled up front and gated by the shared
         # semaphore, so the ones that have not started yet simply hand
         # back what was already on record and cost nothing. Their turn
@@ -595,6 +649,10 @@ async def process_one_player(session, name, progress, total, previous=None):
         "career_preview_only_do_not_use_for_predictions": baseline,
         "games": games_serializable,
         "no_stats": no_stats,
+        # Not stamped when requests were being refused or declined part-way:
+        # that look did not happen, and the next run should take it.
+        "checked_at": (prev.get("checked_at") if BREAKER.open or budget_exhausted()
+                       else datetime.now(timezone.utc).isoformat()),
     }
 
 
@@ -617,6 +675,8 @@ async def build_career_data():
     # fetches can interleave and keep the request pool continuously
     # full instead of processing player-by-player in sequential batches.
     previous = load_previous_output()
+    with open(EXISTING_CS2_DATA_PATH) as f:
+        last_played = last_played_dates(json.load(f))
     start_budget()
     known_ids = sum(1 for r in previous.values() if (r or {}).get("player_id"))
     known_games = sum(len(cached_games_by_id(r)) for r in previous.values())
@@ -624,9 +684,10 @@ async def build_career_data():
     print(f"  cache: {known_ids} player ids and {known_games} games already on record")
     async with aiohttp.ClientSession() as session:
         results = await asyncio.gather(*[
-            process_one_player(session, name, progress, len(tracked_names), previous)
+            process_one_player(session, name, progress, len(tracked_names), previous, last_played)
             for name in tracked_names
         ])
+    print(f"  {progress.get('not_due', 0)} player(s) not due for a look (no new match on file)")
     if progress.get("skipped") or BUDGET_SKIPS["n"]:
         print(f"  ! time budget ({TIME_BUDGET_SECONDS}s) reached — "
               f"{progress.get('skipped', 0)} player(s) not started and "
@@ -644,6 +705,13 @@ def main():
     line = f"cs2 career scrape: {REQUEST_TOTAL['n']} requests made this run"
     print(f"\n  {line}")
     _write_run_summary(f"- bo3.gg {line}")
+    if BREAKER.open:
+        # Whatever came back before the refusals is real, but the players
+        # after them came back as their old selves. Nothing is lost by
+        # waiting, and an untouched file is the honest one.
+        print(f"! {BREAKER.source} {BREAKER.reason}; {BREAKER.declined} request(s) not sent. "
+              f"Leaving {OUTPUT_PATH} as it was.", file=sys.stderr)
+        sys.exit(1)
     write_output(data)
 
 def _write_run_summary(line):

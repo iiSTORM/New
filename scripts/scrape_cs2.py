@@ -56,6 +56,7 @@ from team_aliases import prefer_a_real_name, reconcile
 import map_context
 import odds_store
 import series_score
+import source_guard
 
 BO3_BASE = "https://api.bo3.gg/api/v1"
 HEADERS = {
@@ -138,17 +139,25 @@ COLOR_PALETTE = [
 ]
 
 
+BREAKER = source_guard.Breaker("bo3.gg")
+
+
 async def bo3_get(session, path, params=None):
     url = f"{BO3_BASE}{path}"
     for attempt in range(3):
+        if BREAKER.decline():
+            return None
         try:
             async with session.get(url, headers=HEADERS, params=params,
                                     timeout=aiohttp.ClientTimeout(total=20)) as resp:
+                refused = BREAKER.note(resp.status, resp.headers)
                 if resp.status == 200:
                     return await resp.json()
                 if resp.status == 404:
                     return None
                 print(f"  ! {url} -> HTTP {resp.status}", file=sys.stderr)
+                if refused and resp.status != 429:
+                    return None  # only "too many requests" is worth asking again
         except Exception as e:
             print(f"  ! {url} attempt {attempt + 1}/3 failed: {e}", file=sys.stderr)
         await asyncio.sleep(1 + attempt)
@@ -762,6 +771,14 @@ async def build_region_payload(cs2, session):
     # rather than being silently ignored. Proper multi-page pagination is
     # a real, known follow-up — not solved here — but shouldn't block
     # getting real data flowing. ----
+    # One request first, through our own client, because cs2api reports a
+    # refusal as an empty list. If this is refused, nothing after it is sent.
+    probe = await bo3_get(session, "/matches", {"page[offset]": "0", "page[limit]": "1",
+                                                "filter[matches.status][in]": "finished",
+                                                "filter[matches.discipline_id][eq]": "1"})
+    if BREAKER.open or not probe:
+        raise source_guard.SourceBlocked(BREAKER.reason or "gave no answer to a single request")
+
     print("Fetching finished() — confirmed-working zero-argument call, page 1 only for now...")
     try:
         batch = await cs2.finished()
@@ -778,6 +795,12 @@ async def build_region_payload(cs2, session):
     tier_filtered = [m for m in results if is_notable_match(m)]
     print(f"  {len(tier_filtered)} notable matches (tier in {sorted(ACCEPTED_TIERS)} OR stars >= {MIN_STARS}) "
           f"(out of {len(results)} most-recent global matches scanned)\n")
+    # CS2 always has a most recent hundred matches. An empty feed is the
+    # source not answering, and carrying on would write last run's matches
+    # back out under this run's timestamp -- which is how three weeks of
+    # outage read as "updated 9h ago".
+    if not results:
+        raise source_guard.SourceBlocked(BREAKER.reason or "returned an empty finished-matches feed")
 
     # Tournament-level reputation, built from matches already confirmed
     # notable — used below for upcoming matches, since tier/stars/
@@ -1166,6 +1189,8 @@ async def build_region_payload(cs2, session):
         backfill_matches = []
         team_name_by_match_slug = {}  # tracks which target opponent each match came from, for the per-team success report below
         for name in unresolved_opponents:
+            if BREAKER.decline():
+                break
             try:
                 found = await cs2.search_teams(name)
             except Exception as e:
@@ -1258,6 +1283,8 @@ async def build_region_payload(cs2, session):
                  if len(awaiting) > len(wanted) else "") + f": {wanted}")
         result_matches = []
         for name in wanted:
+            if BREAKER.decline():
+                break
             try:
                 found = await cs2.search_teams(name)
             except Exception as e:
@@ -1359,8 +1386,15 @@ def merge_cs2_career_data(payload):
 
 
 async def main():
-    async with CS2() as cs2, aiohttp.ClientSession() as session:
-        payload = await build_region_payload(cs2, session)
+    try:
+        async with CS2() as cs2, aiohttp.ClientSession() as session:
+            payload = await build_region_payload(cs2, session)
+    except source_guard.SourceBlocked as e:
+        source_guard.annotate(
+            "CS2 data was not updated",
+            f"bo3.gg {e}. cs2_data.json was left exactly as it was, so the app shows its real "
+            f"age. See 'When a source closes' in the README.")
+        sys.exit(1)
 
     merge_cs2_career_data(payload)
 

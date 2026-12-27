@@ -8,9 +8,9 @@ Run via GitHub Actions on a schedule. See ../.github/workflows/scrape.yml
 
 Each region's gol.gg tournament naming differs — LCS/LEC still use Spring/
 Summer, but LCK is mid "Rounds 3-4" (prior stretch: "Rounds 1-2") and LPL is
-on "Split 3" (prior: "Split 2") this year. Update REGIONS below each time a
-region's split rolls over — gol.gg doesn't expose a "current tournament"
-lookup, so this has to be maintained by hand a few times a year.
+on "Split 3" (prior: "Split 2") this year. Which split is on is read off
+gol.gg's own tournament list every run (season.py), so a rollover needs no
+edit here.
 """
 import json
 import re
@@ -24,14 +24,18 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import season
+
 BASE = "https://gol.gg"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
 
-# gol.gg's exact tournament-name strings for each region's current split and
-# the immediately prior one (used as the "historical" blend in the app).
+# The FALLBACK, used only when gol.gg's tournament list cannot be read:
+# season.pick_lol_season works the current and previous split out from that
+# list every run, so a new split needs no edit here.
 REGIONS = {
     "LCS": {"current": "LCS 2026 Summer", "historical": "LCS 2026 Spring"},
     "LEC": {"current": "LEC 2026 Summer Season", "historical": "LEC 2026 Spring Season"},
@@ -977,7 +981,8 @@ def reusable_past_matches(existing_region, today=None):
     """
     today = today or datetime.now(timezone.utc).date()
     out = {}
-    for entry in (existing_region or {}).get("past_matches") or []:
+    region = existing_region or {}
+    for entry in (region.get("past_matches") or []) + (region.get("history_matches") or []):
         game_id = entry.get("base_game_id")
         if game_id is None:
             continue
@@ -1012,7 +1017,7 @@ GOLGG_EVENTS = {
 EVENT_GRACE_DAYS = 5
 
 
-def golgg_tournament_rows(season):
+def golgg_tournament_rows(code):
     """gol.gg's tournament list for a season ("S16" is 2026), or [].
 
     The /tournament/list/ page is rendered client-side from this endpoint,
@@ -1020,14 +1025,14 @@ def golgg_tournament_rows(season):
     """
     REQUEST_TOTAL["n"] += 1
     try:
-        r = requests.post(f"{BASE}/tournament/ajax.trlist.php", data={"season": season},
+        r = requests.post(f"{BASE}/tournament/ajax.trlist.php", data={"season": code},
                           headers={**HEADERS, "X-Requested-With": "XMLHttpRequest",
                                    "Referer": f"{BASE}/tournament/list/"}, timeout=20)
         r.raise_for_status()
         rows = r.json()
         return rows if isinstance(rows, list) else []
     except (requests.exceptions.RequestException, ValueError) as e:
-        print(f"  ! gol.gg tournament list ({season}) failed: {e}", file=sys.stderr)
+        print(f"  ! gol.gg tournament list ({code}) failed: {e}", file=sys.stderr)
         return []
 
 
@@ -1162,7 +1167,8 @@ def scrape_matches(tournaments, known=None, current_tournament=None):
     return past_matches
 
 
-def scrape_region(region_key, current_tournament, historical_tournament, known=None):
+def scrape_region(region_key, current_tournament, historical_tournament, known=None,
+                  plan=None, previous=None, today=None):
     print(f"\n=== {region_key} ({current_tournament}) ===")
 
     print(f"Fetching team rosters (for team/role assignment)...")
@@ -1174,20 +1180,38 @@ def scrape_region(region_key, current_tournament, historical_tournament, known=N
     print(f"  {len(cur_players)} players")
 
     print(f"Fetching historical-split player stats...")
-    hist_players = parse_player_list(historical_tournament)
+    hist_players = parse_player_list(historical_tournament) if historical_tournament else {}
     print(f"  {len(hist_players)} players")
 
     teams_payload = build_teams_payload(cur_players, hist_players, roster)
     print(f"  built payload for {len(teams_payload)} teams: {list(teams_payload.keys())}")
 
-    print(f"Discovering this year's tournaments (regular season + any playoffs/finals stages)...")
-    tournaments = discover_tournaments(current_tournament, team_urls)
+    if not plan:
+        print(f"Discovering this year's tournaments (regular season + any playoffs/finals stages)...")
+        tournaments = discover_tournaments(current_tournament, team_urls)
+        region = {"teams": teams_payload,
+                  "past_matches": scrape_matches(tournaments, known, current_tournament)}
+        # Nothing said the season moved, so what was carried stays carried.
+        if (previous or {}).get("history_matches"):
+            region["history_matches"] = previous["history_matches"]
+        return region
 
-    past_matches = scrape_matches(tournaments, known, current_tournament)
-    return {"teams": teams_payload, "past_matches": past_matches}
+    waiting = season.carry_waiting_teams(teams_payload, (previous or {}).get("teams"), plan["started"],
+                                  today or datetime.now(timezone.utc).date())
+    if waiting:
+        print(f"  {len(waiting)} team(s) yet to play this split keep their last roster: {waiting}")
+    region = {"teams": teams_payload, "split": current_tournament,
+              "past_matches": scrape_matches(plan["season"], known, current_tournament)}
+    if plan["carried"]:
+        # Apart from past_matches for the reason scrape_valorant.py gives:
+        # Standings and Past Results are about this season, a projection is
+        # about the player. The app joins the two for the second.
+        print(f"  last season, for projections only: {plan['carried']}")
+        region["history_matches"] = scrape_matches(plan["carried"], known, plan["carried"][-1])
+    return region
 
 
-def scrape_events(payload, existing_regions, now_iso, today=None):
+def scrape_events(payload, existing_regions, now_iso, today=None, rows=None):
     """International events' own games, into regions of their own.
 
     Teams are deliberately left empty: merge.py lends every participant
@@ -1201,7 +1225,8 @@ def scrape_events(payload, existing_regions, now_iso, today=None):
     decides when it goes.
     """
     today = today or datetime.now(timezone.utc).date()
-    found = pick_event_tournaments(golgg_tournament_rows(season_code(today)), today)
+    found = pick_event_tournaments(
+        golgg_tournament_rows(season_code(today)) if rows is None else rows, today)
     for key in GOLGG_EVENTS:
         names = found.get(key)
         previous = existing_regions.get(key) or {}
@@ -1256,11 +1281,26 @@ def main():
         "regions": {},
     }
     failed = []
-    for region_key, cfg in REGIONS.items():
+    today = datetime.now(timezone.utc).date()
+    rows = golgg_tournament_rows(season_code(today)) + golgg_tournament_rows(
+        season_code(today.replace(year=today.year - 1, day=1)))
+    plans = season.pick_lol_season(rows, set(REGIONS), today)
+    for region_key, fallback in REGIONS.items():
+        plan = plans.get(region_key)
+        cfg = plan or fallback
+        previous = existing_regions.get(region_key) or {}
+        if not plan:
+            print(f"! {region_key}: not in gol.gg's tournament list this run", file=sys.stderr)
+        if plan and previous.get("split") not in (None, plan["current"]):
+            print(f"\n*** {region_key} has moved on: {previous['split']} -> {plan['current']}")
         try:
+            if not plan and previous.get("split"):
+                # REGIONS may name a split that ended seasons ago. The last
+                # good copy of the right one beats a fresh copy of the wrong.
+                raise RuntimeError("cannot tell which split is on without the tournament list")
             region = scrape_region(
                 region_key, cfg["current"], cfg["historical"],
-                known=reusable_past_matches(existing_regions.get(region_key)),
+                known=reusable_past_matches(previous), plan=plan, previous=previous, today=today,
             )
             region["refreshed_at"] = now_iso
             payload["regions"][region_key] = region
@@ -1282,7 +1322,7 @@ def main():
                 print(f"  ! no prior data.json data exists for {region_key} either — it will be "
                       f"genuinely missing this run", file=sys.stderr)
 
-    scrape_events(payload, existing_regions, now_iso)
+    scrape_events(payload, existing_regions, now_iso, rows=rows)
 
     if failed and len(failed) == len(REGIONS):
         print(f"\n! ALL {len(REGIONS)} regions failed this run (see errors above) — likely gol.gg "

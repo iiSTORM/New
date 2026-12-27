@@ -15,7 +15,7 @@ import collections
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from team_aliases import alias_key
@@ -255,7 +255,7 @@ def _when(match):
     return str(match.get("start_time") or match.get("date") or "")
 
 
-def detect_substitutions(data, skip=()):
+def detect_substitutions(data, skip=(), settled=()):
     """Put a stand-in on his team's roster without anyone having to notice.
 
     gol.gg's roster is the current split's player list, so a player who sat
@@ -281,6 +281,8 @@ def detect_substitutions(data, skip=()):
         if key in skip:
             continue
         for team, info in (region.get("teams") or {}).items():
+            if (key, team) in settled or (None, team) in settled:
+                continue
             m = latest.get(team)
             players = info.get("players") or []
             if not m or not players:
@@ -306,6 +308,116 @@ def detect_substitutions(data, skip=()):
             info["players"] = [p for p in players if p not in out] + [record]
             made.append((key, team, new[0], open_roles[0], [p.get("name") for p in out]))
     return made
+
+
+#: A team that has played this recently has shown who plays for it, and the
+#: box scores are better evidence than a team page. Between splits they are
+#: not: the last match is by the roster that has since broken up.
+OFFSEASON_DAYS = 21
+
+
+def _days_since(day, today):
+    try:
+        return (today - date.fromisoformat(str(day)[:10])).days
+    except ValueError:
+        return None
+
+
+def apply_transfers(data, rosters, today):
+    """Move players to the team their league now lists them for.
+
+    Before a season's first match the rosters here are last season's, so
+    every line on a player who moved has nobody to land on and his old team is
+    projected with him in it. Only for a team that has not played in
+    OFFSEASON_DAYS, and only where the page leaves no doubt: exactly one of
+    the names it lists for the role is a player we track (academy players on
+    the same page are not), nobody it lists is already on the team, and his
+    present team's page has stopped listing him. Guessing is worse than being
+    a match late.
+
+    He brings his record: his rates, last split's and his career, which is
+    what an early-season projection leans on. A player on nobody's roster here
+    is skipped, having nothing to project from. Returns the moves made.
+    """
+    regions = data.get("regions") or {}
+    known, last = {}, {}
+    for key, region in regions.items():
+        if key in INTERNATIONAL_EVENTS:
+            continue
+        for team, info in (region.get("teams") or {}).items():
+            for p in info.get("players") or []:
+                known.setdefault(_handle_key(p.get("name")), []).append((key, team, p))
+    for region in regions.values():
+        for m in (region.get("past_matches") or []) + (region.get("history_matches") or []):
+            for side in (m.get("teamA"), m.get("teamB")):
+                last[side] = max(last.get(side, ""), str(m.get("date") or "")[:10])
+
+    pages = {}      # (region, our team name) -> the page's {role: names}
+    for key, listed in (rosters or {}).items():
+        teams = (regions.get(key) or {}).get("teams") or {}
+        lookup, aliases = build_lookup(teams), build_alias_lookup(teams)
+        for api_name, by_role in listed.items():
+            team, _ = resolve_side(api_name, lookup, aliases)
+            if team:
+                pages[(key, team)] = by_role
+    listed_on = {at: {_handle_key(n) for names in by_role.values() for n in names}
+                 for at, by_role in pages.items()}
+
+    moves = []
+    for (key, team), by_role in pages.items():
+        teams = regions[key]["teams"]
+        quiet = _days_since(last.get(team), today)
+        if quiet is None or quiet <= OFFSEASON_DAYS:
+            continue
+        for role, names in by_role.items():
+            handles = {_handle_key(n) for n in names}
+            here = teams[team].get("players") or []
+            if any(_handle_key(p.get("name")) in handles for p in here):
+                continue
+            found = [f for h in handles for f in known.get(h) or []]
+            if len(found) != 1:
+                continue        # nobody we track, or no telling which
+            from_key, from_team, player = found[0]
+            if _handle_key(player.get("name")) in listed_on.get((from_key, from_team), ()):
+                continue
+            if player.get("role") != role:
+                continue        # a different player with the same handle, or a role swap
+            moves.append((key, team, role, player, from_key, from_team))
+    claims = collections.Counter(id(m[3]) for m in moves)
+    moves = [m for m in moves if claims[id(m[3])] == 1]      # two teams list him
+    # Decided against the rosters as they stood, then applied together: two
+    # teams swapping mid laners must not depend on which came first.
+    for _, _, _, player, from_key, from_team in moves:
+        old = regions[from_key]["teams"][from_team]
+        old["players"] = [p for p in old["players"] if p is not player]
+    for key, team, role, player, _, from_team in moves:
+        info = regions[key]["teams"][team]
+        info["players"] = [p for p in info["players"] if p.get("role") != role
+                           or any(p is m[3] for m in moves)] + [{**player, "moved_from": from_team}]
+    return [(key, team, role, p.get("name"), from_team) for key, team, role, p, _, from_team in moves]
+
+
+#: gol.gg posts a series within a day or so of it ending.
+RESULTS_LATE_DAYS = 3
+
+
+def note_missing_results(data, completed, today):
+    """Mark each league whose finished matches are not in our results.
+
+    The failure this is for makes no noise: a scraper pointed at a split that
+    ended goes on succeeding. The schedule comes from somewhere else, so it
+    can say so. Returns {league: first missing day}."""
+    out = {}
+    for key, days in (completed or {}).items():
+        region = (data.get("regions") or {}).get(key)
+        if region is None:
+            continue
+        region.pop("results_missing_since", None)
+        newest = max((str(m.get("date") or "")[:10] for m in region.get("past_matches") or []), default="")
+        late = [d for d in days if d > newest and (_days_since(d, today) or 0) >= RESULTS_LATE_DAYS]
+        if late:
+            region["results_missing_since"] = out[key] = min(late)
+    return out
 
 
 def merge_career_data(data):
@@ -636,8 +748,16 @@ def main():
         suffix = f" ({', '.join(detail)})" if detail else ""
         print(f"{region_key}: merged {len(upcoming)}/{len(region_schedule)} upcoming matches{suffix}")
 
+    today = datetime.now(timezone.utc).date()
+    for key, since in note_missing_results(data, schedule.get("completed"), today).items():
+        print(f"! {key}: the schedule has finished matches from {since} on that are not in our results")
     apply_roster_overrides(data)
-    for key, team, player, role, out in detect_substitutions(data, skip=INTERNATIONAL_EVENTS):
+    moves = apply_transfers(data, schedule.get("rosters"), today)
+    for key, team, role, player, before in moves:
+        print(f"{key}: {player} is now {team}'s {role} (was {before})")
+    # A team changed above has not played since; its last box score is the old roster's.
+    moved = {(key, team) for key, team, *_ in moves} | {(None, before) for *_, before in moves}
+    for key, team, player, role, out in detect_substitutions(data, skip=INTERNATIONAL_EVENTS, settled=moved):
         print(f"{key}: {player} plays {role} for {team} in their latest match and is not on the "
               f"roster; added from his own games" + (f" in place of {', '.join(out)}" if out else ""))
     merge_international(data, schedule)

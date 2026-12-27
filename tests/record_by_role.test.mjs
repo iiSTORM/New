@@ -188,8 +188,18 @@ for (const [g, file] of [["cs2", "cs2_data.json"], ["valorant", "valorant_data.j
     const last = rows.reduce((m, r) => (String(r.match_date) > m ? String(r.match_date) : m), "");
     const cut = new Date(new Date(last).getTime() - 30 * 86400000).toISOString().slice(0, 10);
     const recent = rows.filter((r) => String(r.match_date) >= cut);
-    const seated = recent.filter((r) => r.seat).length;
-    if (seated < 0.8 * recent.length) throw new Error(`only ${seated} of ${recent.length} recent rows seated`);
+    // "Covers" counted directly, not assumed from the line's age: when the
+    // results source goes quiet (CS2 from 2026-12-04) the newest lines stay in
+    // the window while the matches before them roll off. A covered row is one
+    // whose team still has the matches a seat needs from before the line.
+    const stored = Object.values(data.regions).flatMap((rd) =>
+      (rd.past_matches || []).concat(rd.history_matches || []).filter((m) => m.actual));
+    const covered = recent.filter((r) => stored.filter((m) => m.date < String(r.match_date)
+      && Object.keys((m.actual[r.team] || {})).includes(r.player)).length >= 3);
+    const seated = covered.filter((r) => r.seat).length;
+    console.log(`      ${g}: history covers ${covered.length} of ${recent.length} recent rows, ${seated} seated`);
+    if (covered.length < 50) throw new Error(`history covers only ${covered.length} recent rows`);
+    if (seated < 0.95 * covered.length) throw new Error(`only ${seated} of ${covered.length} covered rows seated`);
     if (g === "cs2") {
       const byRole = app.recordByCs2Role(rows);
       eq(byRole.map((r) => r.role).filter((r) => r !== "Support"), ["AWPer", "Entry", "Rifler"], "cs2 roles");

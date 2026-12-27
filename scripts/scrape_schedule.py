@@ -63,6 +63,41 @@ def get_standings(tournament_id):
     return r.json()["data"]
 
 
+def completed_days(events):
+    """The days a league has finished matches on, newest first, as the
+    schedule has them: what merge.py holds our own results up against."""
+    return sorted({str(e.get("startTime"))[:10] for e in events
+                   if e.get("state") == "completed" and e.get("startTime")
+                   and len((e.get("match") or {}).get("teams") or []) == 2}, reverse=True)
+
+
+ROSTER_ROLES = {"top": "TOP", "jungle": "JNG", "mid": "MID", "bottom": "BOT", "support": "SUP"}
+
+
+def get_rosters(region_keys):
+    """{region: {team: {role: [names]}}} from the API's team pages.
+
+    The only place a transfer shows before the first match of a split. The
+    pages list substitutes and academy players beside starters and some are
+    empty, so merge.py takes a name from here only where a role has exactly
+    one."""
+    r = requests.get(f"{API}/getTeams", headers=HEADERS, params={"hl": "en-US"}, timeout=60)
+    r.raise_for_status()
+    out = {}
+    for team in r.json()["data"]["teams"]:
+        league = (team.get("homeLeague") or {}).get("name")
+        if team.get("status") != "active" or league not in region_keys:
+            continue
+        by_role = {}
+        for p in team.get("players") or []:
+            role = ROSTER_ROLES.get(p.get("role"))
+            if role and p.get("summonerName"):
+                by_role.setdefault(role, []).append(p["summonerName"].strip())
+        if by_role:
+            out.setdefault(league, {})[team["name"]] = by_role
+    return out
+
+
 def upcoming_entry(e):
     """An unstarted schedule event as a fixture row, or None if it lacks two sides."""
     match = e.get("match", {})
@@ -115,7 +150,7 @@ def main():
     leagues = get_all_leagues()
     print(f"Fetched {len(leagues)} leagues from LoL Esports API")
 
-    regions = {}
+    regions, completed = {}, {}
     for region_key in REGION_KEYS:
         try:
             league_id = find_league_id(leagues, region_key)
@@ -144,11 +179,19 @@ def main():
             print(f"    {dropped_team_count} 'unstarted' events dropped for not having exactly 2 teams "
                   f"(likely TBD bracket slots)")
         regions[region_key] = upcoming
+        completed[region_key] = completed_days(events)
         print(f"  {region_key}: {len(upcoming)} upcoming matches after filtering")
 
     print("International events:")
     intl_upcoming, events = scrape_international(leagues)
     regions.update(intl_upcoming)
+
+    try:
+        rosters = get_rosters(REGION_KEYS)
+        print("Rosters listed: " + ", ".join(f"{k} {len(v)}" for k, v in rosters.items()))
+    except Exception as e:
+        print(f"  ! team pages failed, no transfers this run: {e}", file=sys.stderr)
+        rosters = {}
 
     with open("schedule.json", "w") as f:
         # Written minified: these files are machine-generated and never read
@@ -158,7 +201,8 @@ def main():
         # still parses the full decompressed text, and every run commits a
         # whole fresh copy.
         json.dump({"generated_at": datetime.now(timezone.utc).isoformat(),
-                   "regions": regions, "events": events}, f, separators=(",", ":"))
+                   "regions": regions, "events": events,
+                   "completed": completed, "rosters": rosters}, f, separators=(",", ":"))
     print(f"Wrote schedule.json for regions: {list(regions.keys())}")
 
 

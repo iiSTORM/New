@@ -78,7 +78,7 @@ SOURCES = {"cs2": "cs2_data.json", "lol": "data.json",
 #: `for reg in (league_region, 'VCT Champions')` -- and leaving it out cost 78
 #: of 79 Valorant props on the 2026-09-29 board: every one resolved to two
 #: candidate rosters with the same team name and was dropped as ambiguous.
-INTERNATIONAL_REGIONS = {"valorant": ("VCT Champions",), "lol": ("Demacia Cup", "Worlds")}
+INTERNATIONAL_REGIONS = {"valorant": ("VCT Masters", "VCT Champions"), "lol": ("Demacia Cup", "Worlds")}
 
 #: Maps of evidence at which the disagreement with the line is taken at half
 #: strength. Chosen on the FIRST half of the graded record and reported on the
