@@ -2222,8 +2222,11 @@ nothing here tries to get past it. What the app does instead:
 - Nothing needs doing if bo3.gg opens again: the next scheduled run picks up.
 
 To bring CS2 back otherwise, either ask bo3.gg for permission or an API key,
-or use a provider that licenses the data: GRID (grid.gg, free Open Access
-programme you apply to) or PandaScore (paid for player statistics). A new
+or use a provider that licenses the data. GRID (grid.gg/open-access) has a free
+non-commercial tier covering CS2 that you apply to; PandaScore sells historical
+plans. Ask either one two things first: whether per-map player stats are
+included, and whether results may be shown publicly, since this repository and
+the app are public. A new
 source has to give per-map player kills and headshots; its code would replace
 the fetches in `scripts/scrape_cs2.py` and leave the rest alone.
 
