@@ -18,14 +18,14 @@ loads, so it cannot move a projection on its own.
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import scrape_lcs as lcs  # noqa: E402
 
 OUT = "lol_events_history.json"
-SEASONS = ("S15", "S16")       # 2025, 2026
+SEASONS = tuple(f"S{date.today().year - 2010 - back}" for back in (1, 0))   # last year and this one
 
 
 def finished_events(rows, today):

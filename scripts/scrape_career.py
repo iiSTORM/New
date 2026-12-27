@@ -54,6 +54,7 @@ import re
 import os
 import sys
 import time
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -72,7 +73,7 @@ MATCHLIST_CAP = 200  # confirmed real cap on the season-ALL match list view
 # games in a day, so a count this far below the cap cannot have crossed
 # it since -- and one already above it cannot come back down.
 COUNT_STALENESS_MARGIN = 30
-CURRENT_SEASON = "S16"  # confirmed current season from live nav — update each split if gol.gg's own season counter advances
+CURRENT_SEASON = f"S{datetime.now(timezone.utc).year - 2010}"  # gol.gg's label: S16 is 2026. In the first days of January it has no games yet; last season's cached aggregates carry the baseline until it does.
 CONCURRENCY = 6  # matches scrape_lcs.py's proven-safe concurrency level against this same site
 _debug_sample_printed = {"done": False}  # shared across threads — see parse_matchlist_html's note on why this is printed only once
 SEASON_HALF_LIFE = 1.5  # seasons — a season 1.5 back gets half weight, 3 back gets a quarter, etc. Not yet backtested; see note below.
@@ -151,13 +152,19 @@ def resolve_all_tracked_player_ids():
         return {}
     print(f"Loaded {len(tracked_names)} tracked player names from {EXISTING_LOL_DATA_PATH}")
 
-    all_players = {}
-    for split in CURRENT_SEASON_SPLITS:
-        print(f"Fetching bulk player list: season-{CURRENT_SEASON} split-{split}...")
-        found = fetch_bulk_player_list(CURRENT_SEASON, split)
-        print(f"  {len(found)} players found")
-        all_players.update(found)
-        time.sleep(0.5)
+    # Ids already on file first, then last season's lists, then this one's, so
+    # the newest word wins and a season nobody has played in yet does not read
+    # as every player having vanished (which main() would refuse to write).
+    all_players = {r.get("name"): pid for pid, r in load_previous_output().items() if (r or {}).get("name")}
+    unknown = tracked_names - set(all_players)
+    last_season = f"S{int(CURRENT_SEASON.lstrip('S')) - 1}"
+    for wanted in ([last_season] if unknown else []) + [CURRENT_SEASON]:
+        for split in CURRENT_SEASON_SPLITS:
+            print(f"Fetching bulk player list: season-{wanted} split-{split}...")
+            found = fetch_bulk_player_list(wanted, split)
+            print(f"  {len(found)} players found")
+            all_players.update(found)
+            time.sleep(0.5)
 
     resolved = {name: pid for name, pid in all_players.items() if name in tracked_names}
     missing = tracked_names - set(resolved.keys())
@@ -455,9 +462,13 @@ def process_one_player(player_name, player_id, previous, progress, total):
 
     needs_full_history = total_games is not None and total_games > MATCHLIST_CAP
     seasons_to_fetch = [CURRENT_SEASON]
+    if not prev_player:
+        # New to the file: without last season he has no baseline at all in
+        # January, which is when most new players turn up.
+        seasons_to_fetch.append(f"S{int(CURRENT_SEASON.lstrip('S')) - 1}")
     if needs_full_history:
         seasons_to_fetch += [s for s in seasons_needed
-                             if s != CURRENT_SEASON
+                             if s not in seasons_to_fetch
                              and s not in prev_seasons
                              and s not in prev_checked]
 

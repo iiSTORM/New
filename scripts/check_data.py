@@ -34,6 +34,7 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import source_guard
 import team_aliases
 
 # The primary output of each scrape job. These are the files the frontend
@@ -217,7 +218,9 @@ def counts(data):
         teams += len(region_teams)
         for team in region_teams.values():
             players += len(team.get("players") or [])
-        past += len(region.get("past_matches") or [])
+        # Both lists: when a split ends its matches move from the first to
+        # the second, which is a changeover and not a parser going blind.
+        past += len(region.get("past_matches") or []) + len(region.get("history_matches") or [])
         upcoming += len(region.get("upcoming_matches") or [])
     return {
         "regions": len(regions),
@@ -304,6 +307,21 @@ def check_regression(now, before, max_drop_pct, errors):
             print(f"  WARNING: {field} fell {drop_pct:.0f}% ({old} -> {new})")
 
 
+def report_behind(data):
+    """Leagues the schedule says have played and whose results are not here.
+
+    A warning rather than a failure: failing would hold back every other
+    league's good data. merge.py decides it (note_missing_results) and the app
+    shows it, so this is the copy for whoever reads the run.
+    """
+    for key, region in (data.get("regions") or {}).items():
+        since = region.get("results_missing_since")
+        if since:
+            source_guard.annotate(f"{key} is behind",
+                                  f"the schedule has finished matches from {since} on that the "
+                                  f"results source has not given us", "warning")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -337,6 +355,7 @@ def main():
     now = counts(current)
     print("  contents     : " + ", ".join(f"{v} {k}" for k, v in now.items()))
     report_team_aliases(current)
+    report_behind(current)
 
     check_aux_files(args.game, args.max_drop_pct, args.baseline_ref, errors)
 

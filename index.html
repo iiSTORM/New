@@ -644,7 +644,7 @@ try {
     return String(key || "").replace(/^(VCT|LTA)\s+/i, "").trim() || String(key || "");
   }
   function isEventRegion(key) {
-    return /champions/i.test(key || "") || Object.values(GAMES).some(g => (g.optionalRegions || []).includes(key));
+    return /champions|masters/i.test(key || "") || Object.values(GAMES).some(g => (g.optionalRegions || []).includes(key));
   }
   function homeRegionLookup(regionsData, regionKey) {
     if (!regionsData || !regionsData[regionKey]) return () => null;
@@ -3275,9 +3275,11 @@ try {
     valorant: {
       label: "Valorant",
       dataUrl: DATA_URL_VALORANT,
-      regionList: ["VCT Americas", "VCT EMEA", "VCT Pacific", "VCT China", "VCT Champions"],
+      regionList: ["VCT Americas", "VCT EMEA", "VCT Pacific", "VCT China", "VCT Masters", "VCT Champions"],
+      optionalRegions: ["VCT Masters", "VCT Champions"],
       regionLabels: {
         "VCT Champions": "Champions",
+        "VCT Masters": "Masters",
         "VCT Americas": "Americas",
         "VCT EMEA": "EMEA",
         "VCT Pacific": "Pacific",
@@ -10680,6 +10682,17 @@ try {
       perRegion: true
     };
   }
+  function newestResult(regions) {
+    let newest = "";
+    for (const region of Object.values(regions || {})) {
+      for (const m of region && region.past_matches || []) {
+        const day = String(m && m.date || "").slice(0, 10);
+        if (day > newest) newest = day;
+      }
+    }
+    return /^\d{4}-\d{2}-\d{2}$/.test(newest) ? newest : null;
+  }
+  const QUIET_DAYS = 4;
   const REGION_LAG_HOURS = 12;
   function DataStatus({
     status,
@@ -10696,6 +10709,9 @@ try {
     const stale = effective && Date.now() - new Date(effective).getTime() > 36 * 3600 * 1000;
     const freshest = Object.values(regions || {}).map(r => r && r.refreshed_at ? new Date(r.refreshed_at).getTime() : NaN).filter(t => !isNaN(t));
     const lagging = oldest.perRegion && freshest.length > 1 && Math.max(...freshest) - new Date(oldest.at).getTime() > REGION_LAG_HOURS * 3600 * 1000 ? oldest.region : null;
+    const lastResult = useMemo(() => newestResult(regions), [regions]);
+    const quietDays = lastResult ? Math.floor((Date.now() - Date.parse(`${lastResult}T00:00:00Z`)) / 86400000) : 0;
+    const behind = Object.entries(regions || {}).filter(([, r]) => r && r.results_missing_since).map(([k]) => k);
     const label = status === "live" ? `Live data · updated ${relative || "recently"}` : status === "loading" ? "Loading live data…" : status === "no-url" ? "Using bundled snapshot (no live source configured)" : "Live fetch failed — using bundled snapshot";
     return React.createElement("div", {
       style: {
@@ -10737,7 +10753,18 @@ try {
       style: {
         color: theme.accent
       }
-    }, "\xB7 ", lagging, " is ", relativeTime(oldest.at))), status !== "loading" && React.createElement("button", {
+    }, "\xB7 ", lagging, " is ", relativeTime(oldest.at)), status === "live" && behind.length > 0 && React.createElement("span", {
+      style: {
+        color: theme.accent
+      }
+    }, "\xB7 results missing for ", behind.join(", ")), status === "live" && quietDays >= QUIET_DAYS && React.createElement("span", {
+      style: {
+        color: theme.accent
+      }
+    }, "\xB7 newest result ", new Date(`${lastResult}T12:00:00Z`).toLocaleDateString(undefined, {
+      month: "short",
+      day: "numeric"
+    }), " (", quietDays, " days ago)")), status !== "loading" && React.createElement("button", {
       className: "kp-btn",
       onClick: onRetry,
       style: {

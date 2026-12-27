@@ -418,7 +418,7 @@ function shortRegionLabel(key) {
 /* An event region (Worlds, MSI, Champions...) rather than a league: a team
    visits it, and it is never anyone's home. */
 function isEventRegion(key) {
-  return /champions/i.test(key || "")
+  return /champions|masters/i.test(key || "")
     || Object.values(GAMES).some((g) => (g.optionalRegions || []).includes(key));
 }
 
@@ -2783,8 +2783,9 @@ const GAMES = {
     // Champions is last deliberately: switching game selects regionList[0],
     // and that entry is empty until the scraper has run against the event,
     // so leading with it would land people on a blank view.
-    regionList: ["VCT Americas", "VCT EMEA", "VCT Pacific", "VCT China", "VCT Champions"],
-    regionLabels: { "VCT Champions": "Champions", "VCT Americas": "Americas", "VCT EMEA": "EMEA", "VCT Pacific": "Pacific", "VCT China": "China" },
+    regionList: ["VCT Americas", "VCT EMEA", "VCT Pacific", "VCT China", "VCT Masters", "VCT Champions"],
+    optionalRegions: ["VCT Masters", "VCT Champions"],
+    regionLabels: { "VCT Champions": "Champions", "VCT Masters": "Masters", "VCT Americas": "Americas", "VCT EMEA": "EMEA", "VCT Pacific": "Pacific", "VCT China": "China" },
     fallbackRegions: FALLBACK_REGIONS_VALORANT,
   },
   cs2: {
@@ -9223,6 +9224,9 @@ function DataStatus({ status, lastUpdated, errorDetail, onRetry, regions }) {
     ? oldest.region : null;
   const lastResult = useMemo(() => newestResult(regions), [regions]);
   const quietDays = lastResult ? Math.floor((Date.now() - Date.parse(`${lastResult}T00:00:00Z`)) / 86400000) : 0;
+  // Set by scripts/merge.py when the schedule has finished matches that the
+  // results source has not given us.
+  const behind = Object.entries(regions || {}).filter(([, r]) => r && r.results_missing_since).map(([k]) => k);
   const label =
     status === "live" ? `Live data · updated ${relative || "recently"}` :
     status === "loading" ? "Loading live data…" :
@@ -9243,6 +9247,9 @@ function DataStatus({ status, lastUpdated, errorDetail, onRetry, regions }) {
             <span style={{ color: theme.accent }}>
               · {lagging} is {relativeTime(oldest.at)}
             </span>
+          )}
+          {status === "live" && behind.length > 0 && (
+            <span style={{ color: theme.accent }}>· results missing for {behind.join(", ")}</span>
           )}
           {status === "live" && quietDays >= QUIET_DAYS && (
             <span style={{ color: theme.accent }}>

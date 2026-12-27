@@ -1,49 +1,64 @@
 #!/usr/bin/env python3
-"""What the sources publish about a season before its first match.
+"""Rehearse a season changeover against the live sources, writing nothing back.
 
-Rosters from the LoL Esports API (what a team page lists after the transfer
-window), and how vlr.gg dates its events -- the two things the season-rollover
-code needs and nothing had looked at. Read-only; run it from Actions.
+Runs the real scrapers in a throwaway checkout (Actions) and prints what they
+would commit next to what is committed now, plus which splits the picker would
+have chosen on past dates, where the right answer is known.
 """
 import collections
 import json
-import re
+import subprocess
 import sys
-
-import requests
+from datetime import date
 
 sys.path.insert(0, "scripts")
-import scrape_schedule as ss
+import scrape_lcs as lcs
+import scrape_valorant as val
+import season
 
-leagues = ss.get_all_leagues()
-r = requests.get(f"{ss.API}/getTeams", headers=ss.HEADERS, params={"hl": "en-US"}, timeout=60)
-teams = r.json()["data"]["teams"]
-print("getTeams", r.status_code, len(teams), "keys", sorted(teams[0]))
-data = json.load(open("data.json"))
-for key in ss.REGION_KEYS:
-    region = data["regions"][key]
-    ours = {t: {p["name"]: p["role"] for p in v["players"]} for t, v in region["teams"].items()}
-    names = set(ours) | {s for m in region.get("upcoming_matches") or [] for s in (m["teamA"], m["teamB"])}
-    print(f"\n== {key}")
-    lid = ss.find_league_id(leagues, key)
-    for t in ss.get_tournaments(lid)[:3]:
-        print("  tournament", t.get("slug"), t.get("startDate"), t.get("endDate"))
-    for name in sorted(names):
-        hits = [t for t in teams if t["name"].lower() == name.lower()]
-        for t in hits:
-            print(f"  {name} [{t.get('status')}] api:",
-                  [f"{p['summonerName']}/{p.get('role')}" for p in t.get("players") or []],
-                  "| ours:", sorted((ours.get(name) or {}).items(), key=lambda x: str(x[1])))
-        if not hits:
-            print(f"  {name}: NOT in getTeams")
+rows = {c: lcs.golgg_tournament_rows(c) for c in ("S15", "S16", "S17")}
+print({c: len(r) for c, r in rows.items()})
+both = rows["S15"] + rows["S16"] + rows["S17"]
+for r in both:
+    if season.league_of(r.get("trname"), set(lcs.REGIONS)):
+        print("  row", r["trname"], r["firstgame"], r["lastgame"], r["nbgames"])
+for day in (date(2026, 1, 16), date(2026, 2, 10), date(2026, 4, 20), date(2026, 8, 5), date.today()):
+    print("\n##", day)
+    seen = [r for r in both if str(r.get("firstgame"))[:10] <= str(day)]
+    for k, p in season.pick_lol_season(seen, set(lcs.REGIONS), day).items():
+        print(f"  {k}: {p}")
+        if day == date.today():
+            f = lcs.REGIONS[k]
+            print("     same as REGIONS:", (p["current"], p["historical"]) == (f["current"], f["historical"]))
+events = []
+for y in (2027, 2026, 2025):
+    events += season.parse_vct_events(val.get(f"{val.BASE}/vct-{y}"))
+for e in events:
+    print("  vct", e["id"], e["slug"], e["start"])
+for day in (date(2026, 1, 20), date(2026, 5, 1), date.today(), date(2027, 1, 12), date(2027, 3, 1)):
+    print("\n##", day, json.dumps(season.pick_vct_season(events, day)))
 
-for path in ("vct-2027", "event/3176/vct-2027-emea-kickoff", "event/matches/3176/x/?series_id=all",
-             "event/3178/vct-2027-americas-kickoff"):
-    t = requests.get(f"https://www.vlr.gg/{path}", headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
-    print("\n== vlr", path, len(t))
-    if path == "vct-2027":
-        for m in list(re.finditer(r'<a[^>]*href="/event/\d+/vct-2027-(?:emea|americas|pacific|china)-kickoff"', t))[:4]:
-            print(re.sub(r"\s+", " ", t[m.start():m.start() + 1500]), "\n--")
-    else:
-        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
-        print(text[:1800])
+
+def shape(path):
+    out = {}
+    for k, r in json.load(open(path))["regions"].items():
+        out[k] = {"teams": len(r["teams"]), "past": len(r["past_matches"]), "hist": len(r.get("history_matches") or []),
+                  "stages": dict(collections.Counter(m.get("tournament") for m in r["past_matches"]))}
+    return out
+
+
+jobs = {"data.json": ["scrape_lcs.py", "scrape_schedule.py", "merge.py"],
+        "valorant_data.json": ["scrape_valorant.py"]}
+before = {p: shape(p) for p in jobs}
+procs = {p: subprocess.Popen(" && ".join(f"python scripts/{s}" for s in ss), shell=True, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT) for p, ss in jobs.items()}
+for p, proc in procs.items():
+    out = proc.communicate()[0]
+    print(f"\n===== {p}: exit {proc.returncode}")
+    print("\n".join(l for l in out.splitlines() if l.startswith(("!", "***", "Rosters")) or "is now" in l
+                    or "keep their last" in l or "last season" in l or "Traceback" in l or "Error" in l))
+    for k in sorted(set(before[p]) | set(shape(p))):
+        a, b = before[p].get(k), shape(p).get(k)
+        print(k, "SAME" if a == b else f"\n   was {a}\n   now {b}")
+    game = {"data.json": "lol"}.get(p, "valorant")
+    print(subprocess.run(["python", "scripts/check_data.py", game], capture_output=True, text=True))

@@ -46,7 +46,7 @@ FEEDS = [
     # (game, source label, url)
     ("lol", "Google News", GOOGLE + "%22League+of+Legends%22+esports+when:7d"),
     ("lol", "Google News", GOOGLE + "LCK+OR+LPL+OR+LEC+OR+LCS+roster+when:14d"),
-    ("lol", "Google News", GOOGLE + "%22Worlds+2026%22+League+of+Legends+when:7d"),
+    ("lol", "Google News", GOOGLE + f"%22Worlds+{datetime.now(timezone.utc).year}%22+League+of+Legends+when:7d"),
     ("valorant", "Google News", GOOGLE + "VCT+Valorant+when:7d"),
     ("valorant", "Google News", GOOGLE + "Valorant+esports+roster+when:14d"),
     ("cs2", "HLTV", "https://www.hltv.org/rss/news"),
