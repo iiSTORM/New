@@ -106,7 +106,12 @@ class TestTheGamesWithNoShrinkAreTheCalibratedOnes:
         shrink 0 lands at 0.91-1.01, and shrink is the only weight that
         differs. If one of these drifts, the diagnosis has changed."""
         checked = 0
-        for (game, stat), got in measured.items():
+        # LoL shipped shrink 0 until 2026-12-27; it is measured without it
+        # here so the diagnosis keeps the stats it was made on.
+        unshrunk = {("lol", stat): sc.measure("lol", stat, {"shrink": 0})
+                    for stat in ("kills", "deaths", "assists")}
+        assert all(unshrunk.values()), "a LoL stat could not be measured"
+        for (game, stat), got in {**measured, **unshrunk}.items():
             if got["shrink"]:
                 continue
             checked += 1
@@ -114,6 +119,13 @@ class TestTheGamesWithNoShrinkAreTheCalibratedOnes:
                 f"{game}/{stat} ships shrink 0 and its ratio is {got['ratio']:.2f}, "
                 f"not near 1.0 — something other than shrink is now flattening it")
         assert checked >= 3, f"only {checked} stat(s) ship shrink 0"
+
+    def test_lols_capped_shrink_keeps_the_real_spread(self, measured):
+        """Shrink 16 capped at 40% moved these from 1.03-1.16 to 0.92-1.00:
+        it removes excess spread. Under 0.85 it would be flattening players."""
+        for stat in ("kills", "deaths", "assists"):
+            ratio = measured[("lol", stat)]["ratio"]
+            assert 0.85 <= ratio <= 1.15, f"lol/{stat} spread ratio is {ratio:.2f}"
 
     def test_shrink_is_not_set_above_the_sample_it_shrinks(self, measured):
         """shrink is k in priorGames/(priorGames+k), so k above the typical

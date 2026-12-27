@@ -115,9 +115,11 @@ MIN_MAPS = 3
 #: Re-measured 2026-11-02 (the weekly drift check went red): CS2 kills
 #: 0.51 -> 0.34, headshots 0.48 -> 0.42, and LoL kills now ships at 0.40
 #: (interval -0.00 to 0.80; scaled beat unscaled held out, 2.821 vs 2.834).
+#: Re-measured 2026-12-27 after the model gained team strength, the role pull
+#: and the year average: CS2 kills 0.47, headshots 0.54, LoL kills 0.51.
 LINE_REALIZATION = {
-    "cs2": {"kills": 0.34, "headshots": 0.42},
-    "lol": {"kills": 0.4},
+    "cs2": {"kills": 0.47, "headshots": 0.54},
+    "lol": {"kills": 0.51},
     "valorant": {"kills": 0.0},
 }
 

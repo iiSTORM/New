@@ -744,37 +744,37 @@ try {
   const RESIDUAL_SCALE = {
     cs2: {
       kills: {
-        1: 4.66,
-        2: 7.70
+        1: 5.19,
+        2: 7.81
       },
       deaths: {
-        1: 3.27,
-        2: 5.48
+        1: 3.50,
+        2: 5.53
       },
       assists: {
-        1: 2.51,
-        2: 3.61
+        1: 2.56,
+        2: 3.68
       },
       headshots: {
-        1: 3.13,
-        2: 4.93
+        1: 3.27,
+        2: 4.94
       }
     },
     lol: {
       kills: {
-        1: 1.84,
-        2: 2.89,
-        3: 3.69
+        1: 1.81,
+        2: 2.92,
+        3: 3.64
       },
       deaths: {
-        1: 1.94,
-        2: 2.78,
-        3: 3.45
+        1: 1.95,
+        2: 2.79,
+        3: 3.39
       },
       assists: {
-        1: 4.00,
-        2: 5.96,
-        3: 7.38
+        1: 3.97,
+        2: 5.92,
+        3: 7.46
       }
     },
     valorant: {
@@ -3655,7 +3655,7 @@ try {
     cache.set(key, share);
     return share;
   }
-  function shrinkToPrior(perGame, weights, priorGames, pastMatches, teams, statKey, cutoffDate, role) {
+  function shrinkToPrior(perGame, weights, priorGames, pastMatches, teams, statKey, cutoffDate, role, otherRecord) {
     const k = weights.shrink || 0;
     if (!k) return {
       perGame,
@@ -3668,7 +3668,8 @@ try {
       perGame,
       shrunkTo: null
     };
-    const w = priorGames / (priorGames + k);
+    const cap = otherRecord && typeof weights.shrinkMax === "number" ? weights.shrinkMax : 1;
+    const w = Math.max(priorGames / (priorGames + k), 1 - cap);
     return {
       perGame: w * perGame + (1 - w) * prior,
       shrunkTo: prior,
@@ -3693,8 +3694,10 @@ try {
     const classMult = classGapMultiplier(teams, team, opponentTeam, cfg);
     const paceMult = eventPaceMultiplier(teams, team, opponentTeam, cfg);
     const blended = blendShareTier(base * oppMult * kpMult * classMult * paceMult, weights, pastMatches, teams, team, player.name, cfg.key, null);
-    const shrunk = shrinkToPrior(blended.perGame, weights, weighted.games || 0, pastMatches, teams, cfg.key, null, player.role);
-    const perGame = shrunk.perGame;
+    const shrunk = shrinkToPrior(blended.perGame, weights, weighted.games || 0, pastMatches, teams, cfg.key, null, player.role, careerRate != null || histRate !== null);
+    const anchored = anchorToCareer(shrunk.perGame, weights, player, pastMatches, teams, cfg.key, null);
+    const strengthMult = strengthMultiplier(pastMatches, team, opponentTeam, weights.strength, cfg.key, null);
+    const perGame = anchored.perGame * strengthMult;
     const priorGames = weighted.games || 0;
     return {
       base,
@@ -3705,6 +3708,9 @@ try {
       kpMult,
       classMult,
       paceMult,
+      strengthMult,
+      anchorRate: anchored.anchorRate,
+      anchorWeight: weights.anchor || 0,
       shareTier: blended.shareTier,
       sharePct: blended.sharePct,
       shareWeight: weights.share || 0,
@@ -3717,7 +3723,7 @@ try {
     };
   }
   const CS2_CAREER_DAY_HALF_LIFE = 180;
-  function pointInTimeCS2CareerRate(player, statKey, cutoffDate) {
+  function pointInTimeCS2CareerRate(player, statKey, cutoffDate, halfLife = CS2_CAREER_DAY_HALF_LIFE, prior = null) {
     const games = player.career_games || [];
     const cutoffMs = cutoffDate ? new Date(cutoffDate).getTime() : Date.now();
     const eligible = games.filter(g => g.date && new Date(g.date).getTime() < cutoffMs);
@@ -3728,11 +3734,70 @@ try {
       const value = g[statKey];
       if (typeof value !== "number") continue;
       const daysAgo = Math.max(0, Math.floor((cutoffMs - new Date(g.date).getTime()) / 86400000));
-      const weight = Math.pow(0.5, daysAgo / CS2_CAREER_DAY_HALF_LIFE);
+      const weight = Math.pow(0.5, daysAgo / halfLife);
       totalWeight += weight;
       weighted += value * weight;
     }
-    return totalWeight > 0 ? weighted / totalWeight : null;
+    if (!(totalWeight > 0)) return null;
+    if (prior !== null) {
+      weighted += ANCHOR_PRIOR_MAPS * prior;
+      totalWeight += ANCHOR_PRIOR_MAPS;
+    }
+    return weighted / totalWeight;
+  }
+  const RATING_K = 48;
+  function teamRatings(pastMatches) {
+    const cache = tierCache(pastMatches, "ratings");
+    if (cache.has("all")) return cache.get("all");
+    const byDay = new Map();
+    for (const m of pastMatches) {
+      const score = /^(\d+)-(\d+)$/.exec(m.score || "");
+      if (!m.date || !score) continue;
+      if (!byDay.has(m.date)) byDay.set(m.date, []);
+      byDay.get(m.date).push([m.teamA, m.teamB, Number(score[1]), Number(score[2])]);
+    }
+    const now = new Map();
+    const at = t => now.get(t) || 0;
+    const out = [];
+    for (const day of [...byDay.keys()].sort()) {
+      out.push([day, new Map(now)]);
+      const moved = new Map();
+      for (const [a, b, won, lost] of byDay.get(day)) {
+        const expected = 1 / (1 + Math.pow(10, (at(b) - at(a)) / 400));
+        const delta = RATING_K * (won - (won + lost) * expected);
+        moved.set(a, (moved.get(a) || 0) + delta);
+        moved.set(b, (moved.get(b) || 0) - delta);
+      }
+      for (const [t, d] of moved) now.set(t, at(t) + d);
+    }
+    out.push([null, now]);
+    cache.set("all", out);
+    return out;
+  }
+  function strengthMultiplier(pastMatches, team, opponentTeam, strength, statKey, cutoffDate) {
+    if (!strength || !pastMatches) return 1;
+    const [, rated] = teamRatings(pastMatches).find(([day]) => day === null || cutoffDate && day >= cutoffDate);
+    if (!rated.has(team) || !rated.has(opponentTeam)) return 1;
+    const diff = (rated.get(team) - rated.get(opponentTeam)) / 400;
+    return Math.exp((statKey === "d" ? -1 : 1) * strength * diff);
+  }
+  const ANCHOR_HALF_LIFE = 365;
+  const ANCHOR_PRIOR_MAPS = 5;
+  function anchorToCareer(perGame, weights, player, pastMatches, teams, statKey, cutoffDate) {
+    if (!weights.anchor || !player.career_games) return {
+      perGame,
+      anchorRate: null
+    };
+    const prior = leaguePlayerRate(pastMatches, teams, statKey, cutoffDate);
+    const anchorRate = pointInTimeCS2CareerRate(player, statKey, cutoffDate, ANCHOR_HALF_LIFE, prior);
+    if (anchorRate === null) return {
+      perGame,
+      anchorRate
+    };
+    return {
+      perGame: weights.anchor * anchorRate + (1 - weights.anchor) * perGame,
+      anchorRate
+    };
   }
   const EVIDENCE_THIN = 4;
   const EVIDENCE_SOLID = 8;
@@ -3768,21 +3833,24 @@ try {
   }
   const LINE_REALIZATION = {
     cs2: {
-      kills: 0.27,
-      headshots: 0.25
+      kills: 0.3,
+      headshots: 0.23
     },
     valorant: {
       kills: 0.25
     },
+    lol: {
+      kills: 0.5
+    },
     dota2: {
-      kills: 0.17
+      kills: 0.3
     }
   };
   function scaleEdge(factor, edge) {
     return typeof edge === "number" && isFinite(edge) ? factor * edge : null;
   }
   const TRADEABLE_CELLS = {
-    cs2: ["headshots"],
+    cs2: ["headshots", "kills"],
     lol: ["kills"]
   };
   function isTradeableCell(game, statType) {
@@ -4106,8 +4174,10 @@ try {
     const classMult = classGapMultiplier(teams, team, opponentTeam, cfg);
     const paceMult = eventPaceMultiplier(teams, team, opponentTeam, cfg);
     const blendedPT = blendShareTier(base * oppMult * kpMult * classMult * paceMult, weights, pastMatches, teams, team, player.name, cfg.key, cutoffDate);
-    const shrunkPT = shrinkToPrior(blendedPT.perGame, weights, pt.games || 0, pastMatches, teams, cfg.key, cutoffDate, player.role);
-    const perGame = shrunkPT.perGame;
+    const shrunkPT = shrinkToPrior(blendedPT.perGame, weights, pt.games || 0, pastMatches, teams, cfg.key, cutoffDate, player.role, careerRate != null || histRate !== null);
+    const anchored = anchorToCareer(shrunkPT.perGame, weights, player, pastMatches, teams, cfg.key, cutoffDate);
+    const strengthMult = strengthMultiplier(pastMatches, team, opponentTeam, weights.strength, cfg.key, cutoffDate);
+    const perGame = anchored.perGame * strengthMult;
     return {
       base,
       recentFormRate,
@@ -4117,6 +4187,9 @@ try {
       kpMult,
       classMult,
       paceMult,
+      strengthMult,
+      anchorRate: anchored.anchorRate,
+      anchorWeight: weights.anchor || 0,
       shareTier: blendedPT.shareTier,
       sharePct: blendedPT.sharePct,
       shareWeight: weights.share || 0,
@@ -4137,7 +4210,9 @@ try {
         patchDiscount: 0.0,
         career: 0.6,
         share: 0.0,
-        shrink: 0.0
+        shrink: 16.0,
+        shrinkMax: 0.4,
+        strength: 0.15
       },
       deaths: {
         history: 0.8,
@@ -4147,7 +4222,9 @@ try {
         patchDiscount: 0.0,
         career: 0.6,
         share: 0.0,
-        shrink: 0.0
+        shrink: 16.0,
+        shrinkMax: 0.4,
+        strength: 0.15
       },
       assists: {
         history: 0.8,
@@ -4157,7 +4234,9 @@ try {
         patchDiscount: 0.0,
         career: 0.6,
         share: 0.0,
-        shrink: 0.0
+        shrink: 16.0,
+        shrinkMax: 0.4,
+        strength: 0.15
       },
       headshots: {
         history: 0.0,
@@ -4221,7 +4300,8 @@ try {
         patchDiscount: 0.0,
         career: 1.0,
         share: 0.2,
-        shrink: 4.0
+        shrink: 4.0,
+        anchor: 0.3
       },
       deaths: {
         history: 0.0,
@@ -4251,7 +4331,8 @@ try {
         patchDiscount: 0.0,
         career: 0.8,
         share: 0.3,
-        shrink: 3.0
+        shrink: 3.0,
+        anchor: 0.3
       }
     },
     dota2: {
@@ -4829,7 +4910,7 @@ try {
       style: {
         color: theme.text
       }
-    }, r.perGame.toFixed(2), " ", cfg.key, "/game"), " \xD7 ", games, "g"), r.shrinkPull != null && r.shrinkPull > 0.02 && React.createElement("div", null, "thin sample (", r.priorGames, "g) \xA0\xB7\xA0 pulled ", Math.round(r.shrinkPull * 100), "% toward the league average of ", r.shrunkTo.toFixed(2), " ", cfg.key, "/game"), r.shareTier != null && r.shareWeight > 0 && React.createElement("div", null, Math.round(r.shareWeight * 100), "% from team share", r.sharePct != null && React.createElement(React.Fragment, null, " (", (r.sharePct * 100).toFixed(1), "% of team ", cfg.key, ")"), "\xA0\xB7\xA0 that estimate alone: ", r.shareTier.toFixed(2), " ", cfg.key, "/game"), React.createElement("div", null, "tracked history: ", trackedCount > 0 ? `${trackedCount} match${trackedCount === 1 ? "" : "es"} on record` : "none on record yet"), React.createElement("div", null, "prior split: ", p.hist ? `${p.hist[cfg.key].toFixed(1)} ${cfg.key}/g (${p.hist.g}g)` : "didn't play the preceding split")), consistency && React.createElement("div", {
+    }, r.perGame.toFixed(2), " ", cfg.key, "/game"), " \xD7 ", games, "g"), r.shrinkPull != null && r.shrinkPull > 0.02 && React.createElement("div", null, r.priorGames, "g with this team \xA0\xB7\xA0 pulled ", Math.round(r.shrinkPull * 100), "% toward the ", p.role ? "position's" : "league", " average of ", r.shrunkTo.toFixed(2), " ", cfg.key, "/game"), r.anchorRate != null && r.anchorWeight > 0 && React.createElement("div", null, Math.round(r.anchorWeight * 100), "% from the past year's average of ", r.anchorRate.toFixed(2), " ", cfg.key, "/game"), r.strengthMult != null && Math.abs(r.strengthMult - 1) >= 0.005 && React.createElement("div", null, "team strength \xD7", r.strengthMult.toFixed(2), " \xA0\xB7\xA0 ", r.strengthMult > 1 !== (cfg.key === "d") ? "favourite" : "underdog", " on results so far"), r.shareTier != null && r.shareWeight > 0 && React.createElement("div", null, Math.round(r.shareWeight * 100), "% from team share", r.sharePct != null && React.createElement(React.Fragment, null, " (", (r.sharePct * 100).toFixed(1), "% of team ", cfg.key, ")"), "\xA0\xB7\xA0 that estimate alone: ", r.shareTier.toFixed(2), " ", cfg.key, "/game"), React.createElement("div", null, "tracked history: ", trackedCount > 0 ? `${trackedCount} match${trackedCount === 1 ? "" : "es"} on record` : "none on record yet"), React.createElement("div", null, "prior split: ", p.hist ? `${p.hist[cfg.key].toFixed(1)} ${cfg.key}/g (${p.hist.g}g)` : "didn't play the preceding split")), consistency && React.createElement("div", {
       style: {
         marginTop: 14,
         padding: 14,
@@ -8604,7 +8685,10 @@ try {
       patchDiscount: "Patch",
       career: "Career",
       share: "Team share",
-      shrink: "Shrinkage"
+      shrink: "Shrinkage",
+      shrinkMax: "Shrinkage cap",
+      strength: "Team strength",
+      anchor: "Year average"
     };
     return React.createElement("div", {
       style: {
@@ -8769,7 +8853,16 @@ try {
       max: 16,
       step: 1,
       format: v => v === 0 ? "off — trust the sample however small" : `half-trust at ${v} map${v > 1 ? "s" : ""} on record`,
-      tooltip: "How hard a player with little history is pulled toward the league's average player. A player with this many maps on record is trusted half as much as the league; with far more, not at all. Off for LoL, which already has career data to ground a newcomer."
+      tooltip: "How hard a player with little history is pulled toward the league's average player. A player with this many maps on record is trusted half as much as the league; with far more, not at all. In LoL and Dota it pulls toward the player's position, and in LoL by at most 40% when the player has a record elsewhere."
+    }), React.createElement(Slider, {
+      label: "Team-strength adjustment",
+      value: weights.strength || 0,
+      onChange: v => onChangeWeight("strength", v),
+      min: 0,
+      max: 0.5,
+      step: 0.05,
+      format: v => v === 0 ? "off" : `${v.toFixed(2)} — a 200-point favourite moves ${Math.round((Math.exp(v / 2) - 1) * 100)}%`,
+      tooltip: "Raises kills and assists, and lowers deaths, for the team with the better results so far. Measured to help in LoL only, so it is off elsewhere."
     }), React.createElement(Slider, {
       label: "Team-share weight",
       value: weights.share || 0,

@@ -292,18 +292,18 @@ const residualScale = new Function(slice + "\nreturn residualScale;")();
 /* The unit the board now sorts in. Measured per game, stat and window by
    scripts/dev/hit_probability.py, and the reason a kills edge and a headshots
    edge can be compared at all. */
-check("a measured window returns its own scale", residualScale("cs2", "kills", 2), 7.70);
+check("a measured window returns its own scale", residualScale("cs2", "kills", 2), 7.81);
 check("cs2 kills is wider than cs2 headshots, which is the whole point",
       residualScale("cs2", "kills", 2) > residualScale("cs2", "headshots", 2), true);
 check("an unmeasured window is stretched from the nearest measured one",
-      Math.abs(residualScale("cs2", "kills", 3) - 7.70 * Math.pow(3 / 2, 0.63)) < 1e-9, true);
+      Math.abs(residualScale("cs2", "kills", 3) - 7.81 * Math.pow(3 / 2, 0.63)) < 1e-9, true);
 check("a game with no table falls back rather than throwing",
       residualScale("quake", "kills", 2), null);
 check("a window of zero or nonsense has no scale",
       [residualScale("cs2", "kills", 0), residualScale("cs2", "kills", null)], [null, null]);
 check("standardising divides the adjusted edge by that scale",
-      Math.abs(standardisedEdge({ game: "cs2", statType: "kills", maps: 2, edge: 7.70,
-                                  adjustedEdge: 7.70 }) - 1) < 1e-12, true);
+      Math.abs(standardisedEdge({ game: "cs2", statType: "kills", maps: 2, edge: 7.81,
+                                  adjustedEdge: 7.81 }) - 1) < 1e-12, true);
 check("a row with no scale keeps its raw edge rather than dropping off the board",
       standardisedEdge({ game: "quake", statType: "kills", maps: 2, edge: 3, adjustedEdge: 3 }), 3);
 check("+3 headshots outranks +4 kills once both are in error units",
@@ -375,7 +375,7 @@ if (realProps) {
      the same stub evidence, so that was also the raw order. It stopped being
      monotone in raw kills the moment the sort started dividing by the model's
      own error, because this board mixes map-1 and maps-1-2 lines and the error
-     is 4.66 wide on one and 7.70 on the other -- so +4 over one map outranks
+     is 5.19 wide on one and 7.81 on the other -- so +4 over one map outranks
      +5 over two, correctly. The assertion still names the quantity the sort
      uses, which was the point of it. */
   const sizes = edges.filter((e) => e.edge !== null)

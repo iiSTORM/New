@@ -25,6 +25,7 @@ Outputs:
 import argparse
 import os
 import json
+import math
 import re
 import sys
 from datetime import datetime
@@ -52,9 +53,9 @@ STAT_TYPES = {
 # measuring it tells you nothing about the live model.
 SHIPPED_WEIGHTS = {
     "lol": {
-        "kills":    {"history": 0.8, "opponent": 0.4, "kp": 0.0, "recencyHalfLife": 8, "patchDiscount": 0.0, "career": 0.6, "share": 0.0, "shrink": 0.0},
-        "deaths":   {"history": 0.8, "opponent": 0.4, "kp": 0.0, "recencyHalfLife": 8, "patchDiscount": 0.0, "career": 0.6, "share": 0.0, "shrink": 0.0},
-        "assists":  {"history": 0.8, "opponent": 0.4, "kp": 0.0, "recencyHalfLife": 8, "patchDiscount": 0.0, "career": 0.6, "share": 0.0, "shrink": 0.0},
+        "kills":    {"history": 0.8, "opponent": 0.4, "kp": 0.0, "recencyHalfLife": 8, "patchDiscount": 0.0, "career": 0.6, "share": 0.0, "shrink": 16.0, "shrinkMax": 0.4, "strength": 0.15},
+        "deaths":   {"history": 0.8, "opponent": 0.4, "kp": 0.0, "recencyHalfLife": 8, "patchDiscount": 0.0, "career": 0.6, "share": 0.0, "shrink": 16.0, "shrinkMax": 0.4, "strength": 0.15},
+        "assists":  {"history": 0.8, "opponent": 0.4, "kp": 0.0, "recencyHalfLife": 8, "patchDiscount": 0.0, "career": 0.6, "share": 0.0, "shrink": 16.0, "shrinkMax": 0.4, "strength": 0.15},
         "headshots": {"history": 0.0, "opponent": 0.0, "kp": 0.0, "recencyHalfLife": 20, "patchDiscount": 0.0, "career": 0.0, "share": 0.0, "shrink": 0.0},
     },
     "valorant": {
@@ -64,10 +65,10 @@ SHIPPED_WEIGHTS = {
         "headshots": {"history": 0.0, "opponent": 0.0, "kp": 0.0, "recencyHalfLife": 20, "patchDiscount": 0.0, "career": 0.0, "share": 0.0, "shrink": 0.0},
     },
     "cs2": {
-        "kills":    {"history": 0.0, "opponent": 0.2, "kp": 0.5, "recencyHalfLife": 6, "patchDiscount": 0.0, "career": 1.0, "share": 0.2, "shrink": 4.0},
+        "kills":    {"history": 0.0, "opponent": 0.2, "kp": 0.5, "recencyHalfLife": 6, "patchDiscount": 0.0, "career": 1.0, "share": 0.2, "shrink": 4.0, "anchor": 0.3},
         "deaths":   {"history": 0.0, "opponent": 0.0, "kp": 0.0, "recencyHalfLife": 20, "patchDiscount": 0.0, "career": 1.0, "share": 0.4, "shrink": 3.0},
         "assists":  {"history": 0.0, "opponent": 0.0, "kp": 0.0, "recencyHalfLife": 20, "patchDiscount": 0.0, "career": 1.0, "share": 0.0, "shrink": 4.0},
-        "headshots": {"history": 0.0, "opponent": 0.0, "kp": 0.0, "recencyHalfLife": 20, "patchDiscount": 0.0, "career": 0.8, "share": 0.3, "shrink": 3.0},
+        "headshots": {"history": 0.0, "opponent": 0.0, "kp": 0.0, "recencyHalfLife": 20, "patchDiscount": 0.0, "career": 0.8, "share": 0.3, "shrink": 3.0, "anchor": 0.3},
     },
     "dota2": {
         "kills":    {"history": 0.0, "opponent": 0.6, "kp": 0.0, "recencyHalfLife": 20, "patchDiscount": 0.0, "career": 0.0, "share": 0.3, "shrink": 8.0},
@@ -248,6 +249,7 @@ def clear_point_in_time_caches():
     _team_total_cache.clear()
     _share_rate_cache.clear()
     _league_pace_cache.clear()
+    _team_ratings_cache.clear()
     _position_share_cache.clear()
     _cache_keepalive.clear()
 
@@ -730,7 +732,7 @@ def kp_multiplier(player, history_weight, kp_strength, teams,
 CS2_CAREER_DAY_HALF_LIFE = 180  # matches scrape_cs2_career.py's own constant -- measured via scripts/sweep_cs2_day_half_life.py; see that constant's comment for why the honest read is "this parameter barely matters" rather than "180 is the answer"
 
 
-def point_in_time_cs2_career_rate(player, stat_key, cutoff_date):
+def point_in_time_cs2_career_rate(player, stat_key, cutoff_date, half_life=None, prior=None):
     """Computes the decayed career baseline FRESH for this specific
     cutoff_date, from the player's raw per-game history
     (player["career_games"], each {"k","d","a","date"}) — replacing a
@@ -768,10 +770,15 @@ def point_in_time_cs2_career_rate(player, stat_key, cutoff_date):
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             continue
         days_ago = max(0, (cutoff_dt - game_dt).days)
-        weight = 0.5 ** (days_ago / CS2_CAREER_DAY_HALF_LIFE)
+        weight = 0.5 ** (days_ago / (half_life or CS2_CAREER_DAY_HALF_LIFE))
         total_weight += weight
         weighted += value * weight
-    return weighted / total_weight if total_weight > 0 else None
+    if not total_weight:
+        return None
+    if prior is not None:
+        weighted += ANCHOR_PRIOR_MAPS * prior
+        total_weight += ANCHOR_PRIOR_MAPS
+    return weighted / total_weight
 
 
 # ============================================================
@@ -1009,7 +1016,8 @@ def position_share(past_matches, teams, role, stat_key, cutoff_date):
     return share
 
 
-def shrink_to_prior(per_map, k, prior_games, past_matches, teams, stat_key, cutoff_date, role=None):
+def shrink_to_prior(per_map, k, prior_games, past_matches, teams, stat_key, cutoff_date, role=None,
+                    max_pull=1.0):
     """Pull a per-map rate toward the league's average player.
 
     Applied to the FINAL per-map figure, after the opponent, kp and share
@@ -1026,8 +1034,75 @@ def shrink_to_prior(per_map, k, prior_games, past_matches, teams, stat_key, cuto
     prior = pace * share if share is not None and pace else league_player_rate(past_matches, teams, stat_key, cutoff_date)
     if not prior:
         return per_map
-    weight = prior_games / (prior_games + k)
+    weight = max(prior_games / (prior_games + k), 1 - max_pull)
     return weight * per_map + (1 - weight) * prior
+
+
+# ============================================================
+# TEAM STRENGTH and the ANCHOR. Mirrors teamRatings / strengthMultiplier /
+# anchorToCareer in src/app.jsx; the measurements are in
+# scripts/dev/strength_backtest.py.
+# ============================================================
+RATING_K = 48
+ANCHOR_HALF_LIFE = 365   # days
+ANCHOR_PRIOR_MAPS = 5    # maps of the league's average player mixed in
+_team_ratings_cache = {}
+
+
+def _series_score(match):
+    m = re.match(r"^(\d+)-(\d+)$", str(match.get("score") or ""))
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def team_ratings(past_matches):
+    """[(day, {team: Elo points from average} BEFORE that day)], plus a final
+    entry holding the ratings after every match. A day is one batch rated from
+    the ratings before it, so neither match order nor a same-day result leaks."""
+    key = _pin(past_matches)
+    if key in _team_ratings_cache:
+        return _team_ratings_cache[key]
+    by_day = {}
+    for m in past_matches:
+        score = _series_score(m)
+        if m.get("date") and score:
+            by_day.setdefault(m["date"], []).append((m["teamA"], m["teamB"], score))
+    now, out = {}, []
+    for day in sorted(by_day):
+        out.append((day, dict(now)))
+        moved = {}
+        for a, b, (won, lost) in by_day[day]:
+            expected = 1 / (1 + 10 ** ((now.get(b, 0.0) - now.get(a, 0.0)) / 400))
+            delta = RATING_K * (won - (won + lost) * expected)
+            moved[a] = moved.get(a, 0.0) + delta
+            moved[b] = moved.get(b, 0.0) - delta
+        for t, d in moved.items():
+            now[t] = now.get(t, 0.0) + d
+    out.append((None, now))
+    _team_ratings_cache[key] = out
+    return out
+
+
+def strength_multiplier(past_matches, team, opponent_team, strength, stat_key, cutoff_date):
+    """The likelier winner's players kill and assist more, and die less."""
+    if not strength:
+        return 1.0
+    # ratings before the first rated day on or after the cutoff: every match before it
+    rated = next(r for day, r in team_ratings(past_matches)
+                 if day is None or (cutoff_date is not None and day >= cutoff_date))
+    # An opponent this pool has never rated (another league's) is unknown, not average.
+    if team not in rated or opponent_team not in rated:
+        return 1.0
+    diff = (rated[team] - rated[opponent_team]) / 400
+    return math.exp((-1 if stat_key == "d" else 1) * strength * diff)
+
+
+def anchor_to_career(per_map, weight, player, past_matches, teams, stat_key, cutoff_date):
+    """Mix in the player's year-long average, from their dated game log."""
+    if not weight or "career_games" not in player:
+        return per_map
+    prior = league_player_rate(past_matches, teams, stat_key, cutoff_date)
+    steady = point_in_time_cs2_career_rate(player, stat_key, cutoff_date, ANCHOR_HALF_LIFE, prior)
+    return per_map if steady is None else weight * steady + (1 - weight) * per_map
 
 
 def project_point_in_time(past_matches, teams, player, team, opponent_team, games, weights,
@@ -1120,7 +1195,14 @@ def project_point_in_time(past_matches, teams, player, team, opponent_team, game
     per_game = blend_share_tier(per_game, weights.get("share", 0), past_matches, teams,
                                 team, player["name"], cfg["key"], cutoff_date)
     per_game = shrink_to_prior(per_game, weights.get("shrink", 0), pt_games,
-                               past_matches, teams, cfg["key"], cutoff_date, player.get("role"))
+                               past_matches, teams, cfg["key"], cutoff_date, player.get("role"),
+                               # the cap needs another record of the player to fall back on
+                               weights.get("shrinkMax", 1.0)
+                               if career_rate is not None or hist_rate is not None else 1.0)
+    per_game = anchor_to_career(per_game, weights.get("anchor", 0), player, past_matches, teams,
+                                cfg["key"], cutoff_date)
+    per_game *= strength_multiplier(past_matches, team, opponent_team, weights.get("strength", 0),
+                                    cfg["key"], cutoff_date)
     return per_game * games, pt_games
 
 
