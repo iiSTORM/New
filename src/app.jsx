@@ -629,16 +629,18 @@ function projectionOverWindow(breakdown, prop) {
    additionally need -- that the resulting ranking sorts by OUTCOME -- is
    measured in ParlaysTab and is not currently true. */
 const RESIDUAL_SCALE = {
+  // CS2 and LoL re-measured 2026-12-27 with that day's model changes. CS2's
+  // one-map kills had drifted furthest (4.66 -> 5.19) as thinner teams joined.
   cs2: {
-    kills:     { 1: 4.66, 2: 7.70 },
-    deaths:    { 1: 3.27, 2: 5.48 },
-    assists:   { 1: 2.51, 2: 3.61 },
-    headshots: { 1: 3.13, 2: 4.93 },
+    kills:     { 1: 5.19, 2: 7.81 },
+    deaths:    { 1: 3.50, 2: 5.53 },
+    assists:   { 1: 2.56, 2: 3.68 },
+    headshots: { 1: 3.27, 2: 4.94 },
   },
   lol: {
-    kills:   { 1: 1.84, 2: 2.89, 3: 3.69 },
-    deaths:  { 1: 1.94, 2: 2.78, 3: 3.45 },
-    assists: { 1: 4.00, 2: 5.96, 3: 7.38 },
+    kills:   { 1: 1.81, 2: 2.92, 3: 3.64 },
+    deaths:  { 1: 1.95, 2: 2.79, 3: 3.39 },
+    assists: { 1: 3.97, 2: 5.92, 3: 7.46 },
   },
   valorant: {
     kills:   { 2: 7.49 },
@@ -3396,17 +3398,20 @@ function positionShare(pastMatches, teams, role, statKey, cutoffDate) {
    carry and a hard support toward the same number flattened them: with
    shrink on, position 1 out-killed its projection by 14% and position 5
    fell 17% short (2026-10-22, 3,415 player-series), while the same
-   projections without shrink sat within 5% everywhere. League ships no
-   shrink and CS2/Valorant rosters carry no role, so this only reaches
-   Dota. Mirrored in scripts/dev/optimize_weights.py. */
-function shrinkToPrior(perGame, weights, priorGames, pastMatches, teams, statKey, cutoffDate, role) {
+   projections without shrink sat within 5% everywhere. CS2/Valorant
+   rosters carry no role, so this reaches Dota and League. Mirrored in scripts/dev/optimize_weights.py. */
+function shrinkToPrior(perGame, weights, priorGames, pastMatches, teams, statKey, cutoffDate, role, otherRecord) {
   const k = weights.shrink || 0;
   if (!k) return { perGame, shrunkTo: null };
   const share = positionShare(pastMatches, teams, role, statKey, cutoffDate);
   const pace = share !== null ? leaguePacePerMap(pastMatches, teams, statKey, cutoffDate) : null;
   const prior = share !== null && pace ? pace * share : leaguePlayerRate(pastMatches, teams, statKey, cutoffDate);
   if (!prior) return { perGame, shrunkTo: null };
-  const w = priorGames / (priorGames + k);
+  // shrinkMax caps the pull when another record of the player (career or
+  // prior split) exists: someone who changed team last week has no games
+  // there, and is not an unknown.
+  const cap = otherRecord && typeof weights.shrinkMax === "number" ? weights.shrinkMax : 1;
+  const w = Math.max(priorGames / (priorGames + k), 1 - cap);
   return { perGame: w * perGame + (1 - w) * prior, shrunkTo: prior, shrinkPull: 1 - w };
 }
 
@@ -3436,10 +3441,13 @@ function project(teams, pastMatches, player, team, opponentTeam, games, weights,
   const blended = blendShareTier(base * oppMult * kpMult * classMult * paceMult, weights, pastMatches, teams,
                                  team, player.name, cfg.key, null);
   const shrunk = shrinkToPrior(blended.perGame, weights, weighted.games || 0, pastMatches,
-                               teams, cfg.key, null, player.role);
-  const perGame = shrunk.perGame;
+                               teams, cfg.key, null, player.role, careerRate != null || histRate !== null);
+  const anchored = anchorToCareer(shrunk.perGame, weights, player, pastMatches, teams, cfg.key, null);
+  const strengthMult = strengthMultiplier(pastMatches, team, opponentTeam, weights.strength, cfg.key, null);
+  const perGame = anchored.perGame * strengthMult;
   const priorGames = weighted.games || 0;
   return { base, recentFormRate, careerRate, careerWeight: weights.career, oppMult, kpMult, classMult, paceMult,
+           strengthMult, anchorRate: anchored.anchorRate, anchorWeight: weights.anchor || 0,
            shareTier: blended.shareTier, sharePct: blended.sharePct, shareWeight: weights.share || 0,
            shrunkTo: shrunk.shrunkTo, shrinkPull: shrunk.shrinkPull, priorGames,
            evidenceGames: evidenceGamesFor(player, weights, careerRate, priorGames),
@@ -3497,7 +3505,7 @@ function project(teams, pastMatches, player, team, opponentTeam, games, weights,
    app did not use. Found by diffing the two ports row by row, which is
    the only way this kind of drift ever shows up. */
 const CS2_CAREER_DAY_HALF_LIFE = 180;
-function pointInTimeCS2CareerRate(player, statKey, cutoffDate) {
+function pointInTimeCS2CareerRate(player, statKey, cutoffDate, halfLife = CS2_CAREER_DAY_HALF_LIFE, prior = null) {
   const games = player.career_games || [];
   const cutoffMs = cutoffDate ? new Date(cutoffDate).getTime() : Date.now();
   const eligible = games.filter((g) => g.date && new Date(g.date).getTime() < cutoffMs);
@@ -3527,11 +3535,72 @@ function pointInTimeCS2CareerRate(player, statKey, cutoffDate) {
     const value = g[statKey];
     if (typeof value !== "number") continue;
     const daysAgo = Math.max(0, Math.floor((cutoffMs - new Date(g.date).getTime()) / 86400000));
-    const weight = Math.pow(0.5, daysAgo / CS2_CAREER_DAY_HALF_LIFE);
+    const weight = Math.pow(0.5, daysAgo / halfLife);
     totalWeight += weight;
     weighted += value * weight;
   }
-  return totalWeight > 0 ? weighted / totalWeight : null;
+  if (!(totalWeight > 0)) return null;
+  if (prior !== null) { weighted += ANCHOR_PRIOR_MAPS * prior; totalWeight += ANCHOR_PRIOR_MAPS; }
+  return weighted / totalWeight;
+}
+
+/* TEAM STRENGTH. An Elo rating per team, map by map, from the matches on
+   file. A favourite's players kill and assist more and die less, which the
+   opponent layer (how much a team concedes) does not say. A day is one batch
+   rated from the ratings before it, so a same-day result cannot leak and
+   match order cannot matter. Mirrored in scripts/dev/optimize_weights.py;
+   measured by scripts/dev/strength_backtest.py. */
+const RATING_K = 48;
+function teamRatings(pastMatches) {
+  const cache = tierCache(pastMatches, "ratings");
+  if (cache.has("all")) return cache.get("all");
+  const byDay = new Map();
+  for (const m of pastMatches) {
+    const score = /^(\d+)-(\d+)$/.exec(m.score || "");
+    if (!m.date || !score) continue;
+    if (!byDay.has(m.date)) byDay.set(m.date, []);
+    byDay.get(m.date).push([m.teamA, m.teamB, Number(score[1]), Number(score[2])]);
+  }
+  const now = new Map();
+  const at = (t) => now.get(t) || 0;
+  const out = [];
+  for (const day of [...byDay.keys()].sort()) {
+    out.push([day, new Map(now)]);
+    const moved = new Map();
+    for (const [a, b, won, lost] of byDay.get(day)) {
+      const expected = 1 / (1 + Math.pow(10, (at(b) - at(a)) / 400));
+      const delta = RATING_K * (won - (won + lost) * expected);
+      moved.set(a, (moved.get(a) || 0) + delta);
+      moved.set(b, (moved.get(b) || 0) - delta);
+    }
+    for (const [t, d] of moved) now.set(t, at(t) + d);
+  }
+  out.push([null, now]);
+  cache.set("all", out);
+  return out;
+}
+
+function strengthMultiplier(pastMatches, team, opponentTeam, strength, statKey, cutoffDate) {
+  if (!strength || !pastMatches) return 1;
+  const [, rated] = teamRatings(pastMatches).find(([day]) => day === null || (cutoffDate && day >= cutoffDate));
+  // An opponent this pool has never rated (another league's) is unknown, not average.
+  if (!rated.has(team) || !rated.has(opponentTeam)) return 1;
+  const diff = (rated.get(team) - rated.get(opponentTeam)) / 400;
+  return Math.exp((statKey === "d" ? -1 : 1) * strength * diff);
+}
+
+/* THE ANCHOR (CS2 kills and headshots). A player's average over the last
+   year of dated games, held to the league's average player by a few maps,
+   mixed into the finished figure: the other layers chase recent form
+   further than it deserves. */
+const ANCHOR_HALF_LIFE = 365;  // days
+const ANCHOR_PRIOR_MAPS = 5;
+function anchorToCareer(perGame, weights, player, pastMatches, teams, statKey, cutoffDate) {
+  if (!weights.anchor || !player.career_games) return { perGame, anchorRate: null };
+  const prior = leaguePlayerRate(pastMatches, teams, statKey, cutoffDate);
+  const anchorRate = pointInTimeCS2CareerRate(player, statKey, cutoffDate, ANCHOR_HALF_LIFE, prior);
+  if (anchorRate === null) return { perGame, anchorRate };
+  return { perGame: weights.anchor * anchorRate + (1 - weights.anchor) * perGame, anchorRate };
 }
 
 /* ============================================================
@@ -3673,11 +3742,16 @@ function edgeMultiplier(games) {
    CS2 kills props (was 2,272): CS2 kills 0.27 (0.07 to 0.46), headshots
    0.25, Valorant 0.25, and Dota kills 0.17 now ships (-0.52 to 0.93 over
    120 props, too few for a walk-forward, so the interval alone decides).
-   LoL is still left whole. */
+   LoL is still left whole.
+
+   Re-measured 2026-12-27 after the strength, role-pull and year-average
+   layers: LoL kills now ships at 0.50 (0.08 to 0.97, scaled 2.878 against
+   the line's 2.896 held out), CS2 kills 0.30, headshots 0.23, Dota 0.30. */
 const LINE_REALIZATION = {
-  cs2: { kills: 0.27, headshots: 0.25 },
+  cs2: { kills: 0.3, headshots: 0.23 },
   valorant: { kills: 0.25 },
-  dota2: { kills: 0.17 },
+  lol: { kills: 0.5 },
+  dota2: { kills: 0.3 },
 };
 
 function scaleEdge(factor, edge) {
@@ -3693,9 +3767,10 @@ function scaleEdge(factor, edge) {
    line_realization.json by tests/test_line_realization.py.
 
    CS2 kills left on 2026-11-02: cut to 0.27, its held-out error tied the
-   line's (5.546 against 5.545), which is not beating it. */
+   line's (5.546 against 5.545), which is not beating it. It came back on
+   2026-12-27 with the year-average layer: 5.500 against 5.510. */
 const TRADEABLE_CELLS = {
-  cs2: ["headshots"],
+  cs2: ["headshots", "kills"],
   lol: ["kills"],
 };
 
@@ -4197,9 +4272,12 @@ function projectPointInTime(pastMatches, teams, player, team, opponentTeam, game
   const blendedPT = blendShareTier(base * oppMult * kpMult * classMult * paceMult, weights, pastMatches, teams,
                                    team, player.name, cfg.key, cutoffDate);
   const shrunkPT = shrinkToPrior(blendedPT.perGame, weights, pt.games || 0, pastMatches,
-                                 teams, cfg.key, cutoffDate, player.role);
-  const perGame = shrunkPT.perGame;
+                                 teams, cfg.key, cutoffDate, player.role, careerRate != null || histRate !== null);
+  const anchored = anchorToCareer(shrunkPT.perGame, weights, player, pastMatches, teams, cfg.key, cutoffDate);
+  const strengthMult = strengthMultiplier(pastMatches, team, opponentTeam, weights.strength, cfg.key, cutoffDate);
+  const perGame = anchored.perGame * strengthMult;
   return { base, recentFormRate, careerRate, careerWeight: weights.career, oppMult, kpMult, classMult, paceMult,
+           strengthMult, anchorRate: anchored.anchorRate, anchorWeight: weights.anchor || 0,
            shareTier: blendedPT.shareTier, sharePct: blendedPT.sharePct, shareWeight: weights.share || 0,
            shrunkTo: shrunkPT.shrunkTo, shrinkPull: shrunkPT.shrinkPull,
            perGame, total: perGame * games, priorGames: pt.games };
@@ -4399,10 +4477,18 @@ const DEFAULT_WEIGHTS_BY_GAME_AND_STAT = {
   // neither. On Valorant the search found 0.6% in-sample by switching
   // `history` off entirely, a tier that costs +4.0% when removed, and it
   // inverted on the holdout: kills +0.88%, deaths +1.27%.
+  //
+  // 2026-12-27: shrink 0 -> 16 (at most 40%, shrinkMax) toward the player's
+  // position, and strength 0 -> 0.15. Measured with the career and
+  // prior-split figures rebuilt from games before each match, because the
+  // stored ones include it: 7,406 player-matches, kills -1.7%, deaths -2.2%,
+  // assists -1.9%, each interval clear of zero, and better in a player's
+  // first five games on a team (kills -3.7%). Re-tuning the other weights
+  // beside them did no better held out. scripts/dev/strength_backtest.py.
   lol: {
-    kills: { history: 0.8, opponent: 0.4, kp: 0.0, recencyHalfLife: 8, patchDiscount: 0.0, career: 0.6, share: 0.0, shrink: 0.0 },
-    deaths: { history: 0.8, opponent: 0.4, kp: 0.0, recencyHalfLife: 8, patchDiscount: 0.0, career: 0.6, share: 0.0, shrink: 0.0 },
-    assists: { history: 0.8, opponent: 0.4, kp: 0.0, recencyHalfLife: 8, patchDiscount: 0.0, career: 0.6, share: 0.0, shrink: 0.0 },
+    kills: { history: 0.8, opponent: 0.4, kp: 0.0, recencyHalfLife: 8, patchDiscount: 0.0, career: 0.6, share: 0.0, shrink: 16.0, shrinkMax: 0.4, strength: 0.15 },
+    deaths: { history: 0.8, opponent: 0.4, kp: 0.0, recencyHalfLife: 8, patchDiscount: 0.0, career: 0.6, share: 0.0, shrink: 16.0, shrinkMax: 0.4, strength: 0.15 },
+    assists: { history: 0.8, opponent: 0.4, kp: 0.0, recencyHalfLife: 8, patchDiscount: 0.0, career: 0.6, share: 0.0, shrink: 16.0, shrinkMax: 0.4, strength: 0.15 },
     headshots: { history: 0.0, opponent: 0.0, kp: 0.0, recencyHalfLife: 20, patchDiscount: 0.0, career: 0.0, share: 0.0, shrink: 0.0 },  // unreachable — STAT_TYPES.headshots is CS2-only; present so the per-game lookup never returns undefined
   },
   // Valorant: validated out-of-sample and deliberately UNCHANGED. Every
@@ -4714,7 +4800,7 @@ const DEFAULT_WEIGHTS_BY_GAME_AND_STAT = {
     // scripts/dev/spread_check.py measures all three numbers together and
     // tests/test_model_spread.py holds every stat with a posted market to a
     // floor, so the next MAE-driven sweep cannot quietly flatten it again.
-    kills: { history: 0.0, opponent: 0.2, kp: 0.5, recencyHalfLife: 6, patchDiscount: 0.0, career: 1.0, share: 0.2, shrink: 4.0 },
+    kills: { history: 0.0, opponent: 0.2, kp: 0.5, recencyHalfLife: 6, patchDiscount: 0.0, career: 1.0, share: 0.2, shrink: 4.0, anchor: 0.3 },
     // deaths' share weight is UNDER REVIEW rather than settled. It was
     // adopted at -3.97% on 795 rows winning 4/6 folds; on the 911 rows
     // there are now, removing it measures -2.74%, which would make it
@@ -4784,7 +4870,7 @@ const DEFAULT_WEIGHTS_BY_GAME_AND_STAT = {
     // a parameter whose removal costs nothing still ships a value fitted
     // to noise. Recency is likewise flat — 6, 12 and 20 sit within 0.3pp
     // — and pinned at the no-decay end.
-    headshots: { history: 0.0, opponent: 0.0, kp: 0.0, recencyHalfLife: 20, patchDiscount: 0.0, career: 0.8, share: 0.3, shrink: 3.0 },
+    headshots: { history: 0.0, opponent: 0.0, kp: 0.0, recencyHalfLife: 20, patchDiscount: 0.0, career: 0.8, share: 0.3, shrink: 3.0, anchor: 0.3 },
   },
   // Dota 2, walk-forward on the completed 60-day OpenDota backfill (2,587
   // player-series, 6 chronological folds; a value adopted only when it wins
@@ -5166,9 +5252,15 @@ function ProjectionDetail({ r, p, cfg, games, pastMatches, team }) {
             when the tier silently fell back would be a lie. */}
         {r.shrinkPull != null && r.shrinkPull > 0.02 && (
           <div>
-            thin sample ({r.priorGames}g) &nbsp;·&nbsp; pulled {Math.round(r.shrinkPull * 100)}% toward
-            the league average of {r.shrunkTo.toFixed(2)} {cfg.key}/game
+            {r.priorGames}g with this team &nbsp;·&nbsp; pulled {Math.round(r.shrinkPull * 100)}% toward
+            the {p.role ? "position's" : "league"} average of {r.shrunkTo.toFixed(2)} {cfg.key}/game
           </div>
+        )}
+        {r.anchorRate != null && r.anchorWeight > 0 && (
+          <div>{Math.round(r.anchorWeight * 100)}% from the past year's average of {r.anchorRate.toFixed(2)} {cfg.key}/game</div>
+        )}
+        {r.strengthMult != null && Math.abs(r.strengthMult - 1) >= 0.005 && (
+          <div>team strength ×{r.strengthMult.toFixed(2)} &nbsp;·&nbsp; {(r.strengthMult > 1) !== (cfg.key === "d") ? "favourite" : "underdog"} on results so far</div>
         )}
         {r.shareTier != null && r.shareWeight > 0 && (
           <div>
@@ -7791,7 +7883,7 @@ function WeightControls({ weights, onChangeWeight, expanded, onToggleExpanded, s
   const changed = defaults
     ? Object.keys(defaults).filter((k) => weights[k] !== defaults[k])
     : [];
-  const LABELS = { history: "History", opponent: "Opponent", kp: "KP", recencyHalfLife: "Recency", patchDiscount: "Patch", career: "Career", share: "Team share", shrink: "Shrinkage" };
+  const LABELS = { history: "History", opponent: "Opponent", kp: "KP", recencyHalfLife: "Recency", patchDiscount: "Patch", career: "Career", share: "Team share", shrink: "Shrinkage", shrinkMax: "Shrinkage cap", strength: "Team strength", anchor: "Year average" };
   return (
     <div style={{ background: theme.graphite, border: `1px solid ${theme.steel}`, ...cardShape(theme), ...elevation(), padding: 14, marginBottom: 14 }}>
       <div
@@ -7874,7 +7966,17 @@ function WeightControls({ weights, onChangeWeight, expanded, onToggleExpanded, s
             max={16}
             step={1}
             format={(v) => (v === 0 ? "off — trust the sample however small" : `half-trust at ${v} map${v > 1 ? "s" : ""} on record`)}
-            tooltip="How hard a player with little history is pulled toward the league's average player. A player with this many maps on record is trusted half as much as the league; with far more, not at all. Off for LoL, which already has career data to ground a newcomer."
+            tooltip="How hard a player with little history is pulled toward the league's average player. A player with this many maps on record is trusted half as much as the league; with far more, not at all. In LoL and Dota it pulls toward the player's position, and in LoL by at most 40% when the player has a record elsewhere."
+          />
+          <Slider
+            label="Team-strength adjustment"
+            value={weights.strength || 0}
+            onChange={(v) => onChangeWeight("strength", v)}
+            min={0}
+            max={0.5}
+            step={0.05}
+            format={(v) => (v === 0 ? "off" : `${v.toFixed(2)} — a 200-point favourite moves ${Math.round((Math.exp(v / 2) - 1) * 100)}%`)}
+            tooltip="Raises kills and assists, and lowers deaths, for the team with the better results so far. Measured to help in LoL only, so it is off elsewhere."
           />
           <Slider
             label="Team-share weight"

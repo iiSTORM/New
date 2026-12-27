@@ -39,11 +39,12 @@
         "patchDiscount": 0.0,
         "career": 0.8,
         "share": 0.3,
-        "shrink": 3.0
+        "shrink": 3.0,
+        "anchor": 0.3
       },
-      "measured": "share 0.0 -> 0.3, chosen by scripts/dev/search_weights_by_outcome.py against outcomes over 727 graded props, 3 folds, fold majority. Held-out log-loss 0.7312 -> 0.7228, picks land 44.1% -> 47.2%, prediction MAE 3.75 -> 3.71. Team share is real information about how many headshots a player gets; the MAE search zeroed it for the same spread-versus-error reason it zeroed opponent on kills.",
-      "validated": "2026-09-29",
-      "command": "python scripts/dev/search_weights_by_outcome.py --game cs2 --stat headshots"
+      "measured": "anchor 0.3 beside the unchanged weights: 14,930 player-matches, kills 6.335 -> 6.312, headshots 4.034 -> 3.998; graded lines 4.993 -> 4.968 and 3.306 -> 3.294, every interval clear of 0.",
+      "validated": "2026-12-27",
+      "command": "python scripts/dev/strength_backtest.py --game cs2"
     },
     "kills": {
       "weights": {
@@ -54,11 +55,12 @@
         "patchDiscount": 0.0,
         "career": 1.0,
         "share": 0.2,
-        "shrink": 4.0
+        "shrink": 4.0,
+        "anchor": 0.3
       },
-      "measured": "opponent 0.0 -> 0.2, chosen by scripts/dev/search_weights_by_outcome.py against OUTCOMES rather than MAE: 3 chronological folds, point-in-time replay of 836 graded props, adopted on fold majority. Held-out log-loss 0.7243 -> 0.7208 and prediction MAE 5.34 -> 5.30, so it improves both objectives. The MAE search had pinned opponent at 0.0 because an opponent adjustment spreads projections apart, which costs absolute error while helping ranking. shrink 4 -> 12 was also found and NOT taken: it cuts the between-player spread the floor test protects, and over-confidence belongs in the residual scale.",
-      "validated": "2026-09-29",
-      "command": "python scripts/dev/search_weights_by_outcome.py --game cs2 --stat kills"
+      "measured": "anchor 0.3 beside the unchanged weights: 14,930 player-matches, kills 6.335 -> 6.312, headshots 4.034 -> 3.998; graded lines 4.993 -> 4.968 and 3.306 -> 3.294, every interval clear of 0.",
+      "validated": "2026-12-27",
+      "command": "python scripts/dev/strength_backtest.py --game cs2"
     }
   },
   "lol": {
@@ -71,11 +73,13 @@
         "patchDiscount": 0.0,
         "career": 0.6,
         "share": 0.0,
-        "shrink": 0.0
+        "shrink": 16.0,
+        "shrinkMax": 0.4,
+        "strength": 0.15
       },
-      "measured": "Same shared set: -0.64% (5/6 folds), 7/7 regions.",
-      "validated": "2026-09-22",
-      "command": "python scripts/dev/optimize_weights.py --game lol --validate"
+      "measured": "strength 0.15 and shrink 16 (cap 0.4) beside the unchanged weights, career and prior split rebuilt from earlier games: 7,406 player-matches, kills 2.787 -> 2.738, deaths 2.319 -> 2.268, assists 5.080 -> 4.982, every interval clear of 0. 578 graded kills lines 2.814 -> 2.771.",
+      "validated": "2026-12-27",
+      "command": "python scripts/dev/strength_backtest.py --game lol"
     },
     "deaths": {
       "weights": {
@@ -86,11 +90,13 @@
         "patchDiscount": 0.0,
         "career": 0.6,
         "share": 0.0,
-        "shrink": 0.0
+        "shrink": 16.0,
+        "shrinkMax": 0.4,
+        "strength": 0.15
       },
-      "measured": "Same shared set: -1.00% (5/6 folds), 5/7 regions.",
-      "validated": "2026-09-22",
-      "command": "python scripts/dev/optimize_weights.py --game lol --validate"
+      "measured": "strength 0.15 and shrink 16 (cap 0.4) beside the unchanged weights, career and prior split rebuilt from earlier games: 7,406 player-matches, kills 2.787 -> 2.738, deaths 2.319 -> 2.268, assists 5.080 -> 4.982, every interval clear of 0. 578 graded kills lines 2.814 -> 2.771.",
+      "validated": "2026-12-27",
+      "command": "python scripts/dev/strength_backtest.py --game lol"
     },
     "headshots": {
       "weights": {
@@ -115,11 +121,13 @@
         "patchDiscount": 0.0,
         "career": 0.6,
         "share": 0.0,
-        "shrink": 0.0
+        "shrink": 16.0,
+        "shrinkMax": 0.4,
+        "strength": 0.15
       },
-      "measured": "One shared set across all three stats, out-of-sample over 6 walk-forward folds: -0.40% (4/6 folds), and 6/7 regions. Holds on the earliest quarter of the season, which no fold selection touched.",
-      "validated": "2026-09-22",
-      "command": "python scripts/dev/optimize_weights.py --game lol --validate"
+      "measured": "strength 0.15 and shrink 16 (cap 0.4) beside the unchanged weights, career and prior split rebuilt from earlier games: 7,406 player-matches, kills 2.787 -> 2.738, deaths 2.319 -> 2.268, assists 5.080 -> 4.982, every interval clear of 0. 578 graded kills lines 2.814 -> 2.771.",
+      "validated": "2026-12-27",
+      "command": "python scripts/dev/strength_backtest.py --game lol"
     }
   },
   "valorant": {

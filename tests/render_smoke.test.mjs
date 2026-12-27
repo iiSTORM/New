@@ -1230,12 +1230,12 @@ if (app.collectEdges && app.EdgesTab) {
   // the raw value appears somewhere let a mutation printing the raw
   // number as the headline pass: the board would then have been ordered
   // by one figure and labelled with another.
-  // 7.3, not 14.0: the projection is calibrated toward the league rate
-  // first (two games of evidence, factor 0.52) and the edge taken from
-  // there. Scaling the raw edge instead would give 7.3 only by
-  // coincidence of this fixture -- the assertions below pin which.
+  // 3.6, not 14.0: the projection is calibrated toward the league rate
+  // first (two games of evidence, factor 0.52), the edge taken from there
+  // is 7.3, and half of that is what League kills edges have been worth
+  // against a line (LINE_REALIZATION).
   containsText("the headline figure is the adjusted edge",
-               tab(line(6)), "OVER +7.3");
+               tab(line(6)), "OVER +3.6");
   containsText("and not the raw one it was cut from",
                tab(line(6)), "OVER +14.0", false);
   containsText("a discounted row shows the figure it was cut from",
@@ -1275,7 +1275,7 @@ if (app.collectEdges && app.EdgesTab) {
     statType: "kills", game: "lol", isDesktop: true }), props);
 
   containsText("an old payload on an unplayed fixture still shows its edge",
-               tab(stale(6)), "OVER +7.3");
+               tab(stale(6)), "OVER +3.6");
   containsText("and says how old it is rather than hiding the number",
                tab(stale(6)), "6h old");
   containsText("the header no longer claims edges are withheld",
@@ -1286,7 +1286,7 @@ if (app.collectEdges && app.EdgesTab) {
   containsText("a fixture that has started says so instead of pricing it",
                goneTab(kickedOff(6)), "started");
   containsText("and draws no edge for it",
-               goneTab(kickedOff(6)), "OVER +7.3", false);
+               goneTab(kickedOff(6)), "OVER +3.6", false);
 }
 
 /* A well-evidenced row is left alone. At twelve games or more the
@@ -1297,12 +1297,15 @@ if (app.collectEdges && app.EdgesTab) {
    Built carefully after an earlier version passed for two wrong
    reasons at once: it looked for "from +" against a row whose edge was
    negative, and it reused one roster object for BOTH teams, so the
-   opponent contributed a second, zero-evidence row that was marked. */
+   opponent contributed a second, zero-evidence row that was marked.
+
+   On assists, because every game's kills are cut against the line since
+   2026-12-27 and this is about the evidence cut alone. */
 if (app.collectEdges && app.EdgesTab) {
   const many = Array.from({ length: 16 }, (_, i) => ({
     date: `2026-${String((i % 12) + 1).padStart(2, "0")}-01`,
     teamA: "T1", teamB: "GEN", maps_counted: 2,
-    actual: { T1: { Faker: { k: 20, d: 2, a: 5 } }, GEN: {} } }));
+    actual: { T1: { Faker: { k: 5, d: 2, a: 20 } }, GEN: {} } }));
   const opponent = { color: "#888", players: [{ name: "Oner", role: "JNG",
     cur: { k: 3, d: 2, a: 5, g: 12 }, hist: { k: 3, d: 2, a: 5 } }] };
   const regionsData = { R: { teams: { T1: rostered, GEN: opponent }, past_matches: many,
@@ -1310,12 +1313,12 @@ if (app.collectEdges && app.EdgesTab) {
   // Below the projection, so the edge is positive and a "from +N" would
   // actually appear if the row were being marked.
   const solid = { fetched_at: new Date().toISOString(), source: "test",
-    props: { lol: { Faker: [{ player: "Faker", stat: "kills", maps: 2, line: 10.0,
+    props: { lol: { Faker: [{ player: "Faker", stat: "assists", maps: 2, line: 10.0,
                               odds_type: "standard", team: "T1",
                               start_time: SOON_ISO }] } } };
   const board = wrap(React.createElement(app.EdgesTab, {
     regionsData, regionList: ["R"], regionLabels: {}, weights,
-    statType: "kills", game: "lol", isDesktop: true }), solid);
+    statType: "assists", game: "lol", isDesktop: true }), solid);
   containsText("a well-evidenced row shows an OVER, so it is on the board at all",
                board, "OVER +");
   containsText("and is not marked as cut", board, "from ", false);

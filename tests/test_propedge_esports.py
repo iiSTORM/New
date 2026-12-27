@@ -167,8 +167,8 @@ def test_the_plans_quoted_figures_match_the_committed_record():
 # --------------------------------------------------------- residual scale
 
 def test_a_measured_window_comes_back_verbatim():
-    assert residual_scale("cs2", "kills", 2) == 7.70
-    assert residual_scale("cs2", "headshots", 2) == 4.93
+    assert residual_scale("cs2", "kills", 2) == 7.81
+    assert residual_scale("cs2", "headshots", 2) == 4.94
 
 
 def test_an_unmeasured_window_is_stretched_and_grows():

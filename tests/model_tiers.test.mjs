@@ -23,6 +23,7 @@ const body = raw.slice(raw.indexOf("try {") + "try {".length,
 const { code } = transformSync(
   `${body}\nreturn { teamTotal, shareRate, leaguePacePerMap, blendShareTier, project,
                      leaguePlayerRate, shrinkToPrior, ROSTER_SIZE,
+                     teamRatings, strengthMultiplier, anchorToCareer,
                      matchKP, pointInTimeKP, kpMultiplier, leagueAvgKP, KP_SHRINK,
                      STAT_TYPES, statsForGame,
                      SHARE_HALF_LIFE, DEFAULT_WEIGHTS_BY_GAME_AND_STAT,
@@ -200,6 +201,39 @@ for (const [game, file] of Object.entries({ valorant: "valorant_data.json", cs2:
   check("and reports nothing when off", pull(1, 0).shrunkTo, null);
   near("a league with nothing on record cannot shrink",
        app.shrinkToPrior(15, { shrink: 4 }, 1, [], {}, "k", null).perGame, 15);
+
+  // The cap: someone who just changed team has no games there, but is known.
+  const capped = (known) => app.shrinkToPrior(15, { shrink: 16, shrinkMax: 0.4 }, 0, pm, teams, "k", null, null, known);
+  near("a transfer with a record elsewhere is pulled 40%, not all the way", capped(true).perGame, 0.6 * 15 + 0.4 * 5);
+  near("a player nobody has seen still lands on the prior", capped(false).perGame, 5);
+}
+
+/* ---- team strength ---- */
+{
+  const m = (date, teamA, teamB, score) => ({ date, teamA, teamB, score });
+  const pm = [m("2026-01-01", "A", "B", "2-0"), m("2026-01-08", "A", "B", "2-1"), m("2026-01-08", "C", "B", "0-2")];
+  const mult = (a, b, stat, cutoff) => app.strengthMultiplier(pm, a, b, 0.15, stat, cutoff);
+  near("a 2-0 between unrated teams moves each by 48", app.teamRatings(pm)[1][1].get("A"), 48);
+  near("a same-day result is not known yet", mult("A", "B", "k", "2026-01-01"), 1);
+  near("before the second day only the first counts", mult("A", "B", "k", "2026-01-08"), Math.exp(0.15 * 96 / 400));
+  check("the favourite dies less", mult("A", "B", "d", null) < 1 && mult("A", "B", "a", null) > 1, true);
+  near("both sides are mirror images", mult("A", "B", "k", null) * mult("B", "A", "k", null), 1);
+  near("an opponent from another league is unknown, not average", mult("A", "Z", "k", null), 1);
+  const back = [...pm].reverse();
+  near("match order cannot matter", app.strengthMultiplier(back, "A", "B", 0.15, "k", null), mult("A", "B", "k", null));
+  near("off means off", app.strengthMultiplier(pm, "A", "B", 0, "k", null), 1);
+}
+
+/* ---- the year average (CS2) ---- */
+{
+  const teams = { A: { players: [] }, B: { players: [] } };
+  const pm = [match("2026-01-01", "A", "B", [20, 10, 10, 5, 5], [10,10,10,10,10])];   // prior 5
+  const games = (n, k) => ({ career_games: Array.from({ length: n }, () => ({ date: "2026-01-31", k })) });
+  const run = (player, anchor = 0.3) => app.anchorToCareer(15, { anchor }, player, pm, teams, "k", "2026-01-31T12:00:00");
+  near("five games are held halfway to the league's average player", run(games(5, 11)).anchorRate, 8);
+  near("and 30% of that is mixed in", run(games(5, 11)).perGame, 0.7 * 15 + 0.3 * 8);
+  near("no log leaves the figure alone", run({}).perGame, 15);
+  near("off means off", run(games(5, 11), 0).perGame, 15);
 }
 
 /* The constant the shrinkage prior divides by, checked against the data
@@ -245,8 +279,15 @@ for (const [game, file] of Object.entries({ valorant: "valorant_data.json", cs2:
 
 {
   const W = app.DEFAULT_WEIGHTS_BY_GAME_AND_STAT;
-  check("LoL shrinks nothing — career and a prior split already ground it",
-        [W.lol.kills.shrink, W.lol.deaths.shrink, W.lol.assists.shrink], [0, 0, 0]);
+  // Off until 2026-12-27, when the stored career figure turned out to hold
+  // the matches being scored. Rebuilt from earlier games, the pull pays.
+  check("LoL shrinks toward the position, capped for anyone with a record",
+        ["kills", "deaths", "assists"].map((s) => [W.lol[s].shrink, W.lol[s].shrinkMax]),
+        [[16, 0.4], [16, 0.4], [16, 0.4]]);
+  check("team strength ships for LoL alone, the year average for CS2 kills and headshots",
+        Object.entries(W).flatMap(([g, stats]) => Object.entries(stats)
+          .filter(([, w]) => w.strength || w.anchor).map(([s]) => `${g} ${s}`)),
+        ["lol kills", "lol deaths", "lol assists", "cs2 kills", "cs2 headshots"]);
   /* Assists moved 1 -> 4 when the history behind it deepened. The prior
      event's maps used to be discarded, so a Valorant player carried a
      median of 8; they now carry 20, and a longer record earns a harder
