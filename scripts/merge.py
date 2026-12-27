@@ -329,9 +329,11 @@ def apply_transfers(data, rosters, today):
     Before a season's first match the rosters here are last season's, so
     every line on a player who moved has nobody to land on and his old team is
     projected with him in it. Only for a team that has not played in
-    OFFSEASON_DAYS, and only for a role whose page lists one player: many
-    pages carry substitutes, and guessing which of two starts is worse than
-    being a match late.
+    OFFSEASON_DAYS, and only where the page leaves no doubt: exactly one of
+    the names it lists for the role is a player we track (academy players on
+    the same page are not), nobody it lists is already on the team, and his
+    present team's page has stopped listing him. Guessing is worse than being
+    a match late.
 
     He brings his record: his rates, last split's and his career, which is
     what an early-season projection leans on. A player on nobody's roster here
@@ -350,27 +352,39 @@ def apply_transfers(data, rosters, today):
             for side in (m.get("teamA"), m.get("teamB")):
                 last[side] = max(last.get(side, ""), str(m.get("date") or "")[:10])
 
-    moves = []
+    pages = {}      # (region, our team name) -> the page's {role: names}
     for key, listed in (rosters or {}).items():
         teams = (regions.get(key) or {}).get("teams") or {}
         lookup, aliases = build_lookup(teams), build_alias_lookup(teams)
         for api_name, by_role in listed.items():
             team, _ = resolve_side(api_name, lookup, aliases)
-            quiet = _days_since(last.get(team), today) if team else None
-            if quiet is None or quiet <= OFFSEASON_DAYS:
+            if team:
+                pages[(key, team)] = by_role
+    listed_on = {at: {_handle_key(n) for names in by_role.values() for n in names}
+                 for at, by_role in pages.items()}
+
+    moves = []
+    for (key, team), by_role in pages.items():
+        teams = regions[key]["teams"]
+        quiet = _days_since(last.get(team), today)
+        if quiet is None or quiet <= OFFSEASON_DAYS:
+            continue
+        for role, names in by_role.items():
+            handles = {_handle_key(n) for n in names}
+            here = teams[team].get("players") or []
+            if any(_handle_key(p.get("name")) in handles for p in here):
                 continue
-            for role, names in by_role.items():
-                handle = _handle_key(names[0])
-                here = teams[team].get("players") or []
-                if len(names) != 1 or any(_handle_key(p.get("name")) == handle for p in here):
-                    continue
-                found = known.get(handle) or []
-                if len(found) != 1:
-                    continue        # nobody here, or two players sharing a handle
-                from_key, from_team, player = found[0]
-                if player.get("role") != role:
-                    continue        # a different player with the same handle, or a role swap
-                moves.append((key, team, role, player, from_key, from_team))
+            found = [f for h in handles for f in known.get(h) or []]
+            if len(found) != 1:
+                continue        # nobody we track, or no telling which
+            from_key, from_team, player = found[0]
+            if _handle_key(player.get("name")) in listed_on.get((from_key, from_team), ()):
+                continue
+            if player.get("role") != role:
+                continue        # a different player with the same handle, or a role swap
+            moves.append((key, team, role, player, from_key, from_team))
+    claims = collections.Counter(id(m[3]) for m in moves)
+    moves = [m for m in moves if claims[id(m[3])] == 1]      # two teams list him
     # Decided against the rosters as they stood, then applied together: two
     # teams swapping mid laners must not depend on which came first.
     for _, _, _, player, from_key, from_team in moves:

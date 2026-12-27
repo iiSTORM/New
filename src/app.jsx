@@ -3424,7 +3424,10 @@ function project(teams, pastMatches, player, team, opponentTeam, games, weights,
   const curRate = weighted.rate !== null ? weighted.rate
                 : (typeof curFallback === "number" ? curFallback : null);
   if (curRate === null) return null;
-  const recentFormRate = player.hist ? weights.history * player.hist[cfg.key] + (1 - weights.history) * curRate : curRate;
+  // The prior split can lack one stat (LoL has no headshots); undefined here
+  // would turn the whole projection into NaN.
+  const histRate = player.hist && typeof player.hist[cfg.key] === "number" ? player.hist[cfg.key] : null;
+  const recentFormRate = histRate !== null ? weights.history * histRate + (1 - weights.history) * curRate : curRate;
   const { base, careerRate } = applyCareerTier(recentFormRate, player, weights, cfg, null);
   const oppMult = resolveOpponentMultiplier(teams, pastMatches, player, opponentTeam, weights.opponent, cfg, null);
   const kpMult = cfg.useKP ? kpMultiplier(player, weights.history, weights.kp, teams, pastMatches, team, null) : 1;
@@ -4166,7 +4169,7 @@ function projectPointInTime(pastMatches, teams, player, team, opponentTeam, game
   const cfg = STAT_TYPES[statType];
   const refPatch = parsePatch(matchPatch); // the patch THIS match was played on, not a later one
   const pt = recencyWeightedRate(pastMatches, team, player.name, cfg.key, cutoffDate, weights.recencyHalfLife, refPatch, weights.patchDiscount);
-  const histRate = player.hist ? player.hist[cfg.key] : null;
+  const histRate = player.hist && typeof player.hist[cfg.key] === "number" ? player.hist[cfg.key] : null;
 
   // Base rate: blend point-in-time (recency-weighted) current-split rate
   // with prior-split rate, same weighting the live model uses. Early in a
@@ -5513,6 +5516,21 @@ function computeEloRatings(regionsData, regionList, kFactor = 32) {
     .sort((a, b) => b.rating - a.rating);
 }
 
+/* The line mixed into the projection, where that was measured to help.
+
+   scripts/dev/blend_walk_forward.py picks the mix only from earlier matches
+   and scores it on later ones. 2026-12-27, CS2 maps 1-2: kills 6.02 against
+   the projection's 6.18 (1,782 lines), headshots 3.87 against 3.99 (1,299),
+   both clear of zero over matches; weight on the projection 0.25 in the last
+   fold of each. Against the LINE the gain is 0.02, so this is a better number
+   to expect and not an edge: it always sits on the projection's side. */
+const PROJECTION_SHARE = { "cs2|kills|2": 0.25, "cs2|headshots|2": 0.25 };
+function blendedEstimate(row) {
+  const share = row.prop && (row.prop.map || 1) === 1 && row.prop.lineCount <= 1
+    ? PROJECTION_SHARE[`${row.game}|${row.statType}|${row.prop.maps}`] : undefined;
+  return share === undefined ? null : share * row.projection + (1 - share) * row.prop.line;
+}
+
 function EdgeRow({ row, theme, cfg, fresh, ageMinutes, isDesktop, againstGap }) {
   const { prop, projection, edge } = row;
   // Per row, not per payload: these rows can span fixtures hours apart,
@@ -5649,6 +5667,13 @@ function EdgeRow({ row, theme, cfg, fresh, ageMinutes, isDesktop, againstGap }) 
         // window or its per-game maths would not multiply out to the
         // number shown above it.
         <div style={{ marginTop: 12 }}>
+          {blendedEstimate(row) !== null && (
+            <div style={{ fontSize: 12, color: theme.textDim, marginBottom: 10 }}>
+              Closest single guess: <b className="kp-num" style={{ color: theme.text }}>{blendedEstimate(row).toFixed(1)}</b>.
+              That is a quarter our projection and three quarters the line. On past CS2 maps 1–2 lines this mix landed
+              closer to the real result than our projection alone; it does not make a pick better.
+            </div>
+          )}
           <ProjectionDetail r={row.breakdown} p={row.player} cfg={cfg} games={prop.maps}
                             pastMatches={row.pastMatches} team={row.team} />
         </div>
@@ -9431,8 +9456,8 @@ function eventStages(event) {
       for (const m of matches) prev.matches.push({ ...m, round: Number(round[1]) });
       continue;
     }
-    const flat = { name: stage.name, slug: stage.slug, sections, matches };
-    flat.kind = eventStageKind(flat);
+    const flat = { name: stage.name, slug: stage.slug, sections, matches, linear: !!stage.linear };
+    flat.kind = stage.bracket ? "bracket" : eventStageKind(flat);
     out.push(flat);
   }
   return out;
@@ -9592,12 +9617,74 @@ function groupTable(matches) {
     || (y.gw - y.gl) - (x.gw - x.gl) || String(x.key).localeCompare(String(y.key)));
 }
 
+/** A league's own playoffs in the event shape, from the matches on file.
+
+    Only international events arrive with a structure attached. For a domestic
+    split or a VCT stage the round names on the matches are enough to lay the
+    rounds out, but not to say which match feeds which, so these are drawn as
+    columns with no connecting lines (`linear`). Null when the region has no
+    playoff match on file. */
+function playoffEvent(region) {
+  const SKIP = /regional|road to/i;
+  const read = (m) => {
+    const context = m.context || {};
+    const label = String(context.stage || m.week || m.block || "");
+    const vct = /^(play-?ins?|playoffs):\s*(.+)$/i.exec(label);
+    const name = vct ? vct[2] : label.replace(/^(playoffs?|playin)\b[\s.:-]*/i, "").replace(/^Round(\d)/, "Round $1");
+    const playoff = !!vct || m.stage === "playoffs" || /^play-?(in|offs?)\b/i.test(label)
+      || (playoffRoundRank(label) || 0) >= 10;
+    if (!playoff || SKIP.test(m.tournament || "")) return null;
+    const when = String(m.start_time || m._sortKey || m.date || "");
+    const day = when.slice(0, 10);
+    if (!/^\d{4}-\d\d-\d\d$/.test(day)) return null;
+    const part = vct ? vct[1] : /^play-?in/i.test(label) ? "Play-In" : "Playoffs";
+    const lower = /^lower/i.test(name);
+    const split = /^(upper|lower|grand final)/i.test(name);
+    const wins = String(m.score || "").split("-").map((x) => parseInt(x, 10));
+    const scored = wins.length === 2 && wins.every(Number.isFinite);
+    const side = (team) => ({ name: team || "TBD", team,
+      ...(m.winner ? { outcome: m.winner === team ? "win" : "loss" } : {}),
+      ...(m.winner && scored ? { wins: m.winner === team ? Math.max(...wins) : Math.min(...wins) } : {}) });
+    return { day, tournament: m.tournament || "", rank: playoffRoundRank(name),
+      stage: split ? `${part}: ${lower ? "lower" : "upper"} bracket` : part,
+      match: { id: m.match_id || m.base_game_id || `${day}|${m.teamA}|${m.teamB}|${name}`,
+        state: m.winner ? "completed" : "unstarted", start: when.length > 10 ? when : `${day}T12:00:00`,
+        dateOnly: when.length <= 10, block: name || part, best_of: m.best_of || null,
+        teams: [side(m.teamA), side(m.teamB)] } };
+  };
+  const past = ((region && region.past_matches) || []).map(read).filter(Boolean);
+  const next = ((region && region.upcoming_matches) || []).map(read).filter(Boolean);
+  const byDay = (a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0);
+  past.sort(byDay); next.sort(byDay);
+  const newest = past[past.length - 1];
+  // Fixtures long after the last playoff match are the next split's.
+  const over = newest && next.length && (Date.parse(next[0].day) - Date.parse(newest.day)) / 86400000 > 21;
+  const rows = (newest && !over ? past.filter((r) => r.tournament === newest.tournament) : []).concat(next);
+  if (!rows.length) return null;
+  const stages = new Map();
+  for (const r of rows) {
+    if (!stages.has(r.stage)) stages.set(r.stage, []);
+    stages.get(r.stage).push(r);
+  }
+  return {
+    name: (rows[0].tournament || "Playoffs").replace(/^(\w+) (20\d\d) /, "$1 "),
+    start: rows[0].day, end: rows.reduce((d, r) => (r.day > d ? r.day : d), rows[0].day),
+    // Upper before lower, whichever happened to play first.
+    stages: [...stages.entries()].sort((a, b) => byDay(a[1][0], b[1][0]) || /lower/.test(a[0]) - /lower/.test(b[0]))
+      .map(([name, list]) => ({ name, linear: true, bracket: true,
+        // Named rounds in bracket order; numbered ones as they were played.
+        sections: [{ name, matches: list.slice().sort((a, b) =>
+          (a.rank !== null && b.rank !== null ? a.rank - b.rank : 0) || byDay(a, b)).map((r) => r.match) }] })),
+  };
+}
+
 /* ---------------------------------------------------------- components */
 
 function eventWhen(m, compact) {
   const t = eventStartOf(m);
   if (t === null) return "Time TBA";
   const d = new Date(t);
+  if (m.dateOnly) return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const day = d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   if (compact) return `${day} ${d.toLocaleTimeString(undefined, { hour: "numeric" })}`;
   return `${day} · ${d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
@@ -9766,7 +9853,8 @@ function shortRoundName(name) {
 
 function BracketView({ stage, teams, isDesktop }) {
   const theme = useTheme();
-  const { rounds, tree } = bracketRounds(stage.matches);
+  const { rounds, tree: halves } = bracketRounds(stage.matches);
+  const tree = halves && !stage.linear;
   // Sized so a phone shows quarterfinals to final without scrolling.
   const boxW = isDesktop ? 190 : 100;
   const gap = isDesktop ? 44 : 12;
@@ -10585,7 +10673,8 @@ function KillProjector({ onHome } = {}) {
      its own matches AND its not-yet-started teams' home seasons. */
   const historyIsBorrowed = history.length > (current.past_matches || []).length;
   const hasData = Object.keys(current.teams || {}).length > 0;
-  const hasEvent = !!(current.event && (current.event.stages || []).length);
+  const event = useMemo(() => current.event || playoffEvent(current), [current]);
+  const hasEvent = !!(event && (event.stages || []).length);
   const visibleRegions = gameCfg.regionList.filter(
     (key) => !(gameCfg.optionalRegions || []).includes(key) || regionsData[key]);
   // Leaving an event's region for a league's leaves no bracket to show.
@@ -10722,7 +10811,7 @@ function KillProjector({ onHome } = {}) {
             )}
 
             {tab === "event" && hasEvent ? (
-              <EventTab event={current.event} teams={current.teams} isDesktop={isDesktop} />
+              <EventTab event={event} teams={current.teams} isDesktop={isDesktop} />
             ) : !hasData ? (
               <div style={{ background: theme.graphite, border: `1px solid ${theme.steel}`, ...cardShape(theme), ...elevation(), padding: "20px 16px", textAlign: "center" }}>
                 <div style={{ fontSize: 13, color: theme.textDim }}>

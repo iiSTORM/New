@@ -25,7 +25,7 @@ const raw = fs.readFileSync(path.join(root, "src/app.jsx"), "utf8");
 const bootstrap = raw.indexOf("const root = ReactDOM.createRoot");
 const body = raw.slice(raw.indexOf("try {") + "try {".length, bootstrap);
 const { code } = transformSync(
-  `${body}\nreturn { menuEvents, eventStages, eventStageKind, eventStageStatus, swissModel, bracketRounds, groupTable,`
+  `${body}\nreturn { playoffEvent, blendedEstimate, menuEvents, eventStages, eventStageKind, eventStageStatus, swissModel, bracketRounds, groupTable,`
   + ` eventTeamsAfter, eventWinner, EventTab, ThemeContext, BASE_TOKENS, GAME_ACCENTS };`,
   { presets: [["@babel/preset-react", { runtime: "classic" }]], filename: "app.jsx", compact: true,
     parserOpts: { allowReturnOutsideFunction: true } });
@@ -227,6 +227,64 @@ check("menu: a finished event is left off, and a drawn later match is offered", 
   ko.stages[0].sections[0].matches.forEach((m) => { m.state = "completed"; });
   const got = app.menuEvents({ events: { "Demacia Cup": ko } }, now)[0];
   eq(got.next && got.next.stage, "Playoffs", "next is the drawn quarterfinal");
+});
+
+// A league's own playoffs, built from the round names on its matches.
+const po = (date, week, a, b, winner, score, over = {}) => ({ date, week, teamA: a, teamB: b, winner, score,
+  tournament: "LEC 2026 Versus Playoffs", stage: "playoffs", base_game_id: `${date}${a}`, ...over });
+
+check("domestic playoffs: rounds in order, the winner's score on the winner", () => {
+  const ev = app.playoffEvent({ past_matches: [
+    po("2026-02-08", "WEEK4", "G2", "KC", "G2", "2-0", { tournament: "LEC 2026 Versus Season", stage: "regular" }),
+    po("2026-03-01", "Finals", "G2", "KC", "KC", "2-3"), po("2026-02-16", "Round1", "G2", "MKOI", "G2", "2-1"),
+    po("2025-09-20", "Finals", "G2", "MKOI", "G2", "3-0", { tournament: "LEC 2025 Summer Playoffs" })] });
+  eq(ev.stages.length, 1, "one stage");
+  eq(ev.stages[0].sections[0].matches.map((m) => m.block), ["Round 1", "Finals"], "rounds");
+  eq(ev.stages[0].sections[0].matches[1].teams.map((t) => t.wins), [2, 3], "wins");
+  eq(app.eventWinner(ev.stages[0].sections[0].matches[1]), "KC", "winner");
+});
+
+check("domestic playoffs: a VCT stage splits into upper and lower brackets", () => {
+  const v = (date, stage, a, b) => ({ date, teamA: a, teamB: b, winner: a, score: "2-0", context: { stage } });
+  const ev = app.playoffEvent({ past_matches: [v("2026-08-01", "Group Stage: Week 1", "A", "B"),
+    v("2026-08-20", "Playoffs: Upper Final", "A", "B"), v("2026-08-10", "Playoffs: Upper Round 1", "A", "C"),
+    v("2026-08-15", "Playoffs: Lower Round 1", "C", "D"), v("2026-08-30", "Playoffs: Grand Final", "A", "B")] });
+  eq(ev.stages.map((s) => s.name), ["Playoffs: upper bracket", "Playoffs: lower bracket"], "stages");
+  eq(ev.stages[0].sections[0].matches.map((m) => m.block), ["Upper Round 1", "Upper Final", "Grand Final"], "upper");
+});
+
+check("domestic playoffs: no playoff match means no bracket; next split's fixtures replace the old one", () => {
+  eq(app.playoffEvent({ past_matches: [po("2026-02-08", "WEEK4", "G2", "KC", "G2", "2-0", { tournament: "LEC 2026 Versus Season", stage: "regular" })] }), null, "none");
+  eq(app.playoffEvent(undefined), null, "no region");
+  const ev = app.playoffEvent({ past_matches: [po("2026-03-01", "Finals", "G2", "KC", "KC", "2-3")],
+    upcoming_matches: [{ date: "2026-05-23T17:00:00Z", block: "Quarterfinals", teamA: "FNC", teamB: "TBD" }] });
+  eq(ev.stages[0].sections[0].matches.map((m) => m.state), ["unstarted"], "only the new one");
+});
+
+check("every committed league with playoffs draws without throwing", () => {
+  for (const file of ["data.json", "valorant_data.json"]) {
+    const { regions } = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+    let drawn = 0;
+    for (const [key, rd] of Object.entries(regions)) {
+      const ev = rd.event || app.playoffEvent(rd);
+      if (!ev) continue;
+      drawn++;
+      for (const isDesktop of [true, false]) {
+        const theme = { ...app.BASE_TOKENS, ...app.GAME_ACCENTS.lol, cornerStyle: "rounded" };
+        const html = renderToStaticMarkup(React.createElement(app.ThemeContext.Provider, { value: theme },
+          React.createElement(app.EventTab, { event: ev, teams: rd.teams, isDesktop })));
+        if (/NaN|undefined|Invalid Date/.test(html)) throw new Error(`${key}: broken text`);
+      }
+    }
+    if (!drawn) throw new Error(`${file}: no bracket at all`);
+  }
+});
+
+check("the blended estimate exists only where it was measured", () => {
+  const r = (over, prop) => ({ game: "cs2", statType: "kills", projection: 34, prop: { line: 30, maps: 2, lineCount: 1, ...prop }, ...over });
+  eq(app.blendedEstimate(r()), 31, "quarter of the way");
+  eq([r({ game: "lol" }), r({}, { maps: 1 }), r({}, { map: 3 }), r({}, { lineCount: 2 }), r({ statType: "deaths" })].map(app.blendedEstimate),
+    [null, null, null, null, null], "nowhere else");
 });
 
 console.log(`${pass} event-view checks passed, ${fail} failed`);

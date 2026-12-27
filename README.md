@@ -152,6 +152,14 @@ the editor's file explorer is enough. It is git-ignored, so a stray
 `$HOME/Downloads:<repo root>`; `PROPS_PAYLOAD_NAME` renames the file it
 looks for, and `PROPS_PAYLOAD_DIR=none` turns the pickup off.
 
+#### From GitHub's website, nothing installed
+
+Save the board as above, open the [`inbox` folder](inbox/) on GitHub, choose
+**Add file → Upload files**, drop the saved files in and commit. The "Upload
+prop board" workflow matches, projects and publishes them in about a minute
+and empties the folder. (Uploaded payloads do pass through git history. That
+is the price of needing no computer setup: about 100KB each compressed.)
+
 #### By hand
 
 ```bash
@@ -2200,3 +2208,31 @@ reconstructed from code comments rather than history. Those commits are left
 as they are: `main` is pushed to by the scrape bot twice a day, and rewriting
 published history would break every existing clone and checkout for no
 functional gain.
+
+## When a source closes
+
+bo3.gg, where CS2 results come from, began answering every request with a
+Cloudflare challenge on 2026-12-05. That is a site saying no to scripts, and
+nothing here tries to get past it. What the app does instead:
+
+- The CS2 scrape stops at the first refusal, leaves `cs2_data.json` as it was
+  and fails its job, so GitHub emails you instead of the data quietly ageing.
+- The app shows the date of the newest result, and still projects from the
+  history it has.
+- Nothing needs doing if bo3.gg opens again: the next scheduled run picks up.
+
+To bring CS2 back otherwise, either ask bo3.gg for permission or an API key,
+or use a provider that licenses the data: GRID (grid.gg, free Open Access
+programme you apply to) or PandaScore (paid for player statistics). A new
+source has to give per-map player kills and headshots; its code would replace
+the fetches in `scripts/scrape_cs2.py` and leave the rest alone.
+
+## A new season
+
+Nothing to edit. Each run reads which LoL split and which VCT event is on from
+gol.gg's and vlr.gg's own lists (`scripts/season.py`) and moves over with the
+first match. Teams that have not played yet keep their last roster, last
+season's matches keep feeding projections, and between splits
+`scripts/merge.py` moves players to the team the LoL Esports site lists them
+for when that is unambiguous. If a league has finished matches we never
+received, the app says "results missing for" that league.
