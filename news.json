@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T17:29:48.696222+00:00",
+ "generated_at": "2026-12-29T23:54:14.723279+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,25 +61,25 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 61,
+   "items": 59,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 50,
+   "items": 53,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 28,
+   "items": 29,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 44,
+   "items": 42,
    "error": null
   },
   {
@@ -97,7 +97,7 @@
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 40,
+   "items": 39,
    "error": null
   },
   {
@@ -109,17 +109,47 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 20,
+   "items": 24,
    "error": null
   },
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 32,
+   "items": 33,
    "error": null
   }
  ],
  "items": [
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "Media: Imperial to sign felps and tomate to replace noway and chelo",
+   "link": "https://www.hltv.org/news/46329/media-imperial-to-sign-felps-and-tomate-to-replace-noway-and-chelo",
+   "published": "2026-12-29T20:45:00+00:00",
+   "summary": "The Brazilian side are reported to be on the verge of a significant overhaul.",
+   "teams": [
+    "Imperial",
+    "Mira"
+   ],
+   "players": [
+    {
+     "name": "noway",
+     "team": "Imperial"
+    },
+    {
+     "name": "felps",
+     "team": "Mira"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
+  },
   {
    "game": "cs2",
    "source": "HLTV",
@@ -157,6 +187,22 @@
      "team": "Rex Regum Qeon"
     }
    ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "VALO2ASIA",
+   "title": "How will Primmie fit into Paper Rex's new-look roster?",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZkV3VEdRRnpSU1Y1RGswdzY3aDFWS3BRajYxVjlpX0h3SVBIVkZMZDFYeGItSHBEdk1ES1pFbEgxVVNtd3FJdmJEOVdxZGNWdjhDX1V5U1VaSHNuS25zS1hmQnpDTU1QcURVcGdOaWE5M1lUaUwyTzlCZlhNeUI4N2VGXzVZWnM?oc=5",
+   "published": "2026-12-29T15:46:51+00:00",
+   "summary": "How will Primmie fit into Paper Rex's new-look roster? VALO2ASIA",
+   "teams": [
+    "Paper Rex"
+   ],
+   "players": [],
    "score": 0,
    "grade": "neutral",
    "rules": [],
@@ -235,22 +281,6 @@
    "reasons": [
     "a player or coach leaves"
    ]
-  },
-  {
-   "game": "valorant",
-   "source": "VALO2ASIA",
-   "title": "How will Primmie fit into Paper Rex's new-look roster?",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZkV3VEdRRnpSU1Y1RGswdzY3aDFWS3BRajYxVjlpX0h3SVBIVkZMZDFYeGItSHBEdk1ES1pFbEgxVVNtd3FJdmJEOVdxZGNWdjhDX1V5U1VaSHNuS25zS1hmQnpDTU1QcURVcGdOaWE5M1lUaUwyTzlCZlhNeUI4N2VGXzVZWnM?oc=5",
-   "published": "2026-12-29T14:17:07+00:00",
-   "summary": "How will Primmie fit into Paper Rex's new-look roster? VALO2ASIA",
-   "teams": [
-    "Paper Rex"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "lol",
@@ -402,6 +432,26 @@
    "reasons": []
   },
   {
+   "game": "lol",
+   "source": "TalkEsport",
+   "title": "Dplus KIA can't pay its players. Logitech just signed on for three more years",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPQ1RlUkR4R1Nia1ZnOU1FelZ5QXZHZU93LXFJMUdYaDR4VnNsNTRoeUx5Y1VZTFJwMlBGbVFIaU4xcDhORlZEbGVrdTB0QlRqdDBxSW5HaHhDaDFSZTFFTl9rV08tNXE4N1Y2RXNQYnN0bjl6UzNLN3lOcE9RQV9IaFBKV2RaY19Eekpmc0VkaWZwQ2s?oc=5",
+   "published": "2026-12-29T08:57:04+00:00",
+   "summary": "Dplus KIA can't pay its players. Logitech just signed on for three more years TalkEsport",
+   "teams": [
+    "Dplus KIA"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
+  },
+  {
    "game": "cs2",
    "source": "Esports.net",
    "title": "Spirit, Aurora and The MongolZ decline PGL Łódź as FURIA and NAVI lead 14 invited teams",
@@ -413,6 +463,22 @@
     "Aurora",
     "Spirit",
     "The MongolZ"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "yespress.io",
+   "title": "NRG - Professional Esports and Gaming",
+   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1DOGVRR21ELUxqQjlFa29RTjkxak5zUVMwRy1GYnF6bTdURUlYUk1yUUc2dWVJLTdabVZJ?oc=5",
+   "published": "2026-12-29T06:04:23+00:00",
+   "summary": "NRG - Professional Esports and Gaming yespress.io",
+   "teams": [
+    "NRG"
    ],
    "players": [],
    "score": 0,
@@ -758,6 +824,22 @@
    "summary": "From Faker's Cheongryong Medal to Dplus KIA Scandal: Korean Esports' Rising Status and Shaky Foundation 조선일보",
    "teams": [
     "Dplus KIA"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "dota2",
+   "source": "Robinhood",
+   "title": "December 28, 2026: Eclipse vs. potn9ki: Map 2 Winner Esports Prediction Market",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQazF6cnluSnJOVDRtaVZnVlg5OGs4THBGVkFycFhBcnV1RWhMdUg3M1hQeGlITGgxWGF3Z2UxaGxsMXlvMjRPWWR4eW1zYWY5b1JaNkstUVpwSjFkODBnbUlGaThHeWVob3V0a3JlMWllLWtkVUFWUEVfQ0hwT0dZc1RyTnBxcmFLa01LR1FGNFRiZW0ySjhINjQteGVBU2FUbHNMcFhXZUZJZw?oc=5",
+   "published": "2026-12-27T21:26:44+00:00",
+   "summary": "December 28, 2026: Eclipse vs. potn9ki: Map 2 Winner Esports Prediction Market Robinhood",
+   "teams": [
+    "potn9ki"
    ],
    "players": [],
    "score": 0,
@@ -1461,6 +1543,22 @@
    "teams": [
     "Legends Gaming",
     "Monaspa"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "Esports News UK",
+   "title": "Team Spirit part with zont1x a year after his CS2 return",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONWRqQ3l4LV9HZWdzVW9lNG1SMkhaR1pHQkpTV3d6Z0txc0U0bjFkanotcXE1MGZsYTBONUVoeGNNTDYtRVVRQkxuSUxiczFRNFFwZFM2SlBvQjBzOEZHc2UyeDc1VmttOHJnQWdGUzNHRXNvR2ViNm5GOXMyRHV6YjFMVGlEX202?oc=5",
+   "published": "2026-12-25T21:50:10+00:00",
+   "summary": "Team Spirit part with zont1x a year after his CS2 return Esports News UK",
+   "teams": [
+    "Spirit"
    ],
    "players": [],
    "score": 0,
@@ -2489,6 +2587,28 @@
    ]
   },
   {
+   "game": "valorant",
+   "source": "Dexerto",
+   "title": "Shroud comes out of retirement to join Sentinels Valorant team",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdWk4Sm9nWkdwcmY3N2NrN0FIMlpwRVk1N2pLalZ4RzdOSFpGSTU0eWVYS3NZV09MaEQ1eFM5OHhaenN5ZThCZ1YyNHhCQU1kTFJvQVNEa3k1dlFMQXRIYXdEd3RmUUV2dXdBdnJVblpKOVgxQ1JxYmlnektSR2pmZDlXTXlqVnBnZjJLbGxMaEdiYkxSUjdtbXdicS1PdFVSTi1BRE14Zw?oc=5",
+   "published": "2026-12-23T08:00:00+00:00",
+   "summary": "Shroud comes out of retirement to join Sentinels Valorant team Dexerto",
+   "teams": [
+    "Sentinels"
+   ],
+   "players": [],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure",
+    "signing"
+   ],
+   "reasons": [
+    "a player or coach leaves",
+    "a new player joins; no record with the team yet"
+   ]
+  },
+  {
    "game": "cs2",
    "source": "Decrypt",
    "title": "Counter-Strike: DNK vs Elimai Esports (BO3) - LG UltraGear Cup Group A",
@@ -3243,6 +3363,39 @@
    "reasons": []
   },
   {
+   "game": "lol",
+   "source": "Inven Global",
+   "title": "LCK \"Pushing to Resolve Unpaid Wages First in Dplus KIA Situation\"",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPRHk5ZjhucTZ3V0JPekFlT19mTGh3OFE0OFkzQUdna0RFZUFsX1hkRTk3OV9HODlNcEFBNVZyQmVEUU9CVjVRZ1JFUWNEQTRhekRFbkc0TWJ6aW0tYXRmWTZHSHZFOThkaTVvbEdqNjV5RGFUMWVwYnlncm1Hb3VvYzJkcWZ4S0J6cnc3N2xwWURyZWNrZzlGLW9KeXRSWHpXUmRqMzA2U0NxYzQ?oc=5",
+   "published": "2026-12-22T08:11:05+00:00",
+   "summary": "LCK \"Pushing to Resolve Unpaid Wages First in Dplus KIA Situation\" Inven Global",
+   "teams": [
+    "Dplus KIA"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "Dexerto",
+   "title": "FaZe Clan stun fans with surprise addition of NEO to CS:GO line-up",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQOEFja3JpM2Y1dVJsMk5Qc1EzVkZGc3JxRnpuR1BlTS1FcmhlLUk5ZFE3VTF4dGtOWWRVOFRoU0hKM2RxSlIwRzc0cjNoTVlYRXNlS2s5VU9CZ3hoNXQtb2Y5aUc3MDhiRm8xRFlzSWtCcmRQOGxBQVkwM05IN2x0aktDZWltaFBBWXhUNA?oc=5",
+   "published": "2026-12-22T08:00:00+00:00",
+   "summary": "FaZe Clan stun fans with surprise addition of NEO to CS:GO line-up Dexerto",
+   "teams": [
+    "FaZe",
+    "FaZe Clan"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "valorant",
    "source": "VALO2ASIA",
    "title": "VCT CN Night 2026: slowly, zhe and Splash headline year-end awards",
@@ -3385,22 +3538,6 @@
    "summary": "Dplus KIA Salary Crisis Reaches South Korea's Government as LCK Reportedly Plans to Sell Team Slot TalkEsport",
    "teams": [
     "Dplus KIA"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Dot Esports",
-   "title": "Sentinels begin VALORANT rebuild with two former XSET players",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNEFINGRMQVhJbFRsVEs3a3d3R2pCQVhQQk1JN2xsN056UHYzS0JLWDdPNE5UVlo5dWI2a1FCaHlQS0hiNzhHWjR5MUQwWE5lMU9hNzd1bTVoOHp0clNGQjMwN0lvckFMUVVsT2ZHLVlUTXMzTkNfVldYNmdCY2hMQlZrZGhvOHVvR0dBajBPTERaZzNDNjRqNnBvLXhrMVNCYlZPZG5B?oc=5",
-   "published": "2026-12-21T19:51:00+00:00",
-   "summary": "Sentinels begin VALORANT rebuild with two former XSET players Dot Esports",
-   "teams": [
-    "Sentinels"
    ],
    "players": [],
    "score": 0,
@@ -4061,6 +4198,22 @@
    "reasons": [
     "a new player joins; no record with the team yet"
    ]
+  },
+  {
+   "game": "valorant",
+   "source": "Dot Esports",
+   "title": "Sentinels begin VALORANT rebuild with two former XSET players",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNEFINGRMQVhJbFRsVEs3a3d3R2pCQVhQQk1JN2xsN056UHYzS0JLWDdPNE5UVlo5dWI2a1FCaHlQS0hiNzhHWjR5MUQwWE5lMU9hNzd1bTVoOHp0clNGQjMwN0lvckFMUVVsT2ZHLVlUTXMzTkNfVldYNmdCY2hMQlZrZGhvOHVvR0dBajBPTERaZzNDNjRqNnBvLXhrMVNCYlZPZG5B?oc=5",
+   "published": "2026-12-21T08:00:00+00:00",
+   "summary": "Sentinels begin VALORANT rebuild with two former XSET players Dot Esports",
+   "teams": [
+    "Sentinels"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
   },
   {
    "game": "valorant",
@@ -5887,27 +6040,6 @@
    "reasons": []
   },
   {
-   "game": "valorant",
-   "source": "Dexerto",
-   "title": "100 Thieves complete Valorant roster with Asuna & Diceyzx",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWEVHVzJvUlhMdVVnbmJKZUJMZDY2NVBlYzhSS2Y0bUVHVHNnS2x4QkVCQks3ZGIwbkpIWHdRdmhMWXBZOC0yMWxLQ0RPSVBkNXExYUp4SUplcTdlS2gtQ3J2TDlaaUdnenJCYTdtUk5rcmMzOWJQbzZOVWFoQzhQdWFZNjgydnBsZUFCUUtjTVIwY05aMXN4YU9sOWlZUQ?oc=5",
-   "published": "2026-12-18T21:03:57+00:00",
-   "summary": "100 Thieves complete Valorant roster with Asuna & Diceyzx Dexerto",
-   "teams": [
-    "100 Thieves"
-   ],
-   "players": [
-    {
-     "name": "Asuna",
-     "team": "100 Thieves"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
    "game": "lol",
    "source": "Dexerto",
    "title": "Top 20 highest earning Apex Legends pros",
@@ -6476,6 +6608,48 @@
    "reasons": []
   },
   {
+   "game": "lol",
+   "source": "Esports.net",
+   "title": "Chovy wins first LCK Player of the Year as Gen.G takes four of five positional awards",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQmYybkZlU0FKLXNxRzhYUU1jZjdYbzV1ZUVGdHEwVEE3eHBNeFVlTVJjS0ItZzNzSm56WTB0SnRtZS11TFlLSmFSVXY1ZEFfM3pIWFltRnNWcVJLY0d5azRmTDlyZXlPZ0ZJVFAzREhWck9UY1VuUE5GMGQzMFptOWFHOEtaZkhWcUN0WjBHMW94S1F1dERzT3EyMktBZHZBUnFpVUpPN3I4dzJaUjROUjNfZDlnMUZlOWEyN0E0OA?oc=5",
+   "published": "2026-12-18T08:00:00+00:00",
+   "summary": "Chovy wins first LCK Player of the Year as Gen.G takes four of five positional awards Esports.net",
+   "teams": [
+    "Gen.G"
+   ],
+   "players": [
+    {
+     "name": "Chovy",
+     "team": "Gen.G"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Dexerto",
+   "title": "100 Thieves complete Valorant roster with Asuna & Diceyzx",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWEVHVzJvUlhMdVVnbmJKZUJMZDY2NVBlYzhSS2Y0bUVHVHNnS2x4QkVCQks3ZGIwbkpIWHdRdmhMWXBZOC0yMWxLQ0RPSVBkNXExYUp4SUplcTdlS2gtQ3J2TDlaaUdnenJCYTdtUk5rcmMzOWJQbzZOVWFoQzhQdWFZNjgydnBsZUFCUUtjTVIwY05aMXN4YU9sOWlZUQ?oc=5",
+   "published": "2026-12-18T08:00:00+00:00",
+   "summary": "100 Thieves complete Valorant roster with Asuna & Diceyzx Dexerto",
+   "teams": [
+    "100 Thieves"
+   ],
+   "players": [
+    {
+     "name": "Asuna",
+     "team": "100 Thieves"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "cs2",
    "source": "Dexerto",
    "title": "Twistzz departs FaZe Clan after historic year of competitive CS",
@@ -6563,27 +6737,6 @@
    "reasons": [
     "a new player joins; no record with the team yet"
    ]
-  },
-  {
-   "game": "lol",
-   "source": "Esports.net",
-   "title": "Chovy wins first LCK Player of the Year as Gen.G takes four of five positional awards",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQmYybkZlU0FKLXNxRzhYUU1jZjdYbzV1ZUVGdHEwVEE3eHBNeFVlTVJjS0ItZzNzSm56WTB0SnRtZS11TFlLSmFSVXY1ZEFfM3pIWFltRnNWcVJLY0d5azRmTDlyZXlPZ0ZJVFAzREhWck9UY1VuUE5GMGQzMFptOWFHOEtaZkhWcUN0WjBHMW94S1F1dERzT3EyMktBZHZBUnFpVUpPN3I4dzJaUjROUjNfZDlnMUZlOWEyN0E0OA?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "Chovy wins first LCK Player of the Year as Gen.G takes four of five positional awards Esports.net",
-   "teams": [
-    "Gen.G"
-   ],
-   "players": [
-    {
-     "name": "Chovy",
-     "team": "Gen.G"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "dota2",
@@ -7856,203 +8009,6 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "Lucaozy announces free agency",
-   "link": "https://www.hltv.org/news/46269/lucaozy-announces-free-agency",
-   "published": "2026-12-16T13:01:00+00:00",
-   "summary": "The Brazilian player is no longer bound to Fluxo.",
-   "teams": [
-    "Fluxo",
-    "tao toma"
-   ],
-   "players": [
-    {
-     "name": "Lucaozy",
-     "team": "tao toma"
-    }
-   ],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "departure"
-   ],
-   "reasons": [
-    "a player or coach leaves"
-   ]
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Chovy claims career-first LCK Player of the Year honor at 2026 LCK Awards",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWTlxUjlzRFRrTnVwNzNfU01FNHVhdTdHLTBNcEtsaHRMalZDTkNPT05KdGNCbVVyTTEtSkxzNjhRUklUUGNxZUFMRjBKZThpcU82Vzl6WUFkYU9jcktwMDQzSTA3MDgyVVRSZWxwQXpPNlpUY2N1c2VKWmM3MzA1ZXRmLVJwT1Y5NlppVXdnMWlpS3V4ZEtPekx5a2FCekh1NmotT2NSNA?oc=5",
-   "published": "2026-12-16T11:50:00+00:00",
-   "summary": "Chovy claims career-first LCK Player of the Year honor at 2026 LCK Awards Sheep Esports",
-   "teams": [
-    "Gen.G"
-   ],
-   "players": [
-    {
-     "name": "Chovy",
-     "team": "Gen.G"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Pley.gg",
-   "title": "Liquid bring back Kicks and add Kachoww for 2027",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5HMDZRZlNlOEozQkxNY2k4bEhwNDg1d3dyUVVjU25QdUpfYmdLbW1sa0JXS184NWc5OEZqLVRIWjJEakNOWTFhWnVzSlZERmtKcGE0WFBNSlV0b3lTeUs3N01HUU0wcGVPQzdGdXVvQkljUW1iSEwwenB4V2NMTlU?oc=5",
-   "published": "2026-12-16T11:30:52+00:00",
-   "summary": "Liquid bring back Kicks and add Kachoww for 2027 Pley.gg",
-   "teams": [
-    "Team Liquid",
-    "Fire Flux Esports"
-   ],
-   "players": [
-    {
-     "name": "Kicks",
-     "team": "Team Liquid"
-    },
-    {
-     "name": "Kachoww",
-     "team": "Fire Flux Esports"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Sponge joins Trace Esports as the organization is rumoured to join LPL in 2027",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOV09qRXd2b3lvUWM2Zy1tS3U2Y19BV3RvTXlLa1BUWnczTGd6M0JuemFfa0Y3UEVzQjNENHF0dUpxb2JHVHdjcTlNV1ctUFlmLTFMbEpaa3NSdkIwdHRhY09ERVlSWGN3d0NWMUJqMXVBcVk5T2JBWGgxNHZyTUZhdWFQMklHTEVsSl9XOTZaTzI3MTBwU3RLZkdUTExGYTZKcjgwUllqT0VGVXNFUk9Sekw2ZFRfTGFvc09yczByRQ?oc=5",
-   "published": "2026-12-16T11:12:37+00:00",
-   "summary": "Sponge joins Trace Esports as the organization is rumoured to join LPL in 2027 Sheep Esports",
-   "teams": [
-    "Nongshim RedForce"
-   ],
-   "players": [
-    {
-     "name": "Sponge",
-     "team": "Nongshim RedForce"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "valorant",
-   "source": "Sheep Esports",
-   "title": "Sentinels announce SEN City Classic 2026 with LOUD, 100 Thieves and Fnatic",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSjdIeXJhRGwxS2k1T1JvbHgzcTREdUo1b3RRMkg1a0lTY3RpSTI3alZhTmFEQkQxRUtYN29feWwyZEQwRFRIZW5RcUM4Tzk0MWFJcmhBalN6OHJCYVo3RjBoTlBGV21hbDlNcXZvU0Q4SGs2UTY0a2ZzcDE4MTNGWFlqRVBsSFk2Qk52LWdZS1U1dzg4V1RyclBfS3lLNWZMcXc1Nm4wTG1XcVoxZDVKSDJpREV6aWYx?oc=5",
-   "published": "2026-12-16T10:57:51+00:00",
-   "summary": "Sentinels announce SEN City Classic 2026 with LOUD, 100 Thieves and Fnatic Sheep Esports",
-   "teams": [
-    "LOUD",
-    "100 Thieves",
-    "Sentinels",
-    "FNATIC"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "TalkEsport",
-   "title": "xavi8k brought his Global Esports partner autumn to RRQ, and their first match is against crazyguy",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNlVBOTRNNmtoR2RRYjRadS1ic0MtcnhPVGJsbTlaUDhZZy01dmNndHJlSDRUMHp2M01LVENreWU4M3d1S2NJWUdrXzVyRlp4VVhtdzNRNVRpck0xMUJpUFBxOXgwM3E1RUxXR1o1a1duaUlYMmIzLURXelNObU94Y1FockZaMHhadU5xZGRSZw?oc=5",
-   "published": "2026-12-16T10:18:43+00:00",
-   "summary": "xavi8k brought his Global Esports partner autumn to RRQ, and their first match is against crazyguy TalkEsport",
-   "teams": [
-    "Global Esports",
-    "Rex Regum Qeon"
-   ],
-   "players": [
-    {
-     "name": "crazyguy",
-     "team": "Rex Regum Qeon"
-    },
-    {
-     "name": "xavi8k",
-     "team": "Global Esports"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "GINX TV",
-   "title": "VCT Pacific champions xavi8k and Autumn join RRQ as a duo",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42bHNWSTU3TFJ2SjJSbVNmb0hWZWZRWGRCdHJDMnJQZTRJdHowYzZHUE9ldjFyMFAwZE5rTGs4bDdtTWRFdzEzaTVBY3lKd3ZlVkRaeXotbWFEUQ?oc=5",
-   "published": "2026-12-16T08:20:23+00:00",
-   "summary": "VCT Pacific champions xavi8k and Autumn join RRQ as a duo GINX TV",
-   "teams": [
-    "Global Esports"
-   ],
-   "players": [
-    {
-     "name": "Autumn",
-     "team": "Global Esports"
-    },
-    {
-     "name": "xavi8k",
-     "team": "Global Esports"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "BrokenBlade: \"I had no intention of leaving G2\"",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMmd0alRoemJQX1pqSnQxUF91SUc4d3RFN2tFMjhEV3locDIxLWxfRF91VWU2R1I5MXZRQkJPTndHN2txOVhvekdPQXg5NVNzUmxOdFdtZEJPTU1lRjNQUlJPaEZWanBId1luc2pyVFYwQllwUEF6V2I4SVJoenk0bFlVczdVVWo2MzJGVDBkYmV3aHdYQms1TlhZOTRGNXV1NWx1Wll2TC1zRUk?oc=5",
-   "published": "2026-12-16T08:00:00+00:00",
-   "summary": "BrokenBlade: \"I had no intention of leaving G2\" Sheep Esports",
-   "teams": [
-    "G2 Esports"
-   ],
-   "players": [
-    {
-     "name": "BrokenBlade",
-     "team": "G2 Esports"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
@@ -8108,20 +8064,6 @@
     "rules": [
      "departure"
     ]
-   },
-   "Legacy": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "departure"
-    ]
-   },
-   "paiN": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "departure"
-    ]
    }
   },
   "valorant": {
@@ -8130,6 +8072,14 @@
     "items": 1,
     "rules": [
      "departure"
+    ]
+   },
+   "Sentinels": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure",
+     "signing"
     ]
    }
   },
