@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T23:58:06.052503+00:00",
+ "generated_at": "2026-12-31T07:13:05.268592+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,31 +61,31 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 47,
-   "error": null
-  },
-  {
-   "game": "lol",
-   "source": "Google News",
    "items": 49,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 23,
+   "items": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=LCK+OR+LPL+O"
+  },
+  {
+   "game": "lol",
+   "source": "Google News",
+   "items": 24,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 33,
+   "items": 36,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 44,
+   "items": 43,
    "error": null
   },
   {
@@ -97,29 +97,70 @@
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 43,
+   "items": 41,
    "error": null
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 40,
+   "items": 39,
    "error": null
   },
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 27,
-   "error": null
+   "items": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=%22Dota+2%22"
   },
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 29,
+   "items": 30,
    "error": null
   }
  ],
  "items": [
+  {
+   "game": "valorant",
+   "source": "VALO2ASIA",
+   "title": "KIWOOM DRX part ways with Flicker, XoNs, NGen, and apeX",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcWxUMENDY3VqWEJFZkJrbmRiMS1FbjZHUF90d3d1TnlaNEs2QVRFeEFaSXpmTUFuajRvNFk5bjBsWlJLUDc4VXRXRlZqQ1prUmlvcmMyQ0NtUkFaenlRUnM1VFBKckpVSDUxU01tXzl6MkgyWVU0WGF1amZMZHozRFVQeTQ0UQ?oc=5",
+   "published": "2026-12-31T05:50:44+00:00",
+   "summary": "KIWOOM DRX part ways with Flicker, XoNs, NGen, and apeX VALO2ASIA",
+   "teams": [
+    "KIWOOM DRX"
+   ],
+   "players": [
+    {
+     "name": "Flicker",
+     "team": "KIWOOM DRX"
+    }
+   ],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure"
+   ],
+   "reasons": [
+    "a player or coach leaves"
+   ]
+  },
+  {
+   "game": "lol",
+   "source": "EGamersWorld",
+   "title": "League of Legends 2026: All 23 Champions, International Results & Top 20 Teams",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNd1JmaWxVREthT3NtQkhzTTY5S0tQMnZxSjd5Tk5OaGxObG1ES0RfOThOQU1sN1J2anRWSExZQS1sX09ISmhTRmRMMEJsMlVteWgzVGI2c0FyWUwtUEczeVdETjBzdzhnZmp5TTJDZ1Y1SWNHQzVXcDd2b3dMZmZTSm9weTM3RXl4REs2RmNqYzdpOEEwX3c?oc=5",
+   "published": "2026-12-31T00:29:51+00:00",
+   "summary": "League of Legends 2026: All 23 Champions, International Results & Top 20 Teams EGamersWorld",
+   "teams": [
+    "Top Esports"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
   {
    "game": "lol",
    "source": "Sheep Esports",
@@ -167,6 +208,22 @@
    ]
   },
   {
+   "game": "valorant",
+   "source": "Howl.Link",
+   "title": "Let's talk about the VCT Champions 2026 | Team Vitality VALORANT Roundtable",
+   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9zNjZfLUtjQ0pRX1RTWnlRWl9KRktwLXBBM3RSV2JxbWJUS2tweGVhV19LMm1MY2NmOVpV?oc=5",
+   "published": "2026-12-30T18:58:40+00:00",
+   "summary": "Let's talk about the VCT Champions 2026 | Team Vitality VALORANT Roundtable Howl.Link",
+   "teams": [
+    "Team Vitality"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "lol",
    "source": "Sheep Esports",
    "title": "LCK assumes control of Dplus KIA slot sale ahead of 2027",
@@ -202,6 +259,26 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "T1 unveil STARBOUND collection with OHTNYC and tripleS as muses",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY1VybGlKVk85eE85X1l0RWs5MzVZZVZKSWNTUVVQZVhoRGR0Y1JsRENKNUdlQTZJMGVRNkUyUlVRbnNiQ0NBZjB0azVwblRtVXA4VzFpUENOMUVDOHF5YWR3X21CdFZwVnJUT24tTl8zd1psWTlKSVFhaVI4dDBjdHlIeUhiLU9EcDVFeTJKR01FQ2xTWTNlbUo1bHo2d1J2cThycEV3cFVtcUU?oc=5",
+   "published": "2026-12-30T15:59:30+00:00",
+   "summary": "T1 unveil STARBOUND collection with OHTNYC and tripleS as muses Sheep Esports",
+   "teams": [
+    "T1"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
   },
   {
    "game": "lol",
@@ -877,6 +954,22 @@
   },
   {
    "game": "cs2",
+   "source": "Inven Global",
+   "title": "Former ENCE Counter-Strike player Roope 'tomsku' Simpanen shot dead in Thailand at 32",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOckFjbjdjM0VFS2lIZF9ZbWNTd0VlTEdRU0VCU2ZrOVBlWWRYSDhzNFZNaW56WGh0MGo2Vl80VzlnbTdPOEFCYk1OT3F4OVVsV0JCVmtSYkdnbkVnZmlQa3ZpaG11VVNYbnphZU9iNUthUlFzMzhJLXBEdWlHWWNHN21tQWJlZ3BmeG43THJRa3RNYVZmSS02RG9WSl9WNmxJbHFmdkI1SnVHT01ybGlyWXNPTVRpdUY5UGRXelJUTDJ2ek5D?oc=5",
+   "published": "2026-12-29T08:00:00+00:00",
+   "summary": "Former ENCE Counter-Strike player Roope 'tomsku' Simpanen shot dead in Thailand at 32 Inven Global",
+   "teams": [
+    "ENCE"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
    "source": "Esports.net",
    "title": "Spirit, Aurora and The MongolZ decline PGL Łódź as FURIA and NAVI lead 14 invited teams",
    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZ2ZCYUdzMnBCS3FiaU5PMUVCOG1MNlJKRVYzM0hETnlrZTF5T2owTUVGejVHY1RBYWFRNTdLRHhUZlhsOTVTeEZkcXZkVllGVWt1TUU1X0p2WmFyZy1TRF9aajlmemZQWkxiZ0h2OUNVVm1YSDU0R1hvdXR3aGVLN1ZacHk0bHhrVDBWVGVLZWgtUldrNVJmU1hMUm8zdHlGRWFLOGhTMzYxU0g1ZWxVOENNUWN1TVBTU3p1MkxhOVk?oc=5",
@@ -1394,8 +1487,8 @@
    "published": "2026-12-27T18:38:29+00:00",
    "summary": "FUT Esports defeat Eternal Fire to win TESFED Turkish Cup 2026 Sheep Esports",
    "teams": [
-    "Eternal Fire",
-    "FUT Esports"
+    "FUT Esports",
+    "Eternal Fire"
    ],
    "players": [],
    "score": 0,
@@ -1659,8 +1752,8 @@
    "published": "2026-12-27T08:00:00+00:00",
    "summary": "FUT Esports Sweep Eternal Fire to Win TESFED Turkish Cup TechnoSports Media Group",
    "teams": [
-    "Eternal Fire",
-    "FUT Esports"
+    "FUT Esports",
+    "Eternal Fire"
    ],
    "players": [],
    "score": 0,
@@ -2594,8 +2687,8 @@
    "published": "2026-12-24T11:39:00+00:00",
    "summary": "Valorant: FUT Esports vs Eternal Fire (BO5) - TESFED Turkish Cup Playoffs Decrypt",
    "teams": [
-    "Eternal Fire",
-    "FUT Esports"
+    "FUT Esports",
+    "Eternal Fire"
    ],
    "players": [],
    "score": 0,
@@ -4730,17 +4823,17 @@
    "summary": "KRÜ 2027 roster: Darker, Shyy, benG, raised and David Pley.gg",
    "teams": [
     "KRÜ Esports",
-    "LOUD",
-    "FURIA"
+    "FURIA",
+    "LOUD"
    ],
    "players": [
     {
-     "name": "Darker",
-     "team": "LOUD"
-    },
-    {
      "name": "Shyy",
      "team": "FURIA"
+    },
+    {
+     "name": "Darker",
+     "team": "LOUD"
     }
    ],
    "score": 0,
@@ -4758,6 +4851,38 @@
    "teams": [
     "100 Thieves",
     "fnatic"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Dot Esports",
+   "title": "Sentinels begin VALORANT rebuild with two former XSET players",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNEFINGRMQVhJbFRsVEs3a3d3R2pCQVhQQk1JN2xsN056UHYzS0JLWDdPNE5UVlo5dWI2a1FCaHlQS0hiNzhHWjR5MUQwWE5lMU9hNzd1bTVoOHp0clNGQjMwN0lvckFMUVVsT2ZHLVlUTXMzTkNfVldYNmdCY2hMQlZrZGhvOHVvR0dBajBPTERaZzNDNjRqNnBvLXhrMVNCYlZPZG5B?oc=5",
+   "published": "2026-12-21T08:00:00+00:00",
+   "summary": "Sentinels begin VALORANT rebuild with two former XSET players Dot Esports",
+   "teams": [
+    "Sentinels"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "Insider Gaming",
+   "title": "100 Thieves Win the Sen City Classic 2026",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9rRDZyUGdHY2J0eG5sYUY0ZzNnOWNHYi1xazFzUkdiSUxoY2dyUmJJb3lIbFhFX1hkdkJ2bFFSalBzcjk3ZE95bElYTndIWUNsbU5saEZsb1F4b041M3plOE4xeGw0a2F1Ymx2Rjh4MUNNVjd2Ukwxcw?oc=5",
+   "published": "2026-12-21T08:00:00+00:00",
+   "summary": "100 Thieves Win the Sen City Classic 2026 Insider Gaming",
+   "teams": [
+    "100 Thieves"
    ],
    "players": [],
    "score": 0,
@@ -4800,38 +4925,6 @@
    "reasons": [
     "a new player joins; no record with the team yet"
    ]
-  },
-  {
-   "game": "valorant",
-   "source": "Dot Esports",
-   "title": "Sentinels begin VALORANT rebuild with two former XSET players",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNEFINGRMQVhJbFRsVEs3a3d3R2pCQVhQQk1JN2xsN056UHYzS0JLWDdPNE5UVlo5dWI2a1FCaHlQS0hiNzhHWjR5MUQwWE5lMU9hNzd1bTVoOHp0clNGQjMwN0lvckFMUVVsT2ZHLVlUTXMzTkNfVldYNmdCY2hMQlZrZGhvOHVvR0dBajBPTERaZzNDNjRqNnBvLXhrMVNCYlZPZG5B?oc=5",
-   "published": "2026-12-21T08:00:00+00:00",
-   "summary": "Sentinels begin VALORANT rebuild with two former XSET players Dot Esports",
-   "teams": [
-    "Sentinels"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Insider Gaming",
-   "title": "100 Thieves Win the Sen City Classic 2026",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9rRDZyUGdHY2J0eG5sYUY0ZzNnOWNHYi1xazFzUkdiSUxoY2dyUmJJb3lIbFhFX1hkdkJ2bFFSalBzcjk3ZE95bElYTndIWUNsbU5saEZsb1F4b041M3plOE4xeGw0a2F1Ymx2Rjh4MUNNVjd2Ukwxcw?oc=5",
-   "published": "2026-12-21T08:00:00+00:00",
-   "summary": "100 Thieves Win the Sen City Classic 2026 Insider Gaming",
-   "teams": [
-    "100 Thieves"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "valorant",
@@ -5835,26 +5928,6 @@
    "reasons": []
   },
   {
-   "game": "lol",
-   "source": "Dexerto",
-   "title": "League of Legends pro Rookie steps down from Invictus Gaming",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMzZpbThfX3RXSjNsU0Zjd05wM1VOenQtQ25pUkxTTnlBM0J2VUQzS0M0d1dCTkdvWjYwTHQ0Y0EtQTFVNXUzMFVrcXVWNkozSzFVRVVHdFhFMVViOXoyemltcHhXV2xzSVpuekIyTHpIUmxna1Z4VlctVS1SR3BuQ2VFTm56LXR1QnRYWjIyV1ljMHdzN0ZFSV9DblVXX1pDSU5nTWszSVV3RGloTGJR?oc=5",
-   "published": "2026-12-19T18:34:09+00:00",
-   "summary": "League of Legends pro Rookie steps down from Invictus Gaming Dexerto",
-   "teams": [
-    "Invictus Gaming"
-   ],
-   "players": [],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "departure"
-   ],
-   "reasons": [
-    "a player or coach leaves"
-   ]
-  },
-  {
    "game": "dota2",
    "source": "Dexerto",
    "title": "Evil Geniuses acquire League of Legends LCS spot from Echo Fox",
@@ -5872,6 +5945,26 @@
    ],
    "reasons": [
     "a new player joins; no record with the team yet"
+   ]
+  },
+  {
+   "game": "lol",
+   "source": "Dexerto",
+   "title": "League of Legends pro Rookie steps down from Invictus Gaming",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMzZpbThfX3RXSjNsU0Zjd05wM1VOenQtQ25pUkxTTnlBM0J2VUQzS0M0d1dCTkdvWjYwTHQ0Y0EtQTFVNXUzMFVrcXVWNkozSzFVRVVHdFhFMVViOXoyemltcHhXV2xzSVpuekIyTHpIUmxna1Z4VlctVS1SR3BuQ2VFTm56LXR1QnRYWjIyV1ljMHdzN0ZFSV9DblVXX1pDSU5nTWszSVV3RGloTGJR?oc=5",
+   "published": "2026-12-19T18:34:09+00:00",
+   "summary": "League of Legends pro Rookie steps down from Invictus Gaming Dexerto",
+   "teams": [
+    "Invictus Gaming"
+   ],
+   "players": [],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure"
+   ],
+   "reasons": [
+    "a player or coach leaves"
    ]
   },
   {
@@ -6648,6 +6741,22 @@
    "reasons": []
   },
   {
+   "game": "dota2",
+   "source": "Dexerto",
+   "title": "TI9: OG roster become first back-to-back Grand Finalists at The International",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWDJzLVQ1R21TVUdnVFBfOWxKQ1dqdGREZkhDV3dxMTZtS3RvTFV6dFFvVmxTZ0R6d041ZHA1LUNmSzU0YkNlMllLZGZoNC1hM3pfUzE4SHM3cFJaLWdNelZKWXhHemhmZmZlbTJncmdBUFU4ZUZBMEJ2UmdjM192eGVyYWNLbWxneFlOQ3ptYmxpNElBRjFKTVUya1lRV2xJSGJVSGRoRQ?oc=5",
+   "published": "2026-12-18T21:03:57+00:00",
+   "summary": "TI9: OG roster become first back-to-back Grand Finalists at The International Dexerto",
+   "teams": [
+    "OG"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "lol",
    "source": "Dexerto",
    "title": "New Fnatic logo leaked ahead of rebrand",
@@ -7232,6 +7341,22 @@
    "reasons": []
   },
   {
+   "game": "dota2",
+   "source": "Insider Gaming",
+   "title": "GG for OG: OG's CS Division Files for Bankruptcy",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1WckFJQjVGaDVwdy1JZDk1N2dZQ2tFajNTal9GU0w0VWF6ekVHNlRkY1JwRHZhWUdZMDgzdTlIRTRzUFBjdXlhOXpfXzZZRTZUMjVvV0M2QjZDTWR2WEJ2enBpN1V0M1doNkozV3d2aFI3UEpjSk84YTc5azVZU3c?oc=5",
+   "published": "2026-12-18T08:00:00+00:00",
+   "summary": "GG for OG: OG's CS Division Files for Bankruptcy Insider Gaming",
+   "teams": [
+    "OG"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "cs2",
    "source": "Dexerto",
    "title": "Twistzz departs FaZe Clan after historic year of competitive CS",
@@ -7256,38 +7381,6 @@
    "reasons": [
     "a player or coach leaves"
    ]
-  },
-  {
-   "game": "dota2",
-   "source": "Insider Gaming",
-   "title": "GG for OG: OG's CS Division Files for Bankruptcy",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1WckFJQjVGaDVwdy1JZDk1N2dZQ2tFajNTal9GU0w0VWF6ekVHNlRkY1JwRHZhWUdZMDgzdTlIRTRzUFBjdXlhOXpfXzZZRTZUMjVvV0M2QjZDTWR2WEJ2enBpN1V0M1doNkozV3d2aFI3UEpjSk84YTc5azVZU3c?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "GG for OG: OG's CS Division Files for Bankruptcy Insider Gaming",
-   "teams": [
-    "OG"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "dota2",
-   "source": "Dexerto",
-   "title": "TI9: OG roster become first back-to-back Grand Finalists at The International",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWDJzLVQ1R21TVUdnVFBfOWxKQ1dqdGREZkhDV3dxMTZtS3RvTFV6dFFvVmxTZ0R6d041ZHA1LUNmSzU0YkNlMllLZGZoNC1hM3pfUzE4SHM3cFJaLWdNelZKWXhHemhmZmZlbTJncmdBUFU4ZUZBMEJ2UmdjM192eGVyYWNLbWxneFlOQ3ptYmxpNElBRjFKTVUya1lRV2xJSGJVSGRoRQ?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "TI9: OG roster become first back-to-back Grand Finalists at The International Dexerto",
-   "teams": [
-    "OG"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "lol",
@@ -7888,108 +7981,25 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "The Loadout",
-   "title": "Fnatic Fan Investors Set to Lose £1.6M After Administration",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE91NzYzdHBFdlFOSDFjLUpUam05V3N5ZGJJV090S0pNN2ctOU9YWFQ0SmtvVkc5NXg5LWd1Zm0xdDFEOFFqR1VSYzVTZHFacjZpQXdyajlJSU53QkNsY0d1YllvbFBSUWNCaG1yV2V5b0tHbjFKUFE4?oc=5",
-   "published": "2026-12-17T11:50:49+00:00",
-   "summary": "Fnatic Fan Investors Set to Lose £1.6M After Administration The Loadout",
-   "teams": [
-    "Fnatic"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Tarzan officially joins JD Gaming for the 2027 LPL season",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOU1F1b0FfMnVIX25vaTBfSnpZTkotVU1iNlNpdndmeWhhU2EwLUpiS2hkaTR6cFJBLXNVX1dMWmF1dzhLYjZzQUdhYW9YV0tPWmtzWjFWWWNKYS15MkFIUC1jUGRpRUxfSnBQdUJEcDBIdU1UVFQxSkNwSTVGaDloYUNBeWNlNjBkTy1EUEtCdlZhcTJZcHdWTXhNX2VMOWNXM09z?oc=5",
-   "published": "2026-12-17T11:26:17+00:00",
-   "summary": "Tarzan officially joins JD Gaming for the 2027 LPL season Sheep Esports",
-   "teams": [
-    "JD Gaming"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "The EVPs and All-Stars of PGL Major Singapore 2026",
-   "link": "https://www.hltv.org/news/46252/the-evps-and-all-stars-of-pgl-major-singapore-2026",
-   "published": "2026-12-17T11:04:00+00:00",
-   "summary": "KSCERATO takes top spot in the final EVP list of the year.",
-   "teams": [
-    "FURIA"
-   ],
-   "players": [
-    {
-     "name": "KSCERATO",
-     "team": "FURIA"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Sheep Esports",
-   "title": "Creme signs for JD Gaming ahead of the 2027 LPL season",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPbUVHMEg1aDhidjlSb0t4LUs5dWFCWHdkMHFOQ0RqUk1uVXlvZTNLYnh0eG1Pb0l5YW1ncjdaRjM1akF3am42VVBTejdVUlRPcm1ZTnZ5WnNuWnZTYWRsYjB0b3E3cXVHaDNWeWVlT1RjUTMyaXJhcFpUUUtLRnZ6clVBRlU5b05SdFVhYUNhcWVDc0U0U09xWDRadDR1Yk0?oc=5",
-   "published": "2026-12-17T10:59:58+00:00",
-   "summary": "Creme signs for JD Gaming ahead of the 2027 LPL season Sheep Esports",
-   "teams": [
-    "JD Gaming",
-    "Top Esports"
-   ],
-   "players": [
-    {
-     "name": "Creme",
-     "team": "Top Esports"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet"
-   ]
-  },
-  {
-   "game": "valorant",
-   "source": "Happy Gamer",
-   "title": "Kachowwvl Returns to the VCT With Team Liquid",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5tNTQyVHhEN21ZS05LY0s1eUc4VWdXQzBuaHdYcDQwVWxWSkxqdkRVVm1nNXh0YnFYVzRLRDZyZExBOTlVT1VfR1IxeFRCR3RweWtWYU9Sa3p3WmlaTUVhR1RRQzZyQjJtUmM1RnUxNDBmUQ?oc=5",
-   "published": "2026-12-17T10:44:35+00:00",
-   "summary": "Kachowwvl Returns to the VCT With Team Liquid Happy Gamer",
-   "teams": [
-    "Team Liquid"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
+  "valorant": {
+   "KIWOOM DRX": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure"
+    ]
+   },
+   "PCIFIC Esports": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure"
+    ]
+   }
+  },
   "cs2": {
    "B8": {
     "score": -1,
@@ -8046,7 +8056,7 @@
    },
    "TYLOO": {
     "score": -1,
-    "items": 3,
+    "items": 2,
     "rules": [
      "benched"
     ]
@@ -8054,15 +8064,6 @@
   },
   "lol": {
    "Top Esports": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "departure"
-    ]
-   }
-  },
-  "valorant": {
-   "PCIFIC Esports": {
     "score": -1,
     "items": 1,
     "rules": [
