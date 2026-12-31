@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T17:28:32.066502+00:00",
+ "generated_at": "2026-12-31T23:51:32.360379+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,19 +61,19 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 51,
+   "items": 54,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 36,
+   "items": 35,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 27,
+   "items": 26,
    "error": null
   },
   {
@@ -97,13 +97,19 @@
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 43,
+   "items": 42,
    "error": null
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 38,
+   "items": 39,
+   "error": null
+  },
+  {
+   "game": "dota2",
+   "source": "Google News",
+   "items": 25,
    "error": null
   },
   {
@@ -111,15 +117,30 @@
    "source": "Google News",
    "items": 29,
    "error": null
-  },
-  {
-   "game": "dota2",
-   "source": "Google News",
-   "items": 28,
-   "error": null
   }
  ],
  "items": [
+  {
+   "game": "cs2",
+   "source": "VPEsports",
+   "title": "dem0n: CS2 Settings, Crosshair and Gear",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ZWktJcUo5WmNraG1DVzJ1ZWl3cWJ3YnAyUWozOUhvLTJ6SUFJT0pxU0xwUjVaeGFtN3hEMHhrR3JhUUVldllHSVoweEZZWlQ2NUE?oc=5",
+   "published": "2026-12-31T20:36:37+00:00",
+   "summary": "dem0n: CS2 Settings, Crosshair and Gear VPEsports",
+   "teams": [
+    "FUT ESPORTS"
+   ],
+   "players": [
+    {
+     "name": "dem0n",
+     "team": "FUT ESPORTS"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
   {
    "game": "lol",
    "source": "Inven Global",
@@ -216,6 +237,27 @@
   },
   {
    "game": "cs2",
+   "source": "VPEsports",
+   "title": "MATYS (Matúš Šimko): CS2 Settings, Crosshair and Stats",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13QjBmbVQtTkdtX2h1SnQwWlctLU9aMnlYYmNtVzFJOVJYR0MzYW4zeU1IX2JodmM5NlNUY0xob09RbzdHdWJMazBmcE5XeDFWS0E?oc=5",
+   "published": "2026-12-31T15:39:01+00:00",
+   "summary": "MATYS (Matúš Šimko): CS2 Settings, Crosshair and Stats VPEsports",
+   "teams": [
+    "G2"
+   ],
+   "players": [
+    {
+     "name": "MATYS",
+     "team": "G2"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
    "source": "HLTV",
    "title": "MIBR bid farewell to insani",
    "link": "https://www.hltv.org/news/46337/mibr-bid-farewell-to-insani",
@@ -295,6 +337,28 @@
   },
   {
    "game": "cs2",
+   "source": "Esports News UK",
+   "title": "REZ leaves GamerLegion after nearly two years, with Luminosity reportedly next",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNd1BBX0N5NkVRR1lKeUtWQmpBakZuOWVYSkx2UGsxRkpLRFRsSFBJdEJqbk85R1ozWng1MjBGdXY2cmgyN3VZWDlkd2FnbkxpQnllNFVsbFd2SkxlUVJ1dE5kb3I4YXNUZVhoeDBIV1Fqa3c3NGVzbnlkZkRTMzNiLUhR?oc=5",
+   "published": "2026-12-31T13:45:37+00:00",
+   "summary": "REZ leaves GamerLegion after nearly two years, with Luminosity reportedly next Esports News UK",
+   "teams": [
+    "GamerLegion",
+    "Luminosity"
+   ],
+   "players": [
+    {
+     "name": "REZ",
+     "team": "GamerLegion"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
    "source": "HLTV",
    "title": "Lynn Vision cease operations",
    "link": "https://www.hltv.org/news/46336/lynn-vision-cease-operations",
@@ -333,28 +397,6 @@
    "reasons": [
     "a player or coach leaves"
    ]
-  },
-  {
-   "game": "cs2",
-   "source": "Esports News UK",
-   "title": "REZ leaves GamerLegion after nearly two years, with Luminosity reportedly next",
-   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNd1BBX0N5NkVRR1lKeUtWQmpBakZuOWVYSkx2UGsxRkpLRFRsSFBJdEJqbk85R1ozWng1MjBGdXY2cmgyN3VZWDlkd2FnbkxpQnllNFVsbFd2SkxlUVJ1dE5kb3I4YXNUZVhoeDBIV1Fqa3c3NGVzbnlkZkRTMzNiLUhR?oc=5",
-   "published": "2026-12-31T12:36:25+00:00",
-   "summary": "REZ leaves GamerLegion after nearly two years, with Luminosity reportedly next Esports News UK",
-   "teams": [
-    "GamerLegion",
-    "Luminosity"
-   ],
-   "players": [
-    {
-     "name": "REZ",
-     "team": "GamerLegion"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   },
   {
    "game": "dota2",
@@ -450,13 +492,13 @@
   {
    "game": "lol",
    "source": "Sheep Esports",
-   "title": "Team Heretics vs Shifters | LEC 2027 Winter Week 1 | 18 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9UemlDTHZleFlHS3lFc3Y1TWhMTS1ZcmdOcUZHV3c2elI0SXpkUGlYUW9uM0I2Vmc5RlN2ZC05X0t1UUk0bFV3bHRsY19pWnZWNnBNR2JFd1Q3M0Q5VHNjbjlzOGVYeEFFUXQ1UHhkUXFiR1U?oc=5",
-   "published": "2026-12-31T07:44:06+00:00",
-   "summary": "Team Heretics vs Shifters | LEC 2027 Winter Week 1 | 18 January 2027 Sheep Esports",
+   "title": "Team Vitality vs GIANTX | LEC 2027 Winter Week 1 | 15 January 2027",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBYckZFSS0yejQ2WDZQSXNOTHVjLWVZVXo3QTFyUmt3c0lQZFdzbnZSQ3VGOW1fLXBuWmFrc2FvM2VCZnZ1dG4xcHQxSjNHMGxxQ0ZtY01xTVZBN2NtS0l5Mk5tWFBxZzBzdFhubDA2V1k?oc=5",
+   "published": "2026-12-31T08:36:15+00:00",
+   "summary": "Team Vitality vs GIANTX | LEC 2027 Winter Week 1 | 15 January 2027 Sheep Esports",
    "teams": [
-    "Team Heretics",
-    "Shifters"
+    "Team Vitality",
+    "GIANTX"
    ],
    "players": [],
    "score": 0,
@@ -467,13 +509,13 @@
   {
    "game": "lol",
    "source": "Sheep Esports",
-   "title": "Team Vitality vs GIANTX | LEC 2027 Winter Week 1 | 15 January 2027",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5RTmw4MEc4Z0w3TEpkX2lrdDlmYlVfNDRjYjdSbVFTN3plMXZlMl9Eenh0SkwzWTNWdWE1TEJhUWxlcHNJdDlYWUZkbkY0TzNjVGMwNWVQNDZaQ1pPMkxHR09wQWdFVllheldMQnJwbG1KUQ?oc=5",
-   "published": "2026-12-31T07:43:58+00:00",
-   "summary": "Team Vitality vs GIANTX | LEC 2027 Winter Week 1 | 15 January 2027 Sheep Esports",
+   "title": "Team Heretics vs Shifters | LEC 2027 Winter Week 1 | 18 January 2027",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9UemlDTHZleFlHS3lFc3Y1TWhMTS1ZcmdOcUZHV3c2elI0SXpkUGlYUW9uM0I2Vmc5RlN2ZC05X0t1UUk0bFV3bHRsY19pWnZWNnBNR2JFd1Q3M0Q5VHNjbjlzOGVYeEFFUXQ1UHhkUXFiR1U?oc=5",
+   "published": "2026-12-31T07:44:06+00:00",
+   "summary": "Team Heretics vs Shifters | LEC 2027 Winter Week 1 | 18 January 2027 Sheep Esports",
    "teams": [
-    "Team Vitality",
-    "GIANTX"
+    "Team Heretics",
+    "Shifters"
    ],
    "players": [],
    "score": 0,
@@ -1475,6 +1517,26 @@
    "reasons": []
   },
   {
+   "game": "lol",
+   "source": "Dexerto",
+   "title": "League of Legends pro Rookie steps down from Invictus Gaming",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMzZpbThfX3RXSjNsU0Zjd05wM1VOenQtQ25pUkxTTnlBM0J2VUQzS0M0d1dCTkdvWjYwTHQ0Y0EtQTFVNXUzMFVrcXVWNkozSzFVRVVHdFhFMVViOXoyemltcHhXV2xzSVpuekIyTHpIUmxna1Z4VlctVS1SR3BuQ2VFTm56LXR1QnRYWjIyV1ljMHdzN0ZFSV9DblVXX1pDSU5nTWszSVV3RGloTGJR?oc=5",
+   "published": "2026-12-28T23:54:00+00:00",
+   "summary": "League of Legends pro Rookie steps down from Invictus Gaming Dexerto",
+   "teams": [
+    "Invictus Gaming"
+   ],
+   "players": [],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure"
+   ],
+   "reasons": [
+    "a player or coach leaves"
+   ]
+  },
+  {
    "game": "cs2",
    "source": "se7en.ws",
    "title": "Former ENCE Counter-Strike Player Dies on Christmas",
@@ -2348,6 +2410,23 @@
    ]
   },
   {
+   "game": "dota2",
+   "source": "Robinhood",
+   "title": "December 27, 2026: Team Synapse vs. potn9ki: Map 2 Winner Esports Prediction Market",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNak1reHg2UjFFNzdGM2dYb25BSFQ4VUNSOVE4VWlNRW10M3lMakVLNUl0bDM1dTA2ajliSDQ3bk1nOTJTTE5QQXRlY21CRGxJNktJNk05Qk55ZFNkVXlpckRIWWRsZHBXUVlZLUx1UFlnU19Ub1Y1YmV5U1NTQmo0R3JUclVlamItU1gyZ3BxU2FwR251NmtmQWdnUHUtS2xVU0tZUTlQWDdCLUUzYVpxTA?oc=5",
+   "published": "2026-12-26T19:42:56+00:00",
+   "summary": "December 27, 2026: Team Synapse vs. potn9ki: Map 2 Winner Esports Prediction Market Robinhood",
+   "teams": [
+    "Team Synapse",
+    "potn9ki"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "cs2",
    "source": "Skin.Club Community",
    "title": "The Shameful End of OG in Counter-Strike",
@@ -2570,6 +2649,26 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "TomorrowLAN CS",
+   "title": "Team Spirit part ways with zont1x after one year back in starting lineup",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ucVFMQU0wZUdEamRWTXFPUllaMWRIWFFKUHBjYXlWLWFwZ3RQa1QyZUtKNGdBNG9Kd1FMQXkwUmdSN2FSZFVCTmk0WmxWbW9QOHl6ZTZSRWUzcmhsRkstZDVJNnJic0xQN2Nv?oc=5",
+   "published": "2026-12-26T08:00:00+00:00",
+   "summary": "Team Spirit part ways with zont1x after one year back in starting lineup TomorrowLAN CS",
+   "teams": [
+    "Spirit"
+   ],
+   "players": [],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure"
+   ],
+   "reasons": [
+    "a player or coach leaves"
+   ]
   },
   {
    "game": "cs2",
@@ -6179,6 +6278,22 @@
    "reasons": []
   },
   {
+   "game": "valorant",
+   "source": "Howl.Link",
+   "title": "Nongshim RedForce (Valorant) - Roster & Stats",
+   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE93TkxpdlZ2LWkwd3oxY3NkdDRvaG9ZdkxwZlNKYTRmNGU5UV8wS2VlRTEyOU4yY3pWRDNF?oc=5",
+   "published": "2026-12-20T08:00:00+00:00",
+   "summary": "Nongshim RedForce (Valorant) - Roster & Stats Howl.Link",
+   "teams": [
+    "Nongshim RedForce"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
    "game": "cs2",
    "source": "懂球帝",
    "title": "Sashi sells Vietnam's Anlelele in record deal, leaving CS2 roster with zero players",
@@ -6431,26 +6546,6 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Dexerto",
-   "title": "League of Legends pro Rookie steps down from Invictus Gaming",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMzZpbThfX3RXSjNsU0Zjd05wM1VOenQtQ25pUkxTTnlBM0J2VUQzS0M0d1dCTkdvWjYwTHQ0Y0EtQTFVNXUzMFVrcXVWNkozSzFVRVVHdFhFMVViOXoyemltcHhXV2xzSVpuekIyTHpIUmxna1Z4VlctVS1SR3BuQ2VFTm56LXR1QnRYWjIyV1ljMHdzN0ZFSV9DblVXX1pDSU5nTWszSVV3RGloTGJR?oc=5",
-   "published": "2026-12-19T18:34:09+00:00",
-   "summary": "League of Legends pro Rookie steps down from Invictus Gaming Dexerto",
-   "teams": [
-    "Invictus Gaming"
-   ],
-   "players": [],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "departure"
-   ],
-   "reasons": [
-    "a player or coach leaves"
-   ]
   },
   {
    "game": "dota2",
@@ -6929,6 +7024,26 @@
   },
   {
    "game": "cs2",
+   "source": "Skin.Club Community",
+   "title": "Wildcard bench CS2 roster to renegotiate contracts",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQ2kxNFZ2bjhXMW1vSjJjRG92VjB0SkNWNHBYbnVzWXFzUVJORENMQjVqWkZCSGhoU296bXBNTGlkdzc1ZTRQSmVrenl2T0UybGVXcGRncHJ3NWExOG5LYUVzMjdnOGMzQk9ISWxZdFM3WHdpeVpwanRROEFZUFhqUjlscERqZ01kU3VYLTFHOA?oc=5",
+   "published": "2026-12-19T08:00:00+00:00",
+   "summary": "Wildcard bench CS2 roster to renegotiate contracts Skin.Club Community",
+   "teams": [
+    "Wildcard"
+   ],
+   "players": [],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "benched"
+   ],
+   "reasons": [
+    "a regular is out of the lineup"
+   ]
+  },
+  {
+   "game": "cs2",
    "source": "escorenews.com",
    "title": "CS2 Rostermania 2026: All player transfer leaks, rumors, and official roster changes after Singapore Major",
    "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQbW9SUXhzU3NlMm4zS24zb2xBeFhTVkl2RG9qZHNTUHhjTkg0RTZEbDBabTlqVlZPQUJGc3VQOUx6WmUwQ2FBaDZKTTFRVmp2MjVZaGJ0UXlUX1Mwa3RHMDBmQVR6RlFNODVrbFJlR19QakN6cmVnYTJoRnpaVENyYzJobDdtSkJ5SzFTcm1TdFRjbXNNdjAtVUFtWDlPZWVMOEFlRHdhcHNLX0dIc3hMaWRTLWJzbmZMSkg5WnRsUnYwU3ByWVo5aF9ybk00UVc1RzdWTjVmQnd3Z1Mya3lfel9n?oc=5",
@@ -6947,26 +7062,6 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "Skin.Club Community",
-   "title": "Wildcard bench CS2 roster to renegotiate contracts",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQ2kxNFZ2bjhXMW1vSjJjRG92VjB0SkNWNHBYbnVzWXFzUVJORENMQjVqWkZCSGhoU296bXBNTGlkdzc1ZTRQSmVrenl2T0UybGVXcGRncHJ3NWExOG5LYUVzMjdnOGMzQk9ISWxZdFM3WHdpeVpwanRROEFZUFhqUjlscERqZ01kU3VYLTFHOA?oc=5",
-   "published": "2026-12-19T08:00:00+00:00",
-   "summary": "Wildcard bench CS2 roster to renegotiate contracts Skin.Club Community",
-   "teams": [
-    "Wildcard"
-   ],
-   "players": [],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "benched"
-   ],
-   "reasons": [
-    "a regular is out of the lineup"
-   ]
   },
   {
    "game": "lol",
@@ -7828,106 +7923,6 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "dota2",
-   "source": "Insider Gaming",
-   "title": "GG for OG: OG's CS Division Files for Bankruptcy",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1WckFJQjVGaDVwdy1JZDk1N2dZQ2tFajNTal9GU0w0VWF6ekVHNlRkY1JwRHZhWUdZMDgzdTlIRTRzUFBjdXlhOXpfXzZZRTZUMjVvV0M2QjZDTWR2WEJ2enBpN1V0M1doNkozV3d2aFI3UEpjSk84YTc5azVZU3c?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "GG for OG: OG's CS Division Files for Bankruptcy Insider Gaming",
-   "teams": [
-    "OG"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "dota2",
-   "source": "Dexerto",
-   "title": "TI9: OG roster become first back-to-back Grand Finalists at The International",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWDJzLVQ1R21TVUdnVFBfOWxKQ1dqdGREZkhDV3dxMTZtS3RvTFV6dFFvVmxTZ0R6d041ZHA1LUNmSzU0YkNlMllLZGZoNC1hM3pfUzE4SHM3cFJaLWdNelZKWXhHemhmZmZlbTJncmdBUFU4ZUZBMEJ2UmdjM192eGVyYWNLbWxneFlOQ3ptYmxpNElBRjFKTVUya1lRV2xJSGJVSGRoRQ?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "TI9: OG roster become first back-to-back Grand Finalists at The International Dexerto",
-   "teams": [
-    "OG"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "Dexerto",
-   "title": "Twistzz departs FaZe Clan after historic year of competitive CS",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS2xwWHpQZUpfTnNtZXctRUdkeVpjdlR3VnJ4eGRHMnZWWFJua2I0NjlTODRoUUIxNW9malZDUnRQbVl1a2dPb1R6a2I4aXJCUEZObWtsalNPWmFqcERWaVpuZlpuaXBac18tdVNSWTRLeUZ4X2RwZXF0bjYtdTYtcTBpelN4N2RtaW9CT1AybVJQU0o4REsxeFpoM3ZrMloxME1JYVMxNG9JYkIzVGpjZmEwTQ?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "Twistzz departs FaZe Clan after historic year of competitive CS Dexerto",
-   "teams": [
-    "FaZe",
-    "FaZe Clan"
-   ],
-   "players": [
-    {
-     "name": "Twistzz",
-     "team": "FaZe"
-    }
-   ],
-   "score": -1,
-   "grade": "negative",
-   "rules": [
-    "departure"
-   ],
-   "reasons": [
-    "a player or coach leaves"
-   ]
-  },
-  {
-   "game": "lol",
-   "source": "Esports.net",
-   "title": "Chovy wins first LCK Player of the Year as Gen.G takes four of five positional awards",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQmYybkZlU0FKLXNxRzhYUU1jZjdYbzV1ZUVGdHEwVEE3eHBNeFVlTVJjS0ItZzNzSm56WTB0SnRtZS11TFlLSmFSVXY1ZEFfM3pIWFltRnNWcVJLY0d5azRmTDlyZXlPZ0ZJVFAzREhWck9UY1VuUE5GMGQzMFptOWFHOEtaZkhWcUN0WjBHMW94S1F1dERzT3EyMktBZHZBUnFpVUpPN3I4dzJaUjROUjNfZDlnMUZlOWEyN0E0OA?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "Chovy wins first LCK Player of the Year as Gen.G takes four of five positional awards Esports.net",
-   "teams": [
-    "Gen.G"
-   ],
-   "players": [
-    {
-     "name": "Chovy",
-     "team": "Gen.G"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Dexerto",
-   "title": "100 Thieves complete Valorant roster with Asuna & Diceyzx",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWEVHVzJvUlhMdVVnbmJKZUJMZDY2NVBlYzhSS2Y0bUVHVHNnS2x4QkVCQks3ZGIwbkpIWHdRdmhMWXBZOC0yMWxLQ0RPSVBkNXExYUp4SUplcTdlS2gtQ3J2TDlaaUdnenJCYTdtUk5rcmMzOWJQbzZOVWFoQzhQdWFZNjgydnBsZUFCUUtjTVIwY05aMXN4YU9sOWlZUQ?oc=5",
-   "published": "2026-12-18T08:00:00+00:00",
-   "summary": "100 Thieves complete Valorant roster with Asuna & Diceyzx Dexerto",
-   "teams": [
-    "100 Thieves"
-   ],
-   "players": [
-    {
-     "name": "Asuna",
-     "team": "100 Thieves"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
@@ -8008,7 +8003,7 @@
    },
    "Spirit": {
     "score": -4,
-    "items": 6,
+    "items": 7,
     "rules": [
      "benched",
      "signing",
@@ -8018,6 +8013,13 @@
    }
   },
   "lol": {
+   "Invictus Gaming": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure"
+    ]
+   },
    "Top Esports": {
     "score": -1,
     "items": 1,
