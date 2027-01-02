@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T00:03:10.954101+00:00",
+ "generated_at": "2027-01-02T07:00:04.126726+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,13 +61,13 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 54,
+   "items": 58,
    "error": null
   },
   {
    "game": "lol",
    "source": "Google News",
-   "items": 38,
+   "items": 40,
    "error": null
   },
   {
@@ -85,7 +85,7 @@
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 35,
+   "items": 34,
    "error": null
   },
   {
@@ -97,13 +97,13 @@
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 39,
-   "error": null
+   "items": 0,
+   "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=%22Counter-S"
   },
   {
    "game": "cs2",
    "source": "Google News",
-   "items": 36,
+   "items": 38,
    "error": null
   },
   {
@@ -115,7 +115,7 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 28,
+   "items": 27,
    "error": null
   }
  ],
@@ -182,8 +182,8 @@
    "published": "2027-01-01T16:34:39+00:00",
    "summary": "Gentle Mates and Fnatic played the longest series in VCT history in 2026 Sheep Esports",
    "teams": [
-    "Gentle Mates",
-    "FNATIC"
+    "FNATIC",
+    "Gentle Mates"
    ],
    "players": [],
    "score": 0,
@@ -872,6 +872,23 @@
    "teams": [
     "Team Vitality",
     "Natus Vincere"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "Movistar KOI vs G2 Esports | LEC 2027 Winter Week 4 | 7 February 2027",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ZNGNlY0g5b0d3MjFNSFpmdEY4cHl1WWVkVHNjUEN2ZlhxRHFKc2QxYWNSSFB6LWs1XzZnVWpXelVRb0VRWVQxZzdmZHdOZVRORDYxM2pKSWYyOWxmUzZBZmJ6b09RMzBjYy03V0JtZzZBQk0?oc=5",
+   "published": "2026-12-31T08:23:03+00:00",
+   "summary": "Movistar KOI vs G2 Esports | LEC 2027 Winter Week 4 | 7 February 2027 Sheep Esports",
+   "teams": [
+    "Movistar KOI",
+    "G2 Esports"
    ],
    "players": [],
    "score": 0,
@@ -2971,7 +2988,7 @@
    "reasons": []
   },
   {
-   "game": "cs2",
+   "game": "dota2",
    "source": "Skin.Club Community",
    "title": "The Shameful End of OG in Counter-Strike",
    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOdUJWbzVNSUMyTW12eVJCQ0lKdUxjWFdEd05wZTVwUHl2MjVwSzhIRkM4dUxCM0hGT2Z2eGROdWc1OFZoV1ZuUzRUQjQ2NVZGZVE3TDlBVnBIUy1Ic0tzajBVTV9oaWFnRGwwUmpURUhPMFlwUFRVZ05DT2RvMXI3QmN3?oc=5",
@@ -3730,29 +3747,6 @@
   },
   {
    "game": "cs2",
-   "source": "escorenews.com",
-   "title": "Are FaZe Clan buying kyousuke and s1mple? Is that true and what are sources of rumors",
-   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRTRxRS1ESGxuanVJdTNoQzlpZnM5QnJWZk95a1pqR3FVYmxOeHJxS0QzTVBpcnljY2ZTdFRFV3lKOFRZYnpfd25JaGhqUnJKbmxMVEhRVHExcnZzdWRKQ05USktyUmFjUGpBZXpLVjBmdVpwWnVHdDZFTllYZW9zSlNFV3k0b1ZUMC1iMWJnNW1uN1VHckR4cUVoMGI4NUFyU2lQTkdvTFdfWGhTcnJFY3lRZ1BvdnFyM2ZpcUtXYzFabGZjWTI4Qg?oc=5",
-   "published": "2026-12-24T14:23:00+00:00",
-   "summary": "Are FaZe Clan buying kyousuke and s1mple? Is that true and what are sources of rumors escorenews.com",
-   "teams": [
-    "FaZe",
-    "FaZe Clan",
-    "Falcons"
-   ],
-   "players": [
-    {
-     "name": "kyousuke",
-     "team": "Falcons"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "cs2",
    "source": "TalkEsport",
    "title": "Did Karrigan Betray Frozen and Twistzz During His Move to Falcons?",
    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbGwyMDVPRTU4QTZXSWl0bXVpXzFHWXRUZUp1RFl6SExySUl4UEV4SjR4dXR3bTJuQUJ0OGlCbGZrVXhobVFocXlsVE5UaHd2RWpzR01EWW00OVFjd1dSTXdXSVpLS1VXY3pnMEJRQVJldmFxSWlKQW1ORVRwV2Z5Rw?oc=5",
@@ -3978,6 +3972,29 @@
     {
      "name": "Saksa",
      "team": "Team Yandex"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "cs2",
+   "source": "escorenews.com",
+   "title": "Are FaZe Clan buying kyousuke and s1mple? Is that true and what are sources of rumors",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRTRxRS1ESGxuanVJdTNoQzlpZnM5QnJWZk95a1pqR3FVYmxOeHJxS0QzTVBpcnljY2ZTdFRFV3lKOFRZYnpfd25JaGhqUnJKbmxMVEhRVHExcnZzdWRKQ05USktyUmFjUGpBZXpLVjBmdVpwWnVHdDZFTllYZW9zSlNFV3k0b1ZUMC1iMWJnNW1uN1VHckR4cUVoMGI4NUFyU2lQTkdvTFdfWGhTcnJFY3lRZ1BvdnFyM2ZpcUtXYzFabGZjWTI4Qg?oc=5",
+   "published": "2026-12-24T08:00:00+00:00",
+   "summary": "Are FaZe Clan buying kyousuke and s1mple? Is that true and what are sources of rumors escorenews.com",
+   "teams": [
+    "FaZe",
+    "FaZe Clan",
+    "Falcons"
+   ],
+   "players": [
+    {
+     "name": "kyousuke",
+     "team": "Falcons"
     }
    ],
    "score": 0,
@@ -5228,17 +5245,17 @@
    "published": "2026-12-22T08:00:00+00:00",
    "summary": "VCT CN Night 2026: slowly, zhe and Splash headline year-end awards VALO2ASIA",
    "teams": [
-    "TYLOO",
-    "JD Gaming"
+    "JD Gaming",
+    "TYLOO"
    ],
    "players": [
     {
-     "name": "slowly",
-     "team": "TYLOO"
-    },
-    {
      "name": "zhe",
      "team": "JD Gaming"
+    },
+    {
+     "name": "slowly",
+     "team": "TYLOO"
     }
    ],
    "score": 0,
@@ -5937,17 +5954,17 @@
    "summary": "KRÜ 2027 roster: Darker, Shyy, benG, raised and David Pley.gg",
    "teams": [
     "KRÜ Esports",
-    "FURIA",
-    "LOUD"
+    "LOUD",
+    "FURIA"
    ],
    "players": [
     {
-     "name": "Shyy",
-     "team": "FURIA"
-    },
-    {
      "name": "Darker",
      "team": "LOUD"
+    },
+    {
+     "name": "Shyy",
+     "team": "FURIA"
     }
    ],
    "score": 0,
@@ -6794,8 +6811,8 @@
    "published": "2026-12-20T08:10:41+00:00",
    "summary": "100 Thieves rout hosts Sentinels to go unbeaten at SEN City Classic Pley.gg",
    "teams": [
-    "100 Thieves",
-    "Sentinels"
+    "Sentinels",
+    "100 Thieves"
    ],
    "players": [],
    "score": 0,
@@ -6820,23 +6837,6 @@
    "reasons": []
   },
   {
-   "game": "valorant",
-   "source": "EGamersWorld",
-   "title": "Gentle Mates Crowned Project Blender 2026 Champions After 3–1 Victory Over Eintracht Frankfurt",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeExEUy1ia0E1eFRXTFFDWl9DQzZJaFl6SWdKQlpxTEtDX1pFX0JVaEtPcnBWOUhFU1VKYkxRbDFuZ3ZhUVVMZmFURnpFZjJMMWNGWXRUNnBBbzRiYU81ZVpWLUg1cWxRT1dTMEs2STM4ODdkZ2JlV3dEdHQzM0hQNUpUd25OMUx1VUZ4OGFkMWlDM2E5OXE3RVdLeGpfUmVPdkJMMUU0bXQ?oc=5",
-   "published": "2026-12-20T08:00:00+00:00",
-   "summary": "Gentle Mates Crowned Project Blender 2026 Champions After 3–1 Victory Over Eintracht Frankfurt EGamersWorld",
-   "teams": [
-    "Gentle Mates",
-    "Eintracht Frankfurt"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
    "game": "cs2",
    "source": "懂球帝",
    "title": "Sashi sells Vietnam's Anlelele in record deal, leaving CS2 roster with zero players",
@@ -6853,6 +6853,23 @@
      "team": "Astralis"
     }
    ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "valorant",
+   "source": "EGamersWorld",
+   "title": "Gentle Mates Crowned Project Blender 2026 Champions After 3–1 Victory Over Eintracht Frankfurt",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeExEUy1ia0E1eFRXTFFDWl9DQzZJaFl6SWdKQlpxTEtDX1pFX0JVaEtPcnBWOUhFU1VKYkxRbDFuZ3ZhUVVMZmFURnpFZjJMMWNGWXRUNnBBbzRiYU81ZVpWLUg1cWxRT1dTMEs2STM4ODdkZ2JlV3dEdHQzM0hQNUpUd25OMUx1VUZ4OGFkMWlDM2E5OXE3RVdLeGpfUmVPdkJMMUU0bXQ?oc=5",
+   "published": "2026-12-20T08:00:00+00:00",
+   "summary": "Gentle Mates Crowned Project Blender 2026 Champions After 3–1 Victory Over Eintracht Frankfurt EGamersWorld",
+   "teams": [
+    "Gentle Mates",
+    "Eintracht Frankfurt"
+   ],
+   "players": [],
    "score": 0,
    "grade": "neutral",
    "rules": [],
@@ -7877,27 +7894,6 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "cs2",
-   "source": "HLTV",
-   "title": "Sources: NAVI in talks over Twistzz transfer",
-   "link": "https://www.hltv.org/news/46283/sources-navi-in-talks-over-twistzz-transfer",
-   "published": "2026-12-18T21:27:00+00:00",
-   "summary": "The Canadian player's second FaZe stint could be coming to an end.",
-   "teams": [
-    "FaZe"
-   ],
-   "players": [
-    {
-     "name": "Twistzz",
-     "team": "FaZe"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
@@ -7962,7 +7958,7 @@
    },
    "Spirit": {
     "score": -4,
-    "items": 6,
+    "items": 4,
     "rules": [
      "benched",
      "signing",
