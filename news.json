@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T17:40:34.725025+00:00",
+ "generated_at": "2027-01-02T00:03:10.954101+00:00",
  "rules": [
   {
    "name": "stand-in",
@@ -61,7 +61,7 @@
   {
    "game": "lol",
    "source": "Google News",
-   "items": 56,
+   "items": 54,
    "error": null
   },
   {
@@ -79,13 +79,13 @@
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 53,
+   "items": 54,
    "error": null
   },
   {
    "game": "valorant",
    "source": "Google News",
-   "items": 36,
+   "items": 35,
    "error": null
   },
   {
@@ -109,7 +109,7 @@
   {
    "game": "dota2",
    "source": "Google News",
-   "items": 26,
+   "items": 27,
    "error": null
   },
   {
@@ -120,6 +120,44 @@
   }
  ],
  "items": [
+  {
+   "game": "cs2",
+   "source": "HLTV",
+   "title": "splawik departs Wildcard",
+   "link": "https://www.hltv.org/news/46342/splawik-departs-wildcard",
+   "published": "2027-01-01T21:04:00+00:00",
+   "summary": "Wildcard's coach enters free agency amidst uncertainty regarding the roster's future.",
+   "teams": [
+    "Wildcard"
+   ],
+   "players": [],
+   "score": -1,
+   "grade": "negative",
+   "rules": [
+    "departure",
+    "coach"
+   ],
+   "reasons": [
+    "a player or coach leaves",
+    "a coaching change"
+   ]
+  },
+  {
+   "game": "valorant",
+   "source": "Sheep Esports",
+   "title": "Paper Rex played the most maps in VCT 2026 season",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRThDenFybVJTTWR6a2pEUFBaanJFRDc1YU94VzdEYzJVZmFwRkU1YW9SS1RtNFcxWk9vcGhZU09iNmhia0ZLbFdEV29WUEZCbTh3TzhFMmt3VFlneFkyRjBKQWdiYmVncmpQYzNaR1c2RW9DZ0FwLTJMNFVaZzAyNXpuWUZyb2Zuc1lEQV9tZw?oc=5",
+   "published": "2027-01-01T18:35:52+00:00",
+   "summary": "Paper Rex played the most maps in VCT 2026 season Sheep Esports",
+   "teams": [
+    "Paper Rex"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
   {
    "game": "cs2",
    "source": "TalkEsport",
@@ -319,7 +357,7 @@
    "source": "VPEsports",
    "title": "Aurora: CS2 Roster, Matches and Titles",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE01XzVINGJQN2htUHpvcjBMUlhCZXZySmpfNVJCOXVhNXI1Z3M4MTJQM044VnZWcllFdW5weE4wOTEtbGJoeFlCXzh0NHlhWUxW?oc=5",
-   "published": "2027-01-01T10:34:53+00:00",
+   "published": "2027-01-01T10:34:54+00:00",
    "summary": "Aurora: CS2 Roster, Matches and Titles VPEsports",
    "teams": [
     "Aurora"
@@ -755,7 +793,7 @@
    "source": "VALO2ASIA",
    "title": "Dplus KIA's VALORANT players face uncertainty as LCK takes over slot sale",
    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc2dVMGV2MW05VFQ1ZW02RE1lMTlkeVZBOExMcVQ4QW83bjRlWDhKNXZWU2lsUDM4c09SemU2Ymg3Y3FNeXJnRlpoNUk3MlZ4T002NFFHVHFWT29ZbnlsYktyaTNMMkJwanEtTFVsM2xvQ0xDLTlSdUdCcGxfbDI1d3czcFJwWkNQWjFSQTFESTJILTRLTU1mWl9KNl9vZkZGLUE?oc=5",
-   "published": "2026-12-31T10:35:49+00:00",
+   "published": "2026-12-31T10:36:12+00:00",
    "summary": "Dplus KIA's VALORANT players face uncertainty as LCK takes over slot sale VALO2ASIA",
    "teams": [
     "Dplus KIA"
@@ -1693,6 +1731,26 @@
    "reasons": []
   },
   {
+   "game": "dota2",
+   "source": "Hawk Live",
+   "title": "OG's Dota 2 Evolution: Unveiling the New Generation and Exciting Changes",
+   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5wM2F2ZlZRaXpxQWRpR1VRdE5KSnNsd292c0tuN2djYzdsOWVlZWpVWE5DeXZlOVoyYWhRMWNUUWhJRHRoY2JrMg?oc=5",
+   "published": "2026-12-29T11:27:36+00:00",
+   "summary": "OG's Dota 2 Evolution: Unveiling the New Generation and Exciting Changes Hawk Live",
+   "teams": [
+    "OG"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet"
+   ]
+  },
+  {
    "game": "cs2",
    "source": "Esports News UK",
    "title": "Spirit, Aurora and The MongolZ missing as PGL names 14 teams for Łódź CS2 event",
@@ -2389,6 +2447,22 @@
   {
    "game": "dota2",
    "source": "Robinhood",
+   "title": "December 28, 2026: Troll Division vs. V: Map 2 Winner Esports Prediction Market",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQN3BZT1Z1WDlKb1JRRG5jWmF1WVlWOThQVTVnMWR0RFdzNVMwTzdEUWc0aTExQjA2bjRjZDl2ai1fOGVNSmhGVFdBVzNNMGVaNjZPMlEyWnk3dkZ5ZVg2UVE4VW5rT2czT2lwV2U0VHB6dFAzY3gycGpYdC1uRkIyemVMZWE4LUNsY3Y0cVFPeDNtWWN6aHgzclhRNUJwclctOUJFQ0dwQ21Fdzg?oc=5",
+   "published": "2026-12-27T21:36:43+00:00",
+   "summary": "December 28, 2026: Troll Division vs. V: Map 2 Winner Esports Prediction Market Robinhood",
+   "teams": [
+    "V"
+   ],
+   "players": [],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "dota2",
+   "source": "Robinhood",
    "title": "December 28, 2026: Eclipse vs. potn9ki: Map 2 Winner Esports Prediction Market",
    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQazF6cnluSnJOVDRtaVZnVlg5OGs4THBGVkFycFhBcnV1RWhMdUg3M1hQeGlITGgxWGF3Z2UxaGxsMXlvMjRPWWR4eW1zYWY5b1JaNkstUVpwSjFkODBnbUlGaThHeWVob3V0a3JlMWllLWtkVUFWUEVfQ0hwT0dZc1RyTnBxcmFLa01LR1FGNFRiZW0ySjhINjQteGVBU2FUbHNMcFhXZUZJZw?oc=5",
    "published": "2026-12-27T21:26:44+00:00",
@@ -2765,6 +2839,23 @@
      "team": "9z"
     }
    ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [],
+   "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Sheep Esports",
+   "title": "T1 announces 2027 China tour with Weibo Gaming exhibition match and fan events",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNd21temFwNW1RYllGQkJQU1BfRk1kYTBMY0U3UnN0NXZQZjBmQXVoTjg4Y3U5T25QWE9nS1AtZ2dIbktvbXhSbThvVjFmc1pDV1ZEVk9VYVNmbkl4bmM5VlVLRElzYkFXZDhGQVNCUFZNeGh4M1ZOTllPZG81VDc3aXNMbmtyVTJpeXlrbGJvVVBBM1BSUWpPNmtac3QtUjBGZUw1cUJTcU1sbUFKRVlybk1hYw?oc=5",
+   "published": "2026-12-27T00:10:00+00:00",
+   "summary": "T1 announces 2027 China tour with Weibo Gaming exhibition match and fan events Sheep Esports",
+   "teams": [
+    "T1",
+    "Weibo Gaming"
+   ],
+   "players": [],
    "score": 0,
    "grade": "neutral",
    "rules": [],
@@ -4557,33 +4648,6 @@
   },
   {
    "game": "lol",
-   "source": "Insider Gaming",
-   "title": "Shanks Re-Signs With Anyone’s Legend for the LPL 2027",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBlajBxbEZBZnVzYWZBdnBJMTg4QmZ1a3hlTjhXLUdBcncyUkdHYm83cjk0cXhFWE9EZUdWc3VDb1Z0UjBOblZQZlFhaWMwdk9LeDczY3kxVTdOa1p1eFFWMnlkbWl3ZEhYNzJwLWh3cFZDQQ?oc=5",
-   "published": "2026-12-22T23:18:20+00:00",
-   "summary": "Shanks Re-Signs With Anyone’s Legend for the LPL 2027 Insider Gaming",
-   "teams": [
-    "Anyone s Legend"
-   ],
-   "players": [
-    {
-     "name": "Shanks",
-     "team": "Anyone s Legend"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [
-    "signing",
-    "extension"
-   ],
-   "reasons": [
-    "a new player joins; no record with the team yet",
-    "a contract is extended"
-   ]
-  },
-  {
-   "game": "lol",
    "source": "Dot Esports",
    "title": "Diable makes LPL move with Bilibili Gaming for 2027",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5mRmMyZThxUWY4eno1cUQwbDBmZlNDTHZzNWF6dHBpWEg4U0Y5a016ZEgwNmhoVDRsa2NiVV9oQW5CWmVqZjdveUowM1FqN3ViSmxqZTlLY1lTNlg3WEtwdU1vblhuVkNBV1lkMFcwbWhDZW8?oc=5",
@@ -5106,6 +5170,33 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
+  },
+  {
+   "game": "lol",
+   "source": "Insider Gaming",
+   "title": "Shanks Re-Signs With Anyone’s Legend for the LPL 2027",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBlajBxbEZBZnVzYWZBdnBJMTg4QmZ1a3hlTjhXLUdBcncyUkdHYm83cjk0cXhFWE9EZUdWc3VDb1Z0UjBOblZQZlFhaWMwdk9LeDczY3kxVTdOa1p1eFFWMnlkbWl3ZEhYNzJwLWh3cFZDQQ?oc=5",
+   "published": "2026-12-22T08:00:00+00:00",
+   "summary": "Shanks Re-Signs With Anyone’s Legend for the LPL 2027 Insider Gaming",
+   "teams": [
+    "Anyone s Legend"
+   ],
+   "players": [
+    {
+     "name": "Shanks",
+     "team": "Anyone s Legend"
+    }
+   ],
+   "score": 0,
+   "grade": "neutral",
+   "rules": [
+    "signing",
+    "extension"
+   ],
+   "reasons": [
+    "a new player joins; no record with the team yet",
+    "a contract is extended"
+   ]
   },
   {
    "game": "cs2",
@@ -7807,119 +7898,18 @@
    "grade": "neutral",
    "rules": [],
    "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Dexerto",
-   "title": "New Fnatic logo leaked ahead of rebrand",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNV1REc0hQZHRlTEo3Tkota1RzUkJfUDNSVE9idFhySVdfTGFIc3lTcHZPWXN2ejVfcGVxSjB0bUd2U192LWc5SVZ0NFR3bTJpdTZVd216LURpRlluZVJ2M0pCclFINTR6Q0FtaGJJeUdIelBKOFEwU3JmWi1ueW5VV1JrbGdUZmc?oc=5",
-   "published": "2026-12-18T21:03:57+00:00",
-   "summary": "New Fnatic logo leaked ahead of rebrand Dexerto",
-   "teams": [
-    "Fnatic"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Dexerto",
-   "title": "Top 20 highest earning Apex Legends pros",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWHM1aFNOWndZSWhnTXRwTnlUQzRxN3FHdTdsR2h6RS1tYkNFLVpYc2lYSmtWSnpXWTV1ME9zWjM4WWwybkxPYUJGZkpLRkItRUlRNTNGSU1RVGtPSG8zMjgzMHkwaFFvY29FZ3BUUG9hS0UyaTN3bzNMbmx4ZXRybkUtRm5pNXh0MDBkZGFn?oc=5",
-   "published": "2026-12-18T21:03:57+00:00",
-   "summary": "Top 20 highest earning Apex Legends pros Dexerto",
-   "teams": [
-    "Top Esports"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Dexerto",
-   "title": "G2 Caps determined to make Worlds dream a reality with rebuilt roster",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdi1wM2l6YUhGMXlSRmZjUTVXYV9meUhMVW1zV05yODF5azBiZWhuR3dMMm9GSjJCT21EV3hUZi12Si1aX1lwaVZtTUg2MW1aU3BpUWU1ak93Y0lFRXVzOXU3dzBoaFlHVmZQSVRLaDc1RUduX3lhdXBYOGlpTFB0ZkI0cHRQSXRNM3NtV29DZHZFQ1NZVDQtXzBiZTd3SkVTOFpGTFBqZm1TNklveXBLLUkxNFljeVdJSzRKeQ?oc=5",
-   "published": "2026-12-18T21:03:57+00:00",
-   "summary": "G2 Caps determined to make Worlds dream a reality with rebuilt roster Dexerto",
-   "teams": [
-    "G2 Esports"
-   ],
-   "players": [
-    {
-     "name": "Caps",
-     "team": "G2 Esports"
-    }
-   ],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "valorant",
-   "source": "Dexerto",
-   "title": "Fnatic win VCT 2023 Masters Tokyo: Final placements and recap",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbFJ0QnA0ZXowSkVvTzB3UHZSVVo2ek00cWlrTmRMUUd2TkFrM2pMd3E0amdOck1WMXJKSHpoV2RUejRiYnY1WDRZaXFvSkJOQWY1cTFiWUl0SkxYOWc2SV9YdlItemtWNUhCaHV4WUxDR093aFZUZWo0N1hnR2lTUTRueTFSdUpFSGlZSkc2TQ?oc=5",
-   "published": "2026-12-18T21:03:57+00:00",
-   "summary": "Fnatic win VCT 2023 Masters Tokyo: Final placements and recap Dexerto",
-   "teams": [
-    "FNATIC"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
-  },
-  {
-   "game": "lol",
-   "source": "Dexerto",
-   "title": "Fnatic’s Nemesis slams League of Legends’ new Pro View feature",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQek5HaEExRWU4Mk9qVzBHU3JkanhSTjlFZUJMSHpwbjhwcVUyQi1Ja2wwYXIxX2ZYRTJOcFJoR3RkSUgxRVhZTGw1Q1lGWHR4X3NVSVNVYm9DQ205V24wbU5zSUwzdThtWW1QLUozZlU4MDNtV1p4WkI2M3RBYmFLWGwySVB1ZFFtd0FFODFZTkdOc2RoTWlCeTZreC05dw?oc=5",
-   "published": "2026-12-18T21:03:57+00:00",
-   "summary": "Fnatic’s Nemesis slams League of Legends’ new Pro View feature Dexerto",
-   "teams": [
-    "Fnatic"
-   ],
-   "players": [],
-   "score": 0,
-   "grade": "neutral",
-   "rules": [],
-   "reasons": []
   }
  ],
  "signals": {
-  "valorant": {
-   "BBL Esports": {
-    "score": -2,
-    "items": 3,
-    "rules": [
-     "benched",
-     "departure"
-    ]
-   },
-   "KIWOOM DRX": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "departure"
-    ]
-   },
-   "PCIFIC Esports": {
-    "score": -1,
-    "items": 1,
-    "rules": [
-     "departure"
-    ]
-   }
-  },
   "cs2": {
+   "Wildcard": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure",
+     "coach"
+    ]
+   },
    "Off Chops": {
     "score": -1,
     "items": 1,
@@ -7977,6 +7967,30 @@
      "benched",
      "signing",
      "stand-in",
+     "departure"
+    ]
+   }
+  },
+  "valorant": {
+   "BBL Esports": {
+    "score": -2,
+    "items": 3,
+    "rules": [
+     "benched",
+     "departure"
+    ]
+   },
+   "KIWOOM DRX": {
+    "score": -1,
+    "items": 1,
+    "rules": [
+     "departure"
+    ]
+   },
+   "PCIFIC Esports": {
+    "score": -1,
+    "items": 1,
+    "rules": [
      "departure"
     ]
    }
